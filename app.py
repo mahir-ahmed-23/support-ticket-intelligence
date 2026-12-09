@@ -202,6 +202,10 @@ def back_to_queue() -> None:
 
 def open_ticket(ticket_id: int) -> None:
     st.session_state["selected_ticket"] = ticket_id
+    # Ticket details belong to the queue. Apply the navigation value on the
+    # next run, before constructing its widget, so Submit ticket remains an
+    # actionable destination immediately after a successful submission.
+    st.session_state["focus_ticket_queue"] = True
     st.session_state.pop(f"snapshot_{ticket_id}", None)
     st.rerun()
 
@@ -252,6 +256,8 @@ def sidebar(user: dict) -> None:
         options = ["Work queue", "Submit ticket"]
         if user.get("role") != "requester":
             options += ["Insights", "Model Lab"]
+        if st.session_state.pop("focus_ticket_queue", False):
+            st.session_state["navigation"] = "Work queue"
         if st.session_state.get("navigation") not in options:
             st.session_state["navigation"] = options[0]
         st.radio("Navigation", options, key="navigation", on_change=navigate, label_visibility="collapsed")

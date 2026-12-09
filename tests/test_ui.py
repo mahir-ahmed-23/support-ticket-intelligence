@@ -72,6 +72,13 @@ def test_requester_submission_comment_and_supervisor_triage(live_api):
     assert ticket["synthetic"] is False
     assert len(ticket["comments"]) == 1
     assert ticket["prediction"]["status"] in {"suggested", "review", "unavailable"}
+    # A saved ticket is a queue detail. Leaving Submit selected would make a
+    # real browser click on that already-selected radio a no-op.
+    assert app.radio(key="navigation").value == "Work queue"
+    app.radio(key="navigation").set_value("Submit ticket").run()
+    clean(app)
+    assert app.text_input(key="new_title").value == ""
+    assert app.text_area(key="new_description").value == ""
     next(button for button in app.button if button.label == "Sign out").click().run()
     app.button(key="login_submit").click().run()
     clean(app)

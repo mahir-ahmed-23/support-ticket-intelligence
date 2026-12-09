@@ -43,8 +43,8 @@
     },
     {
       "path": "app.py",
-      "bytes": 48290,
-      "sha256": "697f10a2fbd26a16dd375ed8d5f89dc74a467125a5e81509832b845489724a28"
+      "bytes": 48684,
+      "sha256": "a4051496705d910a2e1d244c8ecd7b2af9efa1dac2285e7c833fc478f4122cc5"
     },
     {
       "path": "artifacts/benchmark_features_test.npz",
@@ -318,8 +318,8 @@
     },
     {
       "path": "tests/test_ui.py",
-      "bytes": 19289,
-      "sha256": "a93f39685436e269499f4f47ffb6e345e8cfd2e28cecf617a981a518436ef1ae"
+      "bytes": 19687,
+      "sha256": "affab202da33e12ac0dc0e1446f7d5fd00a114560cf10f0b71023ddc2b1a43f3"
     }
   ]
 }
