@@ -25,7 +25,7 @@ def fixture_tree(root: Path) -> None:
 def test_package_excludes_private_state_and_has_verified_manifest(tmp_path):
     root = tmp_path / "source"
     fixture_tree(root)
-    for name in ["data/supportdesk.db", "data/raw/issues.csv", ".env", ".venv/private.txt", "supportdesk/__pycache__/auth.pyc"]:
+    for name in ["data/supportdesk.db", "data/raw/issues.csv", ".env", ".venv/private.txt", "supportdesk/__pycache__/auth.pyc", ".streamlit/secrets.toml"]:
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("private local state")
@@ -35,6 +35,8 @@ def test_package_excludes_private_state_and_has_verified_manifest(tmp_path):
     assert first.read_bytes() == second.read_bytes(), "Unchanged inputs must give reproducible release bytes."
     with zipfile.ZipFile(first) as archive:
         assert "support-ticket-system/.gitattributes" in archive.namelist()
+        assert "support-ticket-system/.streamlit/config.toml" in archive.namelist()
+        assert "support-ticket-system/.streamlit/secrets.toml" not in archive.namelist()
         assert all("data/" not in name and ".env" not in name and "__pycache__" not in name for name in archive.namelist())
         manifest = json.loads(archive.read("support-ticket-system/RELEASE_MANIFEST.json"))
         for record in manifest["files"]:

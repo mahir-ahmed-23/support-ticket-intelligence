@@ -79,7 +79,9 @@ def show_navigation(page) -> None:
     expand = page.get_by_role("button", name="Expand sidebar", exact=True)
     if expand.is_visible():
         expand.click()
-    page.get_by_role("radio", name="Work queue", exact=True).wait_for(state="visible")
+    page.get_by_test_id("stSidebar").get_by_text("Work queue", exact=True).wait_for(
+        state="visible"
+    )
 
 
 def hide_mobile_navigation(page, mobile: bool) -> None:
@@ -90,13 +92,28 @@ def hide_mobile_navigation(page, mobile: bool) -> None:
 
 
 def navigate(page, name: str, expected_text: str, mobile: bool) -> None:
+    from playwright.sync_api import expect
+
     show_navigation(page)
-    page.get_by_role("radio", name=name, exact=True).check()
-    hide_mobile_navigation(page, mobile)
+    # Streamlit visually overlays the native radio input with its styled label.
+    # Click that visible label as a user would, then verify the actual selection.
+    sidebar = page.get_by_test_id("stSidebar")
+    sidebar.get_by_text(name, exact=True).click()
+    expect(sidebar.get_by_role("radio", name=name, exact=True)).to_be_checked()
     page.get_by_text(expected_text, exact=True).first.wait_for(state="visible")
+    hide_mobile_navigation(page, mobile)
 
 
 def capture(page, directory: Path, name: str, report: dict) -> None:
+    from playwright.sync_api import expect
+
+    # A visible form button can precede Streamlit's hydrated inputs and fonts.
+    # Wait for actual completion instead of using a fixed screenshot delay.
+    expect(page.get_by_test_id("stApp")).to_have_attribute(
+        "data-test-script-state", "notRunning", timeout=20000
+    )
+    expect(page.locator('[data-testid="stSkeletonElement"]:visible')).to_have_count(0)
+    page.evaluate("() => document.fonts.ready.then(() => true)")
     # Streamlit exception output is an application failure even when HTTP is 200.
     has_application_error = bool(page.get_by_test_id("stException").count())
     page.screenshot(path=str(directory / f"{name}.png"), full_page=True)
@@ -123,6 +140,8 @@ def capture(page, directory: Path, name: str, report: dict) -> None:
 
 def inspect_viewport(browser, url: str, directory: Path, name: str,
                      width: int, height: int, record: bool, report: dict) -> None:
+    from playwright.sync_api import expect
+
     mobile = width < 700
     options = {"viewport": {"width": width, "height": height},
                "device_scale_factor": 1, "locale": "en-CA", "timezone_id": "UTC"}
@@ -137,6 +156,11 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
     try:
         page.goto(url, wait_until="domcontentloaded")
         page.get_by_role("button", name="Sign in", exact=True).wait_for(state="visible")
+        page.get_by_role("combobox", name="Demo account", exact=True).wait_for(
+            state="visible"
+        )
+        expect(page.get_by_label("Username", exact=True)).to_have_value("sam.supervisor")
+        expect(page.get_by_label("Password", exact=True)).to_have_value("LearnDesk!2026")
         capture(page, directory, f"{name}-01-login", report)
         # The default selected account is the fictional supervisor. Filling the
         # fields explicitly makes this independent of browser autofill state.

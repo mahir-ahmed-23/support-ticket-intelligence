@@ -13,8 +13,13 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 118,
-      "sha256": "b407678c10e6843c95819d0aed0ed8234d10798b552e2c2b3b16b02952b76e61"
+      "bytes": 142,
+      "sha256": "7fe0a8746b10235f17990e7c86285116a0d7e02a53f4e3a231851d67e930fc53"
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "bytes": 318,
+      "sha256": "c1b5a267c4484a01512eb0ca48fb36b8a54a6f5c20da6ae611e0b4179bbc848c"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -38,8 +43,8 @@
     },
     {
       "path": "app.py",
-      "bytes": 47952,
-      "sha256": "5139d6a4fe6c8a11c292c712806eddd279353ef2729abea3a1d9f4300bff4b16"
+      "bytes": 47965,
+      "sha256": "e8378613b8c30c5051602512e87029810487414d1b7f0a9e402217edd6f8e6a8"
     },
     {
       "path": "artifacts/benchmark_features_test.npz",
@@ -228,13 +233,13 @@
     },
     {
       "path": "scripts/browser_review.py",
-      "bytes": 14427,
-      "sha256": "7aad9cbd88057e877506184656fb5968815313de72df5e255aab0cb4c95934bc"
+      "bytes": 15598,
+      "sha256": "b2185ba1e21e3637c3eedc3bfbba3feada47e194585200f61ad113f0d8bbb27d"
     },
     {
       "path": "scripts/build_release.py",
-      "bytes": 7872,
-      "sha256": "90368993d1fc8677b7379b9e1343525fa6db8217a97303c4a8e77fbd9dabfd6e"
+      "bytes": 7950,
+      "sha256": "beb9cea258a0f63f28ab8ade5009b54284716a6367ccfbfac415f254d307b54d"
     },
     {
       "path": "scripts/download_data.py",
@@ -308,8 +313,8 @@
     },
     {
       "path": "tests/test_release.py",
-      "bytes": 5501,
-      "sha256": "644685d5f8ca6ab941888ffb24b2d687c71e0ec7c496a5c7bb2f4a2edd50a2c0"
+      "bytes": 5701,
+      "sha256": "1ac274405e8221962b09b6e44115a2a5aaa27e5129e01ffb878311c3eb204f8b"
     },
     {
       "path": "tests/test_ui.py",

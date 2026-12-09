@@ -21,6 +21,7 @@ ROOT_FILES = {
     "README.md", "LICENSE", "NOTICE.md", "SECURITY.md", "CONTRIBUTING.md",
     ".gitignore", ".gitattributes", "pyproject.toml", "requirements.txt", "requirements-dev.txt",
     "requirements-browser.txt", "requirements-lock.txt", "run.py", "app.py",
+    ".streamlit/config.toml",
 }
 SOURCE_AREAS = {"supportdesk", "scripts", "tests", "docs", "artifacts", ".github"}
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".git", ".venv", "node_modules"}
@@ -30,7 +31,7 @@ REQUIRED = {
     "run.py", "app.py", "supportdesk/api.py", "supportdesk/__init__.py",
     "artifacts/classifier.joblib", "artifacts/model_report.json",
     "docs/SOURCE_NOTES.md", "docs/VALIDATION.md", "docs/GITHUB_PUBLISHING.md",
-    ".github/workflows/ci.yml",
+    ".github/workflows/ci.yml", ".streamlit/config.toml",
 }
 SENSITIVE = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{50,}\b")
 
@@ -41,13 +42,14 @@ def release_files(root: Path) -> list[Path]:
         if not path.is_file():
             continue
         rel = path.relative_to(root)
+        name = rel.as_posix()
         if any(part in SKIP_PARTS for part in rel.parts):
             continue
-        if str(rel) not in ROOT_FILES and rel.parts[0] not in SOURCE_AREAS:
+        if name not in ROOT_FILES and rel.parts[0] not in SOURCE_AREAS:
             continue
         if path.is_symlink():
             raise ValueError(f"Symlink is not allowed in the release: {rel}")
-        if path.suffix not in ALLOWED_SUFFIXES and str(rel) not in ROOT_FILES:
+        if path.suffix not in ALLOWED_SUFFIXES and name not in ROOT_FILES:
             raise ValueError(f"Unexpected file type in release area: {rel}")
         if path.suffix in {".db", ".sqlite", ".sqlite3", ".pem", ".key"} or "_raw" in path.name:
             raise ValueError(f"Local or raw data must not be packaged: {rel}")

@@ -23,10 +23,10 @@ st.set_page_config(page_title="Support Desk · Portfolio", page_icon="◈", layo
 
 CSS = """
 <style>
-:root { --navy:#122b45; --teal:#087f80; --ink:#193249; --muted:#708296; }
+:root { --navy:#122b45; --teal:#087f80; --ink:#193249; --muted:#52677c; }
 .stApp { background:#f5f7fa; color:var(--ink); }
 [data-testid="stHeader"] { background:rgba(245,247,250,.94); }
-[data-testid="stMainBlockContainer"] { max-width:1440px; padding-top:2.1rem; padding-bottom:3rem; }
+[data-testid="stMainBlockContainer"] { max-width:1440px; padding-top:4.5rem; padding-bottom:3rem; }
 [data-testid="stSidebar"] { background:#122b45; border-right:0; }
 [data-testid="stSidebar"] * { color:#e5edf5; }
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color:#a5b6c6; }
@@ -34,47 +34,47 @@ CSS = """
 [data-testid="stSidebar"] .stRadio label { padding:.35rem .25rem; }
 [data-testid="stVerticalBlockBorderWrapper"]>div { border-color:#e1e7ee!important; border-radius:12px!important; }
 [data-testid="stMetric"] { background:#fff; border:1px solid #e2e8ef; border-radius:12px; padding:1.1rem 1.15rem; }
-[data-testid="stMetricLabel"] { color:#708296; font-size:.83rem; }
+[data-testid="stMetricLabel"] { color:#52677c; font-size:.83rem; }
 [data-testid="stMetricValue"] { color:#17354e; font-size:1.9rem; font-weight:650; }
 .stButton button, .stFormSubmitButton button { border-radius:7px; font-weight:600; }
 .stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] { background:#087f80; border-color:#087f80; color:#fff; }
 .stTextInput input, .stTextArea textarea { background:white; }
-.eyebrow { font-size:.7rem; font-weight:750; letter-spacing:.14em; color:#72849a; text-transform:uppercase; margin:0 0 .45rem; }
+.eyebrow { font-size:.7rem; font-weight:750; letter-spacing:.14em; color:#52677c; text-transform:uppercase; margin:0 0 .45rem; }
 .page-title { color:#142e47; font-size:2rem; line-height:1.22; letter-spacing:-.045em; font-weight:730; margin:0 0 .5rem; }
-.page-subtitle { color:#718297; font-size:.94rem; max-width:800px; line-height:1.6; margin-bottom:1.2rem; }
+.page-subtitle { color:#52677c; font-size:.94rem; max-width:800px; line-height:1.6; margin-bottom:1.2rem; }
 .brand { display:flex; align-items:center; gap:10px; font-size:1.25rem; font-weight:730; margin:.15rem 0 1.4rem; letter-spacing:-.03em; }
 .brand-symbol { display:inline-grid; place-items:center; width:34px; height:34px; background:#1c7f85; border-radius:10px; color:white; font-size:1.5rem; }
-.demo-tag { display:inline-block; padding:4px 9px; border-radius:5px; color:#668095; background:#eaf0f5; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.demo-tag { display:inline-block; padding:4px 9px; border-radius:5px; color:#4c667d; background:#eaf0f5; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
 .sidebar-role { border-top:1px solid #30485e; margin-top:1.3rem; padding-top:1.2rem; }
 .identity-name { font-size:.95rem; font-weight:650; color:#eef4f9; }
 .identity-role { font-size:.76rem; color:#a4b9cb; margin-top:3px; }
-.ticket-id { color:#8a98a8; font-size:.73rem; font-weight:650; letter-spacing:.035em; }
+.ticket-id { color:#5d6f82; font-size:.73rem; font-weight:650; letter-spacing:.035em; }
 .ticket-title { color:#1b344c; font-size:1.01rem; font-weight:650; margin:.3rem 0 .42rem; line-height:1.4; }
-.ticket-meta { color:#7a899a; font-size:.77rem; line-height:1.7; }
-.badge { display:inline-block; padding:3px 8px; border-radius:5px; font-size:.7rem; font-weight:650; margin:0 5px 5px 0; background:#edf2f6; color:#617789; }
-.badge-teal { background:#e2f4ef; color:#187968; }
-.badge-blue { background:#e6effc; color:#4a72aa; }
-.badge-amber { background:#fff2d9; color:#a4711f; }
-.badge-red { background:#fce9e7; color:#b75e52; }
-.badge-grey { background:#edf1f5; color:#748597; }
+.ticket-meta { color:#52677c; font-size:.77rem; line-height:1.7; }
+.badge { display:inline-block; padding:3px 8px; border-radius:5px; font-size:.7rem; font-weight:650; margin:0 5px 5px 0; background:#edf2f6; color:#52677c; }
+.badge-teal { background:#e2f4ef; color:#126552; }
+.badge-blue { background:#e6effc; color:#345f97; }
+.badge-amber { background:#fff2d9; color:#80530d; }
+.badge-red { background:#fce9e7; color:#aa4439; }
+.badge-grey { background:#edf1f5; color:#52677c; }
 .section-heading { font-size:.95rem; font-weight:680; color:#203c54; margin:0 0 .75rem; }
 .hint-card { border-left:3px solid #198d8b; border-radius:0 7px 7px 0; background:#eaf5f4; padding:.85rem 1rem; color:#3b646a; font-size:.84rem; line-height:1.6; margin:0 0 1.1rem; }
 .timeline { border-left:2px solid #dde6ed; padding:0 0 1.3rem 1rem; margin-left:.35rem; }
 .timeline-title { font-size:.85rem; font-weight:650; color:#27435a; }
-.timeline-time { font-size:.7rem; color:#8a98a7; margin:.25rem 0; }
-.timeline-body { color:#6e8193; font-size:.78rem; line-height:1.6; }
+.timeline-time { font-size:.7rem; color:#5d6f82; margin:.25rem 0; }
+.timeline-body { color:#52677c; font-size:.78rem; line-height:1.6; }
 .login-title { color:#153047; font-size:2.8rem; font-weight:760; letter-spacing:-.05em; line-height:1.16; margin:1rem 0; }
-.login-lead { font-size:1rem; line-height:1.8; color:#6d8092; max-width:420px; }
+.login-lead { font-size:1rem; line-height:1.8; color:#52677c; max-width:420px; }
 .login-feature { margin:1.25rem 0; color:#506d81; font-size:.9rem; }
 .login-feature b { color:#1e4058; }
 .empty-state { padding:3.2rem 1.5rem; text-align:center; background:#fff; border:1px dashed #cfdae4; border-radius:12px; }
 .empty-state strong { color:#2c475c; font-size:1.1rem; }
-.empty-state p { color:#81909f; font-size:.9rem; }
-.mini-label { color:#8392a1; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.4rem; }
+.empty-state p { color:#52677c; font-size:.9rem; }
+.mini-label { color:#5d6f82; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.4rem; }
 div[data-testid="stDataFrame"] { border-radius:9px; overflow:hidden; }
 hr { border-color:#e4eaf0!important; }
 @media(max-width:700px) {
-  [data-testid="stMainBlockContainer"] { padding:1rem; }
+  [data-testid="stMainBlockContainer"] { padding:4.25rem 1rem 3rem; }
   .page-title { font-size:1.65rem; }
   .login-title { font-size:2rem; }
 }
@@ -585,7 +585,7 @@ def detail_page(user: dict, meta: dict) -> None:
 
 
 def chart_style(fig: Any) -> Any:
-    fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font={"family": "Arial", "color": "#6d8194"}, margin={"l": 10, "r": 10, "t": 15, "b": 10}, height=285, showlegend=False)
+    fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font={"family": "Arial", "color": "#52677c"}, margin={"l": 10, "r": 10, "t": 15, "b": 10}, height=285, showlegend=False)
     fig.update_xaxes(showgrid=False, title=None)
     fig.update_yaxes(gridcolor="#e8edf2", title=None)
     return fig
