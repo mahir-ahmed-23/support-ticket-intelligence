@@ -233,8 +233,8 @@
     },
     {
       "path": "scripts/browser_review.py",
-      "bytes": 18329,
-      "sha256": "b8fc1d4ee76215acb82038f4539737343d45581162979c4145c98b2d0562c300"
+      "bytes": 18517,
+      "sha256": "f9aec8e084965d1e66d604946a44b8de0e8e4ce3ba63556d08d01cbe5900a56a"
     },
     {
       "path": "scripts/build_release.py",

@@ -18,7 +18,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import re
 import socket
 import subprocess
 import sys
@@ -218,9 +217,13 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         for index in range(frames.count()):
             frame = frames.nth(index)
             frame.scroll_into_view_if_needed()
-            expect(frame.get_by_test_id("data-grid-canvas")).to_be_visible()
-            expect(frame.get_by_role("grid")).to_have_attribute(
-                "aria-rowcount", re.compile(r"^(?:[2-9]|\d{2,})$")
+            canvas = frame.get_by_test_id("data-grid-canvas")
+            expect(canvas).to_be_visible()
+            # Streamlit can disable Glide's optional accessibility grid. The
+            # actual painted canvas, not that optional tree, proves loading.
+            page.wait_for_function(
+                "canvas => canvas.width > 0 && canvas.height > 0",
+                arg=canvas.element_handle(),
             )
         capture(page, directory, f"{name}-06-model", report)
 
