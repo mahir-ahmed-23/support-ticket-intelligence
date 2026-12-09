@@ -2,9 +2,14 @@
   "version": "1.0.0",
   "files": [
     {
+      "path": ".gitattributes",
+      "bytes": 167,
+      "sha256": "f3de9c7f1a4ebb851e450245cd7df3c12499012915c546d8b9b258bf2f3e40f8"
+    },
+    {
       "path": ".github/workflows/ci.yml",
-      "bytes": 1485,
-      "sha256": "6efd59a0b89e15a907c993e08b0cc0056edbf7cf8119f6e84c69800965844633"
+      "bytes": 3108,
+      "sha256": "2f78a4d5dac90e490ac2c7060b325ba56130b206a5a45e3be3d0d308e49ccae5"
     },
     {
       "path": ".gitignore",
@@ -13,8 +18,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 1309,
-      "sha256": "aa4c4286b638123b1bc5da40be15a6ed98a413433eb47e23475fdefd9dd86835"
+      "bytes": 1690,
+      "sha256": "377a324552916d5c707694b054ff8e074faf3b84d598ddabbb383113622d1526"
     },
     {
       "path": "LICENSE",
@@ -23,8 +28,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10841,
-      "sha256": "2b164d2177800a18bac87b98a6e2a62af290a339e7488e5be6b2744f481857fd"
+      "bytes": 11215,
+      "sha256": "59b4005a5d4e55c26756728b269733ed78190e546a367a64ea75ab394c9d5d5c"
     },
     {
       "path": "SECURITY.md",
@@ -88,8 +93,8 @@
     },
     {
       "path": "docs/API.md",
-      "bytes": 12737,
-      "sha256": "8bc7237454abb15ff54324a66d6d1fc207ebdf602ef04c7141a61fbf5e85f969"
+      "bytes": 12740,
+      "sha256": "868701c7039fd7a9fac03709dc4012c21ece74e6b86bb89131ed6d8efa52ae00"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -108,8 +113,8 @@
     },
     {
       "path": "docs/CHARTER.md",
-      "bytes": 4694,
-      "sha256": "7f52a000204c3674d28483a0b8b878358d4070e2ed0b14a5c912f753ee702ab3"
+      "bytes": 4749,
+      "sha256": "058c8418082718ea7391a32158a9edcef3ffdd4a39675cd1965c2d8ee1c153dc"
     },
     {
       "path": "docs/DATA_AUDIT.md",
@@ -123,8 +128,8 @@
     },
     {
       "path": "docs/DEMO_SCRIPT.md",
-      "bytes": 2992,
-      "sha256": "59ad38e724c9644001096ae443cfa930c423b130b632dd330a89793f55f8bd06"
+      "bytes": 3058,
+      "sha256": "c22bd29b0d1a133ac679db35b4145b329ad3aeb39ca67d9b7e1b7de49333b1c7"
     },
     {
       "path": "docs/DEPENDENCY_AUDIT.json",
@@ -223,13 +228,13 @@
     },
     {
       "path": "scripts/browser_review.py",
-      "bytes": 11635,
-      "sha256": "632d0b23551f1948ae29442c13613f637253e3fb45816ba59a6573d7f220cabb"
+      "bytes": 14427,
+      "sha256": "7aad9cbd88057e877506184656fb5968815313de72df5e255aab0cb4c95934bc"
     },
     {
       "path": "scripts/build_release.py",
-      "bytes": 6240,
-      "sha256": "8ff2ab019538d0214ff7d41b4059c124041d700d1f54e41df7cb9599686ffce5"
+      "bytes": 7872,
+      "sha256": "90368993d1fc8677b7379b9e1343525fa6db8217a97303c4a8e77fbd9dabfd6e"
     },
     {
       "path": "scripts/download_data.py",
@@ -273,8 +278,8 @@
     },
     {
       "path": "supportdesk/predictor.py",
-      "bytes": 5757,
-      "sha256": "3a9888b9bf1780b366f08cc569b739ee12944eed627ddfb383be82691400556a"
+      "bytes": 12576,
+      "sha256": "05033237b41c5fe31b86870c412655712be26fbecbba26d8b0ef30142027db94"
     },
     {
       "path": "supportdesk/schemas.py",
@@ -298,13 +303,13 @@
     },
     {
       "path": "tests/test_predictor.py",
-      "bytes": 7020,
-      "sha256": "3ac7d1f15a2c0714559379c901a4d0a7c3d7c07019e076c117d8fd0bb83b23f8"
+      "bytes": 10091,
+      "sha256": "8ad3a48123d122973b133d30b5ded5ab2dccdaa4ebe31d0871add016e3b8538f"
     },
     {
       "path": "tests/test_release.py",
-      "bytes": 2750,
-      "sha256": "cfb2fffbef12bcc953e6bd69b7922bde9b9d8eebd5a6f3f385b7aa4f76bb89ab"
+      "bytes": 5501,
+      "sha256": "644685d5f8ca6ab941888ffb24b2d687c71e0ec7c496a5c7bb2f4a2edd50a2c0"
     },
     {
       "path": "tests/test_ui.py",

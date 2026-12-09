@@ -66,6 +66,6 @@ Free local tools require no paid model API, cloud database, or subscription.
 | Data Analyst | SQL, metric definitions, reconciliation, and interpretation |
 | Data Scientist | Data audit, baseline comparison, held-out evaluation, and model limitations |
 
-Development is AI-assisted; Mahir will learn to explain the decisions, code, tests, and limitations.
+Development is AI-assisted. The [learning guide](LEARNING_GUIDE.md) explains the decisions, code paths, tests and limitations for review and demonstration.
 
 Related evidence: [requirements and priorities](REQUIREMENTS.md), [acceptance tests](ACCEPTANCE_TESTS.md), [case study](CASE_STUDY.md), and [data dictionary](DATA_DICTIONARY.md).

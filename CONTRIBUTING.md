@@ -7,8 +7,11 @@ Before proposing a change, state the user problem, expected behaviour, and the r
 ```bash
 python -m pytest -q
 python scripts/reproduce_evaluation.py --retrain
+python scripts/build_release.py --write-manifest
 python scripts/build_release.py --check
 ```
+
+Refresh the manifest only after reviewing the intended source changes, and commit it with those changes. `--check` is read-only and rejects a missing, malformed or stale manifest; it does not approve or repair changed files. Building a ZIP generates a fresh manifest for that archive without requiring an existing source manifest.
 
 For interface changes, also follow [the browser review](docs/BROWSER_REVIEW.md). Automated functional tests and a visual review provide different evidence.
 

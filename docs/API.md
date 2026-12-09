@@ -1,4 +1,4 @@
-# LearnDesk API and operating rules
+# Support Desk API and operating rules
 
 The API is the only write path used by the user interface. It validates input, authenticates the caller, enforces ticket access and workflow rules, and commits ticket/history changes together.
 

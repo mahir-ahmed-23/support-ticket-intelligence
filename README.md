@@ -133,6 +133,8 @@ To build a clean, reproducible ZIP with a SHA-256 file manifest:
 python scripts/build_release.py --output ../Support_Ticket_System_v1.0.zip
 ```
 
+`--check` also verifies the checked-in `RELEASE_MANIFEST.json` against the source files. After reviewing intentional edits, run `python scripts/build_release.py --write-manifest`, then rerun `--check` and commit the updated manifest with those edits. Verification never silently refreshes it. A matching manifest establishes file integrity, not trust in an unknown source.
+
 To run the optional real-browser journeys and capture actual screenshots, follow [the browser review](docs/BROWSER_REVIEW.md). The build environment blocked browser execution, so visual/mobile/accessibility approval is **not claimed**. The evaluation image above is a data figure, not an application screenshot.
 
 ## Scope and limits

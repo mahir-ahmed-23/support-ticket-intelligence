@@ -98,6 +98,80 @@ def test_malformed_evaluation_report_falls_back(tmp_path, monkeypatch, content):
     assert "metrics" not in result
 
 
+@pytest.fixture
+def copied_report(tmp_path, monkeypatch):
+    """Keep corruption checks separate from the trusted bundled evidence."""
+    source = predictor.ROOT / "artifacts"
+    shutil.copyfile(source / "classifier.joblib", tmp_path / "classifier.joblib")
+    report = json.loads((source / "model_report.json").read_text(encoding="utf-8"))
+    monkeypatch.setenv("SUPPORTDESK_ARTIFACTS", str(tmp_path))
+    return tmp_path / "model_report.json", report
+
+
+@pytest.mark.parametrize("path,value", [
+    (("metrics",), {}),
+    (("metrics", "accuracy"), float("nan")),
+    (("metrics", "macro_f1"), float("inf")),
+    (("metrics", "accuracy"), 1.5),
+    (("metrics", "suggestions_count"), True),
+    (("metrics", "suggestions_count"), 1081),
+    (("metrics", "review_coverage"), 0.5),
+    (("metrics", "human_review_rate"), 0.5),
+    (("metrics", "recommendation_precision"), None),
+    (("data_summary", "test_rows"), 0),
+    (("confusion_matrix", "values"), [[1, 2]]),
+    (("confusion_matrix", "values", 0, 0), -1),
+    (("per_class", 0, "support"), 216),
+    (("per_class", 0, "precision"), 0.5),
+    (("baseline", "accuracy"), -0.1),
+    (("evaluation", "threshold_trials", 0, "coverage"), 0.5),
+    (("evaluation", "threshold_trials", 0, "precision"), 610 / 763),
+    (("software", "unrecognised_numeric_metadata"), float("inf")),
+])
+def test_inconsistent_report_is_unavailable(copied_report, path, value):
+    report_path, report = copied_report
+    target = report
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    result = predictor.get_model_report()
+
+    assert result["status"] == "unavailable"
+    assert "metrics" not in result
+    assert "confusion_matrix" not in result
+    json.dumps(result, allow_nan=False)
+
+
+def test_report_preserves_valid_additional_metadata(copied_report):
+    report_path, report = copied_report
+    report["review_metadata"] = {"reviewed": True, "notes": ["Additional context"], "count": 1}
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    result = predictor.get_model_report()
+
+    assert result["status"] == "ready"
+    assert result["review_metadata"] == report["review_metadata"]
+
+
+def test_nonfinite_report_returns_safe_http_response(copied_report, tmp_path):
+    from fastapi.testclient import TestClient
+    from supportdesk.api import create_app
+
+    report_path, report = copied_report
+    report["metrics"]["accuracy"] = float("nan")
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    with TestClient(create_app(tmp_path / "report.db"), raise_server_exceptions=False) as client:
+        login = client.post("/auth/login", json={"username": "sam.supervisor", "password": "LearnDesk!2026"})
+        assert login.status_code == 200
+        response = client.get("/model/report", headers={"Authorization": f"Bearer {login.json()['token']}"})
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "unavailable"
+    assert "metrics" not in response.json()
+
+
 def test_invalid_bundle_threshold_falls_back(tmp_path, monkeypatch):
     bundle = joblib.load(predictor.ROOT / "artifacts" / "classifier.joblib")
     bundle["threshold"] = float("nan")

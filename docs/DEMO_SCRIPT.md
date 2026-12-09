@@ -46,7 +46,7 @@ Open Insights. Explain one metric, its scope, and its synthetic-data label. Desc
 
 Compare actual baseline/model results and discuss one error. Explain submission-time inputs. If artefacts are unavailable, show the fallback honestly.
 
-Close with the development context: "The implementation is AI-assisted. I am learning to explain the requirements, API and database flow, evaluation, and trade-offs. The repository documents the setup and checks."
+Close with the development context: "This is an AI-assisted portfolio project. The repository documents its requirements, implementation, evaluation and checks." Then describe the parts you personally reviewed, studied or changed, using only claims that reflect your actual work.
 
 ## Before sharing
 

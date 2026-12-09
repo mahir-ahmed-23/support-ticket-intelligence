@@ -1,0 +1,7 @@
+# Keep source bytes stable for the release manifest on every operating system.
+* text=auto eol=lf
+*.joblib binary
+*.npz binary
+*.png binary
+*.webp binary
+*.gif binary

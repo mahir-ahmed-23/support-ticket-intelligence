@@ -4,17 +4,20 @@ Install requirements.txt and requirements-browser.txt, then run:
     python -m playwright install chromium
     python scripts/browser_review.py
 
-This helper has not completed a browser run in the original build environment;
-see docs/BROWSER_REVIEW.md. A successful run still needs human visual inspection.
+GitHub Actions also runs this journey in an isolated Ubuntu runner. Check its
+actual result and docs/BROWSER_REVIEW.md; a successful run still needs visual
+inspection and does not establish accessibility conformance.
 """
 from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from importlib.metadata import version as package_version
 import json
 import os
 from pathlib import Path
+import platform
 import socket
 import subprocess
 import sys
@@ -94,23 +97,28 @@ def navigate(page, name: str, expected_text: str, mobile: bool) -> None:
 
 
 def capture(page, directory: Path, name: str, report: dict) -> None:
-    # Streamlit exception output is an application failure even when HTTP is200.
-    if page.get_by_test_id("stException").count():
-        raise RuntimeError(f"Streamlit displayed an exception on {name}.")
+    # Streamlit exception output is an application failure even when HTTP is 200.
+    has_application_error = bool(page.get_by_test_id("stException").count())
     page.screenshot(path=str(directory / f"{name}.png"), full_page=True)
     layout = page.evaluate("""() => ({
       viewport: {width: innerWidth, height: innerHeight},
       documentWidth: document.documentElement.scrollWidth,
       documentClientWidth: document.documentElement.clientWidth,
       mainWidth: document.querySelector('[data-testid="stMain"]')?.scrollWidth ?? null,
-      mainClientWidth: document.querySelector('[data-testid="stMain"]')?.clientWidth ?? null
+      mainClientWidth: document.querySelector('[data-testid="stMain"]')?.clientWidth ?? null,
+      mainHeight: document.querySelector('[data-testid="stMain"]')?.scrollHeight ?? null,
+      mainClientHeight: document.querySelector('[data-testid="stMain"]')?.clientHeight ?? null
     })""")
     layout["horizontal_overflow"] = (
         layout["documentWidth"] > layout["documentClientWidth"] + 2
         or (layout["mainWidth"] is not None and
             layout["mainWidth"] > layout["mainClientWidth"] + 2)
     )
-    report["captures"].append({"file": f"{name}.png", **layout})
+    report["captures"].append({
+        "file": f"{name}.png", "application_error": has_application_error, **layout,
+    })
+    if has_application_error:
+        raise RuntimeError(f"Streamlit displayed an exception on {name}.")
 
 
 def inspect_viewport(browser, url: str, directory: Path, name: str,
@@ -133,9 +141,17 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         # The default selected account is the fictional supervisor. Filling the
         # fields explicitly makes this independent of browser autofill state.
         page.get_by_label("Username", exact=True).fill("sam.supervisor")
-        page.get_by_label("Password", exact=True).fill("LearnDesk!2026")
-        page.get_by_role("button", name="Sign in", exact=True).click()
+        page.keyboard.press("Tab")
+        password = page.get_by_label("Password", exact=True)
+        if not password.evaluate("element => element === document.activeElement"):
+            raise RuntimeError("Tab from Username did not reach the Password input.")
+        password.fill("LearnDesk!2026")
+        password.press("Enter")
         page.get_by_text("Open tickets", exact=True).wait_for(state="visible")
+        report["keyboard_checks"].append({
+            "viewport": name, "status": "passed",
+            "scenario": "Tab from Username to Password; Enter submits sign-in",
+        })
         hide_mobile_navigation(page, mobile)
         capture(page, directory, f"{name}-02-queue", report)
 
@@ -164,10 +180,34 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         page.get_by_role("tab", name="Conversation", exact=True).wait_for(state="visible")
         page.get_by_text("User-submitted ticket", exact=True).wait_for(state="visible")
         capture(page, directory, f"{name}-08-created", report)
+
+        # Exercise valid long content, including an unbroken diagnostic value.
+        # The saved text must remain literal and controls must remain reachable.
+        long_comment = (
+            "Fictional diagnostic update. The settings panel still overlaps after "
+            "resizing, even with the default browser profile. Diagnostic token: "
+            + "sample_" * 30
+            + ". Next step: compare the panel with the default configuration."
+        )
+        page.get_by_label("Add an update", exact=True).fill(long_comment)
+        page.get_by_role("button", name="Post update", exact=True).click()
+        page.get_by_text(long_comment, exact=True).wait_for(state="visible")
+        capture(page, directory, f"{name}-09-long-comment", report)
+        report["long_content_checks"].append({
+            "viewport": name, "status": "passed",
+            "comment_characters": len(long_comment), "unbroken_token_characters": 210,
+        })
         if page_errors:
             raise RuntimeError(f"Browser page errors during {name}: {page_errors}")
         report["viewports"].append({"name": name, "width": width, "height": height,
                                     "journey": "completed", "page_errors": page_errors})
+    except Exception:
+        # Keep the visible failure state without masking the original error.
+        try:
+            capture(page, directory, f"{name}-failure", report)
+        except Exception as capture_error:
+            report.setdefault("capture_errors", []).append(str(capture_error))
+        raise
     finally:
         context.close()  # Finalizes an optional Playwright video.
 
@@ -185,8 +225,19 @@ def main() -> int:
         parser.error("Install requirements-browser.txt and run python -m playwright install chromium first.")
     directory = args.output.resolve() / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     directory.mkdir(parents=True, exist_ok=False)
-    report = {"status": "started", "data": "isolated fictional demo database",
-              "captures": [], "viewports": [], "human_visual_review": "not performed by this script"}
+    report = {
+        "status": "started", "data": "isolated fictional demo database",
+        "started_at_utc": datetime.now(timezone.utc).isoformat(),
+        "environment": {
+            "python": platform.python_version(), "platform": platform.platform(),
+            "playwright": package_version("playwright"),
+            "streamlit": package_version("streamlit"), "headless": not args.headed,
+            "github_commit": os.environ.get("GITHUB_SHA"),
+        },
+        "captures": [], "viewports": [], "keyboard_checks": [],
+        "long_content_checks": [], "human_visual_review": "not performed by this script",
+        "accessibility_scope": "A single keyboard sign-in path; no WCAG or screen-reader claim",
+    }
     processes: list[subprocess.Popen] = []
     code = 1
     try:
@@ -214,6 +265,7 @@ def main() -> int:
                 try:
                     with sync_playwright() as playwright:
                         browser = playwright.chromium.launch(headless=not args.headed)
+                        report["environment"]["browser"] = "Chromium " + browser.version
                         try:
                             inspect_viewport(browser, ui_url, directory, "desktop", 1440, 1000, args.record, report)
                             inspect_viewport(browser, ui_url, directory, "mobile", 390, 844, args.record, report)
@@ -231,6 +283,7 @@ def main() -> int:
         print(report["error"], file=sys.stderr)
     finally:
         stop_services(processes)
+        report["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
         (directory / "review.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Browser review files: {directory}")
     print("Inspect the screenshots using docs/BROWSER_REVIEW.md before reporting visual approval.")
