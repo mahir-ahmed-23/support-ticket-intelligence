@@ -1,0 +1,2 @@
+# Optional: only needed for scripts/browser_review.py, not to run Support Desk.
+playwright==1.62.0

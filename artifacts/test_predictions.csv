@@ -1,0 +1,1081 @@
+issue_id,actual,predicted,score,suggested
+1872624,Audio/Video: Playback,Audio/Video: Playback,0.918749942479639,True
+1872650,JavaScript Engine,Graphics,0.290381205965448,False
+1872654,Networking,Layout,0.31992132555130626,False
+1872655,Networking,JavaScript Engine,0.3102786093244103,False
+1872657,Networking,JavaScript Engine,0.31179647911809194,False
+1872666,JavaScript Engine,Networking,0.39892353825577087,False
+1872671,JavaScript Engine,JavaScript Engine,0.3038686177245245,False
+1872691,Layout,Layout,0.7857144934135571,True
+1872710,Audio/Video: Playback,Graphics,0.615300122589343,True
+1872711,Networking,Networking,0.45178427613117567,True
+1872713,JavaScript Engine,JavaScript Engine,0.45444602845901944,True
+1872745,Graphics,Graphics,0.3705567495344822,False
+1872758,Layout,Layout,0.987289947771959,True
+1872767,Graphics,Graphics,0.30064159140865104,False
+1872787,Audio/Video: Playback,Audio/Video: Playback,0.6777143115455159,True
+1872801,Audio/Video: Playback,Graphics,0.3027649365941213,False
+1872803,JavaScript Engine,JavaScript Engine,0.8626923061811118,True
+1872826,Layout,Layout,0.48027885900400424,True
+1872828,Networking,Graphics,0.40830184336685055,True
+1872831,JavaScript Engine,Graphics,0.29331364840202406,False
+1872893,JavaScript Engine,JavaScript Engine,0.9001453205179415,True
+1872938,Networking,Graphics,0.3788856803248837,False
+1872947,JavaScript Engine,JavaScript Engine,0.9346055079618516,True
+1872956,Layout,Networking,0.27844511049778026,False
+1872973,Audio/Video: Playback,JavaScript Engine,0.3001206865605332,False
+1872975,JavaScript Engine,JavaScript Engine,0.8661269192874996,True
+1872976,Layout,Layout,0.7199577530916235,True
+1872982,JavaScript Engine,JavaScript Engine,0.31105860550384834,False
+1872990,JavaScript Engine,Graphics,0.29879877704105406,False
+1873000,Audio/Video: Playback,Audio/Video: Playback,0.918749942479639,True
+1873001,Layout,Layout,0.5954376623884753,True
+1873011,Audio/Video: Playback,Audio/Video: Playback,0.8542063972113365,True
+1873064,Graphics,Graphics,0.47791706136859274,True
+1873077,Graphics,Graphics,0.5246959200067093,True
+1873082,JavaScript Engine,JavaScript Engine,0.9134667219049424,True
+1873084,Graphics,Graphics,0.699283090183367,True
+1873085,Graphics,Graphics,0.7378442483761831,True
+1873086,Graphics,Graphics,0.84595778572684,True
+1873103,Layout,Layout,0.783328364189796,True
+1873106,Audio/Video: Playback,Audio/Video: Playback,0.3699049531072398,False
+1873114,Audio/Video: Playback,Audio/Video: Playback,0.3424074161809479,False
+1873159,Layout,Layout,0.9745446363599238,True
+1873195,Layout,Layout,0.9183403287650888,True
+1873278,Audio/Video: Playback,Networking,0.35117678310092487,False
+1873311,Layout,Layout,0.47991976505644296,True
+1873315,Layout,Layout,0.7864769046548468,True
+1873317,JavaScript Engine,Graphics,0.3228872471303123,False
+1873322,Graphics,Graphics,0.8470122007510444,True
+1873328,JavaScript Engine,Layout,0.2699817223823028,False
+1873334,Layout,Layout,0.530747686801342,True
+1873356,Layout,Layout,0.7587067980767623,True
+1873369,Layout,Layout,0.6194027878574433,True
+1873388,Graphics,Graphics,0.45439658713230585,True
+1873390,Audio/Video: Playback,JavaScript Engine,0.2594724559982982,False
+1873394,Audio/Video: Playback,Audio/Video: Playback,0.5512096023299363,True
+1873397,Graphics,JavaScript Engine,0.3076341055713772,False
+1873399,JavaScript Engine,JavaScript Engine,0.8776723430868782,True
+1873417,JavaScript Engine,JavaScript Engine,0.47510799753104754,True
+1873423,Networking,Networking,0.33069578547179435,False
+1873424,Audio/Video: Playback,Audio/Video: Playback,0.8771489319790289,True
+1873456,Graphics,Graphics,0.6190050205508437,True
+1873463,Layout,Networking,0.38079582727521233,False
+1873507,Graphics,Graphics,0.726830638648827,True
+1873530,Layout,JavaScript Engine,0.2636541649340358,False
+1873538,JavaScript Engine,JavaScript Engine,0.9602871859977425,True
+1873541,Graphics,Graphics,0.33584487352539805,False
+1873563,Layout,Layout,0.9455133005872424,True
+1873564,JavaScript Engine,JavaScript Engine,0.4716273492945504,True
+1873566,JavaScript Engine,JavaScript Engine,0.9448187711803907,True
+1873583,JavaScript Engine,JavaScript Engine,0.45630864473755933,True
+1873596,Audio/Video: Playback,Audio/Video: Playback,0.634957101626718,True
+1873603,Graphics,Graphics,0.5064975407398514,True
+1873610,JavaScript Engine,JavaScript Engine,0.4382204561067723,True
+1873637,JavaScript Engine,JavaScript Engine,0.9188809756870341,True
+1873654,Networking,Audio/Video: Playback,0.26456970801999136,False
+1873663,Audio/Video: Playback,Audio/Video: Playback,0.604984055934094,True
+1873669,Networking,Audio/Video: Playback,0.35101390595636517,False
+1873721,Layout,Layout,0.7657258202339181,True
+1873740,Layout,Layout,0.6262117229687976,True
+1873742,Layout,Layout,0.47540506293597207,True
+1873757,Layout,Layout,0.8763946709366689,True
+1873768,JavaScript Engine,JavaScript Engine,0.5067784357774604,True
+1873796,Graphics,Graphics,0.42796174445184554,True
+1873808,Layout,Audio/Video: Playback,0.4162275172927986,True
+1873810,Layout,Layout,0.576966987692074,True
+1873827,JavaScript Engine,JavaScript Engine,0.3240187096858526,False
+1873856,JavaScript Engine,JavaScript Engine,0.9121583395166879,True
+1873874,Networking,Networking,0.7528480295233221,True
+1873889,Layout,Layout,0.9593067351603659,True
+1873898,Networking,Networking,0.33866189746238906,False
+1873906,Networking,Networking,0.4461531068730899,True
+1873915,Networking,Networking,0.36012385633606947,False
+1873927,Graphics,Graphics,0.6328138330276817,True
+1873938,JavaScript Engine,JavaScript Engine,0.736989473053752,True
+1873940,Networking,Networking,0.2861251231218626,False
+1873944,Networking,Networking,0.3484779873125632,False
+1873955,Networking,Layout,0.28992295180670713,False
+1873964,JavaScript Engine,JavaScript Engine,0.2957840232521091,False
+1873973,Networking,Graphics,0.29108227519090796,False
+1873976,Networking,Audio/Video: Playback,0.30910669385878986,False
+1873996,Graphics,Graphics,0.37247855941862723,False
+1874033,Layout,Layout,0.3247106182794129,False
+1874055,JavaScript Engine,JavaScript Engine,0.950284084187141,True
+1874069,Layout,Layout,0.7122926725552198,True
+1874079,Layout,JavaScript Engine,0.28527826567234493,False
+1874094,Networking,Networking,0.7110986521602851,True
+1874117,Networking,JavaScript Engine,0.2888020275217512,False
+1874118,Networking,Networking,0.3154486861624206,False
+1874119,Networking,JavaScript Engine,0.4159713028446081,True
+1874121,Audio/Video: Playback,Graphics,0.3119722371156745,False
+1874137,Networking,Networking,0.45212300729841953,True
+1874143,Networking,Graphics,0.33898802643275483,False
+1874163,JavaScript Engine,JavaScript Engine,0.2417186382850495,False
+1874222,Graphics,Graphics,0.350505456309495,False
+1874241,Graphics,Graphics,0.3017159727938128,False
+1874242,Layout,Layout,0.505605076763574,True
+1874248,JavaScript Engine,Layout,0.48178900419324766,True
+1874258,Audio/Video: Playback,Networking,0.39356105615019327,False
+1874273,Graphics,JavaScript Engine,0.2879905634180233,False
+1874336,Layout,Layout,0.5972301103612362,True
+1874340,Layout,Layout,0.4218185254294281,True
+1874372,Graphics,Audio/Video: Playback,0.3128981687105742,False
+1874457,JavaScript Engine,JavaScript Engine,0.9481248505745508,True
+1874461,Graphics,Graphics,0.2774327487080883,False
+1874474,Graphics,Graphics,0.46962956580297693,True
+1874502,JavaScript Engine,JavaScript Engine,0.5194810553118393,True
+1874516,Graphics,Graphics,0.825785651511639,True
+1874517,Layout,Layout,0.9742704373140336,True
+1874520,Audio/Video: Playback,Audio/Video: Playback,0.6310848614219877,True
+1874529,Audio/Video: Playback,Audio/Video: Playback,0.8773079008649978,True
+1874531,Audio/Video: Playback,Audio/Video: Playback,0.5514769147664663,True
+1874545,JavaScript Engine,JavaScript Engine,0.9536972102587986,True
+1874569,Layout,Layout,0.9142023859250028,True
+1874571,Layout,Layout,0.9253128416133208,True
+1874574,JavaScript Engine,JavaScript Engine,0.2784861436548986,False
+1874577,JavaScript Engine,Graphics,0.314953382406194,False
+1874585,Graphics,Graphics,0.461133530528868,True
+1874597,Graphics,Graphics,0.6936423553401677,True
+1874606,Layout,Layout,0.35852879686564537,False
+1874608,Networking,Networking,0.7260540770935627,True
+1874616,Audio/Video: Playback,Graphics,0.4426375716112391,True
+1874618,Audio/Video: Playback,Audio/Video: Playback,0.76864005884865,True
+1874632,JavaScript Engine,JavaScript Engine,0.5571040336808746,True
+1874634,JavaScript Engine,JavaScript Engine,0.41151624661558384,True
+1874681,Layout,Layout,0.9686603192351072,True
+1874699,JavaScript Engine,Graphics,0.29723922732522573,False
+1874714,Layout,Layout,0.8087869480825846,True
+1874723,Audio/Video: Playback,Audio/Video: Playback,0.6162833007181141,True
+1874725,Layout,Layout,0.9283518706751354,True
+1874734,Layout,Layout,0.7733040174501048,True
+1874740,Graphics,Graphics,0.6883543389688777,True
+1874751,Layout,Layout,0.34292628486173776,False
+1874754,Layout,Layout,0.7004259355584038,True
+1874761,Layout,Layout,0.5002015013049994,True
+1874785,JavaScript Engine,JavaScript Engine,0.3442541522900333,False
+1874794,JavaScript Engine,JavaScript Engine,0.9047393116446939,True
+1874803,Graphics,JavaScript Engine,0.33420804440055746,False
+1874811,Layout,Graphics,0.5115523238210461,True
+1874823,Layout,Networking,0.39496144348221446,False
+1874872,Layout,Layout,0.845963297255201,True
+1874874,Layout,Layout,0.4154805508743692,True
+1874878,JavaScript Engine,JavaScript Engine,0.756752493032056,True
+1874897,Layout,Audio/Video: Playback,0.3001290955858757,False
+1874905,JavaScript Engine,JavaScript Engine,0.4872759471452418,True
+1874953,Layout,Layout,0.7363846880388472,True
+1875001,Networking,Graphics,0.3757622957068217,False
+1875017,JavaScript Engine,JavaScript Engine,0.9472454548162316,True
+1875021,JavaScript Engine,JavaScript Engine,0.9452040406460475,True
+1875032,JavaScript Engine,Layout,0.2873161371554469,False
+1875049,JavaScript Engine,JavaScript Engine,0.9296236824141305,True
+1875068,Networking,Graphics,0.3046513277894047,False
+1875089,JavaScript Engine,JavaScript Engine,0.9255922723377923,True
+1875095,Audio/Video: Playback,Networking,0.31921448312574513,False
+1875096,JavaScript Engine,JavaScript Engine,0.3170870415639098,False
+1875114,JavaScript Engine,JavaScript Engine,0.588913223630032,True
+1875118,Networking,Networking,0.7945961305149876,True
+1875119,Networking,Networking,0.7945961305149876,True
+1875174,Audio/Video: Playback,Networking,0.3681911933683153,False
+1875202,JavaScript Engine,Graphics,0.44026302164066883,True
+1875322,Audio/Video: Playback,JavaScript Engine,0.3047854062364569,False
+1875363,JavaScript Engine,Graphics,0.30767019989896655,False
+1875364,Graphics,Graphics,0.26707326990709823,False
+1875366,Audio/Video: Playback,Audio/Video: Playback,0.34950830310290226,False
+1875388,Layout,Layout,0.9204594399747436,True
+1875403,Audio/Video: Playback,Graphics,0.35514322568944723,False
+1875459,JavaScript Engine,Networking,0.43399821101064523,True
+1875467,Layout,Layout,0.7037091416744368,True
+1875496,Audio/Video: Playback,Networking,0.342528455521343,False
+1875518,Audio/Video: Playback,Audio/Video: Playback,0.918749942479639,True
+1875531,Audio/Video: Playback,Audio/Video: Playback,0.9281105258387226,True
+1875549,JavaScript Engine,JavaScript Engine,0.5972193938049452,True
+1875569,Layout,JavaScript Engine,0.24577425054992985,False
+1875573,Audio/Video: Playback,Audio/Video: Playback,0.3816951596311242,False
+1875581,Audio/Video: Playback,Audio/Video: Playback,0.5410518812845253,True
+1875599,Graphics,JavaScript Engine,0.3191359202994387,False
+1875650,JavaScript Engine,JavaScript Engine,0.7091470644184313,True
+1875671,Graphics,Graphics,0.5132785745453597,True
+1875701,Networking,Networking,0.6552123306665322,True
+1875703,Audio/Video: Playback,Graphics,0.30665397176288217,False
+1875718,Networking,Graphics,0.3324345607493362,False
+1875720,Graphics,Graphics,0.7079029380054422,True
+1875742,JavaScript Engine,JavaScript Engine,0.9234520364756844,True
+1875745,Audio/Video: Playback,Graphics,0.3298241013966993,False
+1875749,Layout,Layout,0.31510641506154424,False
+1875797,JavaScript Engine,Graphics,0.4720686363969715,True
+1875821,JavaScript Engine,JavaScript Engine,0.7048731287094641,True
+1875857,JavaScript Engine,JavaScript Engine,0.5138471226264824,True
+1875875,JavaScript Engine,JavaScript Engine,0.9570451804836297,True
+1875894,JavaScript Engine,JavaScript Engine,0.7779880044870378,True
+1875902,Graphics,Graphics,0.6772579649135608,True
+1875910,Layout,Layout,0.4204452894725874,True
+1875937,Graphics,Audio/Video: Playback,0.5258131687649741,True
+1875980,Graphics,Audio/Video: Playback,0.26285637670303574,False
+1875983,JavaScript Engine,Graphics,0.290381205965448,False
+1875984,Layout,Graphics,0.3763195669131067,False
+1876025,Layout,Layout,0.959840354087756,True
+1876057,Layout,Graphics,0.39385039650594705,False
+1876145,JavaScript Engine,JavaScript Engine,0.9185306914000559,True
+1876243,Graphics,Graphics,0.6939534335605239,True
+1876268,Layout,Layout,0.37100125282200586,False
+1876274,Networking,Graphics,0.323796052805265,False
+1876281,JavaScript Engine,JavaScript Engine,0.7334051178525215,True
+1876282,Networking,Networking,0.9625607923192728,True
+1876285,Graphics,Graphics,0.7034115298912557,True
+1876314,Audio/Video: Playback,Audio/Video: Playback,0.7786529097017991,True
+1876380,Graphics,Graphics,0.27006101309377817,False
+1876404,JavaScript Engine,JavaScript Engine,0.6172287215363736,True
+1876414,Audio/Video: Playback,Audio/Video: Playback,0.34364301638279,False
+1876423,Networking,Networking,0.5882949666508934,True
+1876434,JavaScript Engine,Graphics,0.37007033175161935,False
+1876460,Audio/Video: Playback,Audio/Video: Playback,0.28007477927546687,False
+1876464,Audio/Video: Playback,Audio/Video: Playback,0.4873926140115884,True
+1876483,Networking,JavaScript Engine,0.40995948478767485,True
+1876491,Networking,Graphics,0.4057233712470335,True
+1876520,JavaScript Engine,Networking,0.2801418731373945,False
+1876534,Networking,JavaScript Engine,0.5281024276670733,True
+1876544,Graphics,Graphics,0.5348802415884032,True
+1876550,JavaScript Engine,Graphics,0.3520024706468666,False
+1876572,JavaScript Engine,JavaScript Engine,0.9725879841080369,True
+1876583,Layout,Layout,0.8170115867335744,True
+1876634,Networking,Networking,0.9296781346747529,True
+1876648,Layout,Layout,0.3828897973872404,False
+1876660,JavaScript Engine,Graphics,0.37492023517292056,False
+1876668,Audio/Video: Playback,Audio/Video: Playback,0.3997842577493864,False
+1876677,Layout,Layout,0.6084375773048165,True
+1876709,Audio/Video: Playback,Audio/Video: Playback,0.6896341219875677,True
+1876718,Layout,JavaScript Engine,0.323591509035538,False
+1876731,Networking,Networking,0.3520944972107535,False
+1876739,JavaScript Engine,JavaScript Engine,0.3028201791773071,False
+1876749,Graphics,Graphics,0.3477652021575128,False
+1876783,JavaScript Engine,Graphics,0.3559726399954349,False
+1876811,Layout,JavaScript Engine,0.4446027335090198,True
+1876816,Audio/Video: Playback,Audio/Video: Playback,0.6552937621492309,True
+1876839,Layout,Layout,0.9865132626146502,True
+1876863,Layout,Layout,0.8430986776100085,True
+1876867,Layout,JavaScript Engine,0.36861790638358266,False
+1876938,JavaScript Engine,JavaScript Engine,0.7925583728577884,True
+1876940,Audio/Video: Playback,Audio/Video: Playback,0.33504681929355906,False
+1876941,Graphics,JavaScript Engine,0.6771541091602181,True
+1876952,Networking,Networking,0.2535807890401524,False
+1877000,Networking,Networking,0.3427686074282378,False
+1877006,Audio/Video: Playback,Networking,0.29773163866759716,False
+1877012,Networking,Audio/Video: Playback,0.2754535575741416,False
+1877044,JavaScript Engine,JavaScript Engine,0.9047393116446939,True
+1877083,JavaScript Engine,Graphics,0.31701897370191273,False
+1877122,JavaScript Engine,JavaScript Engine,0.380943144896407,False
+1877152,Networking,Audio/Video: Playback,0.34483904485213185,False
+1877153,Graphics,Graphics,0.6869440659699504,True
+1877156,Graphics,Graphics,0.830470581065028,True
+1877193,JavaScript Engine,JavaScript Engine,0.4441253211122442,True
+1877221,Audio/Video: Playback,Audio/Video: Playback,0.4388626016131146,True
+1877249,JavaScript Engine,Graphics,0.39419348500581436,False
+1877258,JavaScript Engine,JavaScript Engine,0.2942897059371088,False
+1877259,Audio/Video: Playback,Audio/Video: Playback,0.7816220881992685,True
+1877312,JavaScript Engine,JavaScript Engine,0.3293075251887109,False
+1877318,Layout,Layout,0.8327715163766423,True
+1877319,Audio/Video: Playback,Audio/Video: Playback,0.517141065687557,True
+1877335,Layout,Layout,0.9803297007894703,True
+1877341,Graphics,Graphics,0.3208143475892674,False
+1877351,Audio/Video: Playback,Audio/Video: Playback,0.9302453172840204,True
+1877381,JavaScript Engine,JavaScript Engine,0.9002699742450434,True
+1877401,Layout,Graphics,0.3485297499234327,False
+1877406,JavaScript Engine,JavaScript Engine,0.7716335269291659,True
+1877525,Networking,JavaScript Engine,0.27170945061764956,False
+1877531,Layout,Graphics,0.4563791198021752,True
+1877569,Networking,Networking,0.9296781346747529,True
+1877571,Layout,Graphics,0.3019094952570001,False
+1877586,JavaScript Engine,JavaScript Engine,0.5530307117227892,True
+1877606,JavaScript Engine,JavaScript Engine,0.7872027154146262,True
+1877620,JavaScript Engine,Networking,0.2459183812046426,False
+1877638,Audio/Video: Playback,Audio/Video: Playback,0.4651033642832485,True
+1877703,JavaScript Engine,JavaScript Engine,0.335226130742967,False
+1877726,Graphics,Graphics,0.41538031400508246,True
+1877753,Networking,Graphics,0.27166307706645154,False
+1877783,JavaScript Engine,JavaScript Engine,0.31758384632471487,False
+1877791,JavaScript Engine,Layout,0.27398831644109306,False
+1877792,JavaScript Engine,Networking,0.5906918139559597,False
+1877817,Layout,Graphics,0.27750662135879883,False
+1877822,JavaScript Engine,JavaScript Engine,0.6467561603920794,True
+1877824,JavaScript Engine,Audio/Video: Playback,0.314512726253632,False
+1877831,JavaScript Engine,JavaScript Engine,0.3416836190200513,False
+1877835,JavaScript Engine,JavaScript Engine,0.7138960303915753,True
+1877860,Audio/Video: Playback,Audio/Video: Playback,0.8136089900208767,True
+1877862,JavaScript Engine,JavaScript Engine,0.3416836190200513,False
+1877922,JavaScript Engine,JavaScript Engine,0.4559399254291798,True
+1877933,Layout,Layout,0.8851523873302286,True
+1877954,JavaScript Engine,JavaScript Engine,0.7407711249701538,True
+1878001,Networking,JavaScript Engine,0.34696681614808284,False
+1878011,Audio/Video: Playback,Audio/Video: Playback,0.3455286597159966,False
+1878016,Audio/Video: Playback,Networking,0.33163257338935276,False
+1878039,Audio/Video: Playback,JavaScript Engine,0.5481774807207139,True
+1878046,Graphics,Audio/Video: Playback,0.28839943971229576,False
+1878098,JavaScript Engine,JavaScript Engine,0.47341124906416404,True
+1878102,Layout,JavaScript Engine,0.2914132688091167,False
+1878103,JavaScript Engine,JavaScript Engine,0.22819227021301797,False
+1878105,Layout,Layout,0.768599982142342,True
+1878153,Audio/Video: Playback,Audio/Video: Playback,0.8799756356757196,True
+1878186,Graphics,Graphics,0.4485907559361961,True
+1878188,Layout,Layout,0.5642067708817978,True
+1878261,JavaScript Engine,JavaScript Engine,0.7078796496048196,True
+1878340,JavaScript Engine,JavaScript Engine,0.3416836190200513,False
+1878346,Layout,Networking,0.3069358353443414,False
+1878378,JavaScript Engine,JavaScript Engine,0.7357665623317934,True
+1878384,JavaScript Engine,JavaScript Engine,0.5623348246302583,True
+1878387,Layout,Layout,0.8856795159261536,True
+1878398,Audio/Video: Playback,Audio/Video: Playback,0.7203202871602412,True
+1878427,Layout,Networking,0.630834326438197,True
+1878433,Layout,Layout,0.4164170630431884,True
+1878437,Graphics,Graphics,0.6270274352218816,True
+1878452,JavaScript Engine,JavaScript Engine,0.5604787007512916,True
+1878466,JavaScript Engine,JavaScript Engine,0.6201245542289604,True
+1878482,Graphics,Layout,0.3325441368971409,False
+1878495,JavaScript Engine,JavaScript Engine,0.8333281749836396,True
+1878496,JavaScript Engine,JavaScript Engine,0.9389304720608777,True
+1878497,JavaScript Engine,JavaScript Engine,0.8324163110671816,True
+1878498,JavaScript Engine,JavaScript Engine,0.8161215254131617,True
+1878503,Audio/Video: Playback,Audio/Video: Playback,0.8029877820259339,True
+1878508,JavaScript Engine,JavaScript Engine,0.9302180371605154,True
+1878511,JavaScript Engine,JavaScript Engine,0.3421711996079637,False
+1878527,Audio/Video: Playback,Audio/Video: Playback,0.8575521092192265,True
+1878586,JavaScript Engine,JavaScript Engine,0.9047393116446939,True
+1878594,JavaScript Engine,Networking,0.25628847066353144,False
+1878609,Layout,Layout,0.722345520738026,True
+1878616,Graphics,Graphics,0.4110336825539373,True
+1878657,JavaScript Engine,Networking,0.32994954456949144,False
+1878659,JavaScript Engine,JavaScript Engine,0.524030682598287,True
+1878660,JavaScript Engine,JavaScript Engine,0.5518967766833924,True
+1878667,Audio/Video: Playback,Audio/Video: Playback,0.45289223803987044,True
+1878677,Graphics,Graphics,0.7707226718862626,True
+1878713,Audio/Video: Playback,Graphics,0.2682250314217308,False
+1878714,Audio/Video: Playback,Layout,0.3133389423348931,False
+1878773,JavaScript Engine,JavaScript Engine,0.29081955144761956,False
+1878776,Audio/Video: Playback,Audio/Video: Playback,0.3475459566069492,False
+1878817,JavaScript Engine,JavaScript Engine,0.5486182261697164,True
+1878824,Layout,Layout,0.5786311375874661,True
+1878831,Networking,Networking,0.6717953038175603,True
+1878861,Networking,Audio/Video: Playback,0.24498940217055123,False
+1878877,Layout,Layout,0.7816716035526061,True
+1878895,Networking,JavaScript Engine,0.3770836688557159,False
+1878899,Networking,Networking,0.3074349053121881,False
+1878912,Graphics,Graphics,0.48179111048182166,True
+1878940,Networking,Networking,0.6030260954197156,True
+1878945,Audio/Video: Playback,Graphics,0.48902507692202807,True
+1878952,Layout,Layout,0.9570284058657799,True
+1878953,Layout,Layout,0.9751410113892118,True
+1878963,JavaScript Engine,Graphics,0.4206913013688853,True
+1878989,JavaScript Engine,Graphics,0.3413876953487353,False
+1878995,Layout,Layout,0.9241517409921886,True
+1879016,JavaScript Engine,Networking,0.2748711654691941,False
+1879048,JavaScript Engine,JavaScript Engine,0.9740646745759209,True
+1879101,Graphics,Audio/Video: Playback,0.9310707206194642,True
+1879105,Graphics,Graphics,0.5046625840213403,True
+1879111,Audio/Video: Playback,Audio/Video: Playback,0.8171483766060105,True
+1879123,JavaScript Engine,Graphics,0.26556456769129005,False
+1879143,JavaScript Engine,JavaScript Engine,0.2889532672393586,False
+1879166,JavaScript Engine,JavaScript Engine,0.7588790842752158,True
+1879176,Layout,Layout,0.5911024957285101,True
+1879227,Networking,Networking,0.31880699859541695,False
+1879253,Layout,Layout,0.8263262813526565,True
+1879269,Graphics,Graphics,0.7100290760625074,True
+1879292,Layout,Layout,0.45200265607787554,True
+1879317,Networking,Networking,0.4273814341819238,True
+1879335,Networking,Networking,0.31770544851584936,False
+1879351,JavaScript Engine,JavaScript Engine,0.9255804710638623,True
+1879352,Audio/Video: Playback,JavaScript Engine,0.39555853107694183,False
+1879357,JavaScript Engine,Graphics,0.30704371150650034,False
+1879379,Layout,Layout,0.9343436581510989,True
+1879387,Networking,Networking,0.33454081239486855,False
+1879417,Audio/Video: Playback,Audio/Video: Playback,0.8536958008434141,True
+1879421,Graphics,Graphics,0.5930099030169349,True
+1879424,Graphics,Graphics,0.43298723512787946,True
+1879425,Graphics,Graphics,0.7723701268565527,True
+1879445,Audio/Video: Playback,Audio/Video: Playback,0.7574949337486728,True
+1879464,Graphics,Audio/Video: Playback,0.28738069659857807,False
+1879472,Graphics,Layout,0.29763148770665065,False
+1879504,Graphics,Graphics,0.8855457600837575,True
+1879521,Graphics,Graphics,0.6157105707977695,True
+1879523,Layout,Layout,0.9783767669033485,True
+1879571,Layout,JavaScript Engine,0.5387060202414945,True
+1879661,JavaScript Engine,JavaScript Engine,0.6106142267183383,True
+1879664,Graphics,Audio/Video: Playback,0.4558667033629444,True
+1879668,Graphics,Graphics,0.6547502743862494,True
+1879698,Networking,Networking,0.713469785114831,True
+1879699,JavaScript Engine,Graphics,0.3721234778667998,False
+1879715,Audio/Video: Playback,Audio/Video: Playback,0.5249706715018473,True
+1879740,Audio/Video: Playback,Graphics,0.3768686647091098,False
+1879753,JavaScript Engine,Graphics,0.5034770406211382,True
+1879783,JavaScript Engine,JavaScript Engine,0.6100808849972768,True
+1879833,Graphics,Audio/Video: Playback,0.35814093752689935,False
+1879836,Layout,Layout,0.9196910249784023,True
+1879903,Audio/Video: Playback,Graphics,0.5453596401827415,True
+1879951,Audio/Video: Playback,Audio/Video: Playback,0.5268492970428159,True
+1879953,Graphics,Audio/Video: Playback,0.8568693830545923,True
+1879955,Layout,Layout,0.8210466919200439,True
+1879956,Layout,Layout,0.9627064796504249,True
+1879957,Layout,Layout,0.5036726731576266,True
+1879997,JavaScript Engine,Graphics,0.25462750187366756,False
+1880003,JavaScript Engine,JavaScript Engine,0.8427654276500738,True
+1880011,Graphics,Graphics,0.4809016832303251,True
+1880016,Graphics,Graphics,0.35575411113820765,False
+1880027,Layout,Layout,0.8115784806758007,True
+1880044,JavaScript Engine,Graphics,0.28850996394806666,False
+1880093,Layout,Graphics,0.47488955139900507,True
+1880104,JavaScript Engine,Graphics,0.313517223569264,False
+1880151,JavaScript Engine,JavaScript Engine,0.39152105788460256,False
+1880153,Audio/Video: Playback,Audio/Video: Playback,0.5644997344965088,True
+1880182,Networking,Networking,0.5378733372111472,True
+1880195,Layout,Layout,0.5078405748217534,True
+1880197,Graphics,Graphics,0.6270274352218816,True
+1880203,Networking,Networking,0.5807163449729917,True
+1880247,Networking,Networking,0.6966196510411605,True
+1880266,JavaScript Engine,JavaScript Engine,0.8898775784077,True
+1880289,Audio/Video: Playback,Audio/Video: Playback,0.5236077438479797,True
+1880304,JavaScript Engine,JavaScript Engine,0.37601055940507594,False
+1880312,Graphics,Audio/Video: Playback,0.572811072254367,True
+1880326,Audio/Video: Playback,JavaScript Engine,0.4704172435476599,False
+1880338,Networking,Audio/Video: Playback,0.3683464657617382,False
+1880346,Graphics,Graphics,0.4765202256601893,True
+1880361,Layout,Layout,0.7444704250090058,True
+1880400,Audio/Video: Playback,Networking,0.4894218820336582,True
+1880402,Layout,Layout,0.7034414921862614,True
+1880407,Networking,Graphics,0.31177779539130235,False
+1880425,Audio/Video: Playback,Audio/Video: Playback,0.4717628759683973,True
+1880433,Networking,Networking,0.3309020027982575,False
+1880444,JavaScript Engine,JavaScript Engine,0.8646409068731906,True
+1880453,JavaScript Engine,JavaScript Engine,0.3796394509224617,False
+1880456,JavaScript Engine,Graphics,0.26372193710724184,False
+1880461,JavaScript Engine,Audio/Video: Playback,0.32316611325907485,False
+1880462,JavaScript Engine,JavaScript Engine,0.5200839343384482,True
+1880464,JavaScript Engine,Graphics,0.2855103981437174,False
+1880491,Networking,Graphics,0.40811972958916015,True
+1880499,Networking,Networking,0.9328895658853562,True
+1880519,JavaScript Engine,JavaScript Engine,0.5862129723140811,True
+1880528,Networking,Graphics,0.33505628130923787,False
+1880536,Audio/Video: Playback,Audio/Video: Playback,0.8067347097635037,True
+1880574,Layout,Layout,0.9630001797349882,True
+1880580,JavaScript Engine,JavaScript Engine,0.9047393116446939,True
+1880605,Graphics,Layout,0.3778888732086185,False
+1880624,Networking,Networking,0.7844267076324838,True
+1880637,Audio/Video: Playback,Audio/Video: Playback,0.5339746568059429,True
+1880673,Networking,Audio/Video: Playback,0.7704314373699132,True
+1880708,JavaScript Engine,Graphics,0.5196106585454693,True
+1880728,Graphics,Graphics,0.3332621016420341,False
+1880738,JavaScript Engine,JavaScript Engine,0.9472250793884421,True
+1880794,Graphics,Graphics,0.6548231106296389,True
+1880818,JavaScript Engine,JavaScript Engine,0.898151072714783,True
+1880845,Graphics,Graphics,0.43943436277530873,True
+1880847,Graphics,Graphics,0.3342182680467328,False
+1880850,Networking,Networking,0.9190164208930499,True
+1880869,Layout,Layout,0.6190264244891606,True
+1880875,Layout,Layout,0.5216226041490749,True
+1880878,JavaScript Engine,JavaScript Engine,0.6577328620429591,True
+1880926,Graphics,Graphics,0.7965002028411567,True
+1880928,Layout,Layout,0.4074885914730948,True
+1880934,Graphics,Audio/Video: Playback,0.3835869921180265,False
+1880938,Graphics,JavaScript Engine,0.3358793912716417,False
+1880985,JavaScript Engine,JavaScript Engine,0.5372727918975565,True
+1881017,Layout,Graphics,0.3832474722116935,False
+1881040,Networking,Audio/Video: Playback,0.295630829046847,False
+1881093,Audio/Video: Playback,Audio/Video: Playback,0.411437880698009,False
+1881102,Layout,Graphics,0.3035783971388534,False
+1881113,Layout,Networking,0.2969066207732641,False
+1881114,Networking,Networking,0.56089644718757,True
+1881127,Audio/Video: Playback,Audio/Video: Playback,0.918749942479639,True
+1881176,JavaScript Engine,Graphics,0.3160046676317336,False
+1881185,Audio/Video: Playback,Graphics,0.44242700334513724,True
+1881202,JavaScript Engine,JavaScript Engine,0.9463982612965246,True
+1881203,Audio/Video: Playback,Audio/Video: Playback,0.6318728540198113,True
+1881204,Networking,JavaScript Engine,0.42049589139382426,True
+1881283,Networking,Audio/Video: Playback,0.37362766497518035,False
+1881307,Networking,Networking,0.5935943622705705,True
+1881310,JavaScript Engine,Graphics,0.3743610688344678,False
+1881322,JavaScript Engine,JavaScript Engine,0.9147790643441933,True
+1881323,JavaScript Engine,JavaScript Engine,0.9188545749093503,True
+1881334,Networking,Networking,0.948636127965939,True
+1881343,Audio/Video: Playback,Audio/Video: Playback,0.7714578282848646,True
+1881367,Layout,Layout,0.35965874528204717,False
+1881375,Layout,Layout,0.7737038239539537,True
+1881384,Graphics,Graphics,0.6721557089379091,True
+1881444,Networking,JavaScript Engine,0.34692110654593644,False
+1881569,Graphics,Graphics,0.406251170520592,True
+1881589,Audio/Video: Playback,JavaScript Engine,0.2562304248289932,False
+1881603,Graphics,Graphics,0.717044492336909,True
+1881608,Audio/Video: Playback,Graphics,0.4375104321715856,True
+1881614,Audio/Video: Playback,Audio/Video: Playback,0.6933846366047604,True
+1881617,Audio/Video: Playback,Audio/Video: Playback,0.4547989748026113,True
+1881620,Audio/Video: Playback,Audio/Video: Playback,0.650463884571031,True
+1881639,Networking,Networking,0.6395756710278898,True
+1881667,Graphics,Graphics,0.8481109998018422,True
+1881682,JavaScript Engine,JavaScript Engine,0.6388425649446671,True
+1881737,Networking,Networking,0.7083871816723145,True
+1881791,Networking,Audio/Video: Playback,0.3315847201683256,False
+1881801,Networking,Graphics,0.33616810422748633,False
+1881806,Audio/Video: Playback,Graphics,0.44242700334513724,True
+1881843,JavaScript Engine,Graphics,0.4139557254706072,True
+1881884,Networking,Graphics,0.3066919577645069,False
+1881910,JavaScript Engine,Graphics,0.4200466320230218,True
+1881986,Networking,Graphics,0.40929494908639713,True
+1881987,Audio/Video: Playback,Audio/Video: Playback,0.3361659395260897,False
+1881995,JavaScript Engine,Graphics,0.30848599337019006,False
+1882001,Graphics,Audio/Video: Playback,0.41089241747164895,True
+1882002,Graphics,Audio/Video: Playback,0.49161516618384377,True
+1882016,Audio/Video: Playback,Graphics,0.684150014539241,True
+1882022,Audio/Video: Playback,Audio/Video: Playback,0.9655897123002425,True
+1882026,Layout,Audio/Video: Playback,0.5005901160499184,True
+1882041,Layout,Layout,0.9719725856333931,True
+1882132,Audio/Video: Playback,Graphics,0.25036490302959075,False
+1882148,Audio/Video: Playback,JavaScript Engine,0.4443819801599301,True
+1882153,Layout,Layout,0.8657027702259593,True
+1882154,Audio/Video: Playback,Graphics,0.47475175577200196,True
+1882182,Graphics,JavaScript Engine,0.4600383169789715,True
+1882200,Layout,Layout,0.9449324980290275,True
+1882205,Audio/Video: Playback,Audio/Video: Playback,0.6122305918117588,True
+1882218,JavaScript Engine,JavaScript Engine,0.7562335202851189,True
+1882251,Audio/Video: Playback,Audio/Video: Playback,0.9291709732049602,True
+1882302,Layout,Graphics,0.300034681367283,False
+1882331,Networking,Audio/Video: Playback,0.40849448164251734,True
+1882336,Graphics,JavaScript Engine,0.3134030271888058,False
+1882423,JavaScript Engine,JavaScript Engine,0.9047393116446939,True
+1882456,Networking,Graphics,0.30764134531616677,False
+1882472,JavaScript Engine,JavaScript Engine,0.42319254896807795,True
+1882548,Networking,Graphics,0.30221176437502933,False
+1882567,Audio/Video: Playback,Audio/Video: Playback,0.3251972166495428,False
+1882623,Audio/Video: Playback,Audio/Video: Playback,0.3674545293970464,False
+1882635,Networking,Networking,0.7999785453482143,True
+1882659,Graphics,Graphics,0.6987117299314137,True
+1882664,JavaScript Engine,JavaScript Engine,0.36310823613728416,False
+1882688,Graphics,Audio/Video: Playback,0.4394277968394207,True
+1882691,Audio/Video: Playback,Audio/Video: Playback,0.742555636575717,True
+1882693,Graphics,Graphics,0.6043576486439906,True
+1882709,Layout,Graphics,0.6738062985393135,True
+1882789,JavaScript Engine,Audio/Video: Playback,0.32500750951994745,False
+1882860,Audio/Video: Playback,Audio/Video: Playback,0.3752365873255385,False
+1882933,Graphics,Graphics,0.5865500313543144,True
+1882942,Layout,Audio/Video: Playback,0.37937260707837317,False
+1883008,Layout,Layout,0.7606731520563971,True
+1883017,JavaScript Engine,JavaScript Engine,0.35379499420751265,False
+1883023,Layout,Layout,0.9719116851174793,True
+1883033,Networking,Layout,0.4393138520082894,True
+1883098,Layout,Layout,0.8874129027480974,True
+1883158,Audio/Video: Playback,Graphics,0.4992599482716962,True
+1883171,Networking,Networking,0.9305854498254547,True
+1883179,JavaScript Engine,JavaScript Engine,0.5751687020730484,True
+1883193,JavaScript Engine,JavaScript Engine,0.9416538283378133,True
+1883208,Layout,Layout,0.8762658792837434,True
+1883257,Audio/Video: Playback,Audio/Video: Playback,0.614545686326532,True
+1883282,Networking,Networking,0.31029963788071174,False
+1883283,Audio/Video: Playback,Graphics,0.521484955115951,True
+1883298,JavaScript Engine,JavaScript Engine,0.2698539486346078,False
+1883330,Audio/Video: Playback,Audio/Video: Playback,0.3635454244771655,False
+1883348,Audio/Video: Playback,Graphics,0.42564703797170705,True
+1883376,JavaScript Engine,Graphics,0.2786966996788402,False
+1883409,Layout,Layout,0.6989250612228033,True
+1883479,Graphics,Graphics,0.4933094366481265,True
+1883508,Graphics,Graphics,0.7300566359544104,True
+1883512,Networking,Networking,0.5893522124579771,True
+1883525,Graphics,Graphics,0.642107746795278,True
+1883528,JavaScript Engine,Layout,0.3738735236210473,False
+1883533,Layout,Layout,0.3593687734579595,False
+1883542,JavaScript Engine,JavaScript Engine,0.4714713603059561,True
+1883559,Graphics,Graphics,0.2973745895417642,False
+1883577,Graphics,JavaScript Engine,0.3935699524025381,False
+1883654,Layout,Layout,0.6715905164895403,True
+1883693,Networking,Networking,0.6517590593424181,True
+1883697,JavaScript Engine,JavaScript Engine,0.8067480713721984,True
+1883710,Networking,Networking,0.36096697341123807,False
+1883738,Audio/Video: Playback,Graphics,0.9369897646736317,True
+1883761,JavaScript Engine,Graphics,0.44242700334513724,True
+1883766,JavaScript Engine,Networking,0.34625560616707424,False
+1883771,Layout,Layout,0.3689095412035761,False
+1883784,Audio/Video: Playback,Audio/Video: Playback,0.5620216506219964,True
+1883801,Networking,Audio/Video: Playback,0.34733396894465646,False
+1883812,JavaScript Engine,JavaScript Engine,0.89404181707622,True
+1883828,JavaScript Engine,JavaScript Engine,0.8700374440153948,True
+1883837,JavaScript Engine,JavaScript Engine,0.27546731722856366,False
+1883881,JavaScript Engine,Layout,0.40670174939924325,True
+1883889,Audio/Video: Playback,Audio/Video: Playback,0.9704965521408434,True
+1883896,Layout,JavaScript Engine,0.5465161588702253,True
+1883899,Audio/Video: Playback,Audio/Video: Playback,0.9302795348038332,True
+1883946,Audio/Video: Playback,Graphics,0.6935100283973472,True
+1883954,Networking,JavaScript Engine,0.28581103797727797,False
+1883970,JavaScript Engine,JavaScript Engine,0.6314883974499167,True
+1883976,Audio/Video: Playback,Audio/Video: Playback,0.7617112508433349,True
+1883982,Layout,Layout,0.42371676130904423,True
+1883987,JavaScript Engine,Graphics,0.3974729845711525,False
+1883997,Layout,Layout,0.30855315787510407,False
+1884006,Audio/Video: Playback,Audio/Video: Playback,0.8616705524146866,True
+1884012,Graphics,Graphics,0.5259379579895276,True
+1884016,Audio/Video: Playback,Audio/Video: Playback,0.5675904783258068,True
+1884026,Audio/Video: Playback,Audio/Video: Playback,0.5949276378152036,True
+1884027,Audio/Video: Playback,Graphics,0.44242700334513724,True
+1884028,Audio/Video: Playback,Graphics,0.34686722960740607,False
+1884029,Audio/Video: Playback,Audio/Video: Playback,0.6821625608162318,True
+1884042,Audio/Video: Playback,Graphics,0.24492486617303824,False
+1884050,JavaScript Engine,JavaScript Engine,0.29838729553959026,False
+1884060,Audio/Video: Playback,Networking,0.2574545977733529,False
+1884064,JavaScript Engine,JavaScript Engine,0.9047393116446939,True
+1884071,Graphics,Audio/Video: Playback,0.6286903773958238,True
+1884079,Audio/Video: Playback,Audio/Video: Playback,0.7306175225496666,True
+1884148,JavaScript Engine,Graphics,0.3145707930396901,False
+1884149,Networking,Networking,0.37764204043941135,False
+1884150,JavaScript Engine,JavaScript Engine,0.2751067033846184,False
+1884198,Audio/Video: Playback,Layout,0.2588176240894379,False
+1884199,Audio/Video: Playback,Audio/Video: Playback,0.5551762944051016,True
+1884209,Audio/Video: Playback,Audio/Video: Playback,0.6767769510524426,True
+1884239,Networking,Networking,0.5795357266960312,True
+1884244,Graphics,Graphics,0.5773975843514688,True
+1884268,JavaScript Engine,Graphics,0.3680253359695476,False
+1884269,Layout,Layout,0.7784851096293812,True
+1884275,Audio/Video: Playback,Graphics,0.44242700334513724,True
+1884287,JavaScript Engine,JavaScript Engine,0.7942848041510273,True
+1884299,Networking,Graphics,0.32695965290494505,False
+1884328,Audio/Video: Playback,Networking,0.2927798278643297,False
+1884360,JavaScript Engine,JavaScript Engine,0.8400363939868013,True
+1884430,JavaScript Engine,JavaScript Engine,0.759867900470008,True
+1884472,Layout,Graphics,0.3452695810884195,False
+1884505,Layout,Layout,0.47682879044112203,True
+1884528,Audio/Video: Playback,Audio/Video: Playback,0.7166702340080021,True
+1884529,Audio/Video: Playback,Audio/Video: Playback,0.8332659711915167,True
+1884531,Graphics,Graphics,0.668946440792133,True
+1884543,Audio/Video: Playback,Audio/Video: Playback,0.8975775901087284,True
+1884546,Graphics,Graphics,0.45439658713230585,True
+1884551,Audio/Video: Playback,Audio/Video: Playback,0.4713407034539526,True
+1884553,JavaScript Engine,JavaScript Engine,0.909287679597613,True
+1884569,Audio/Video: Playback,Audio/Video: Playback,0.7456688313457103,True
+1884597,Layout,Layout,0.5874896289747792,True
+1884600,Graphics,Graphics,0.4914263047796971,True
+1884645,Networking,Graphics,0.4047555709982427,True
+1884657,Audio/Video: Playback,Audio/Video: Playback,0.7617112508433349,True
+1884673,Networking,Networking,0.6266353488310631,True
+1884696,Audio/Video: Playback,Audio/Video: Playback,0.42445221196578037,True
+1884699,JavaScript Engine,JavaScript Engine,0.47805828543153545,True
+1884707,Audio/Video: Playback,Audio/Video: Playback,0.4348794488664288,True
+1884719,Audio/Video: Playback,Audio/Video: Playback,0.5575687909979897,True
+1884758,JavaScript Engine,Audio/Video: Playback,0.30833328033999,False
+1884762,Networking,Networking,0.35803229643352724,False
+1884804,Audio/Video: Playback,Audio/Video: Playback,0.5010440556679464,True
+1884821,Audio/Video: Playback,Audio/Video: Playback,0.7592255381715598,True
+1884824,Layout,Layout,0.9644760098622449,True
+1884836,Graphics,Graphics,0.2654536185461674,False
+1884837,JavaScript Engine,JavaScript Engine,0.8315688667364847,True
+1884846,Audio/Video: Playback,Graphics,0.2566897311685509,False
+1884885,Audio/Video: Playback,Graphics,0.3483248614996065,False
+1884909,Layout,Layout,0.46379654186919633,True
+1884913,Audio/Video: Playback,Graphics,0.35706170464249865,False
+1884927,JavaScript Engine,JavaScript Engine,0.34897072365521037,False
+1884958,JavaScript Engine,JavaScript Engine,0.906772898582746,True
+1884963,JavaScript Engine,JavaScript Engine,0.9498516669067292,True
+1885017,Layout,Layout,0.8833981986591614,True
+1885023,JavaScript Engine,JavaScript Engine,0.9357385127105173,True
+1885026,Audio/Video: Playback,Audio/Video: Playback,0.5334414414009887,True
+1885046,Audio/Video: Playback,Graphics,0.7352377851099673,True
+1885048,Layout,Layout,0.3360838347251237,False
+1885052,Layout,Layout,0.9411127521987477,True
+1885074,JavaScript Engine,JavaScript Engine,0.829276538269692,True
+1885088,JavaScript Engine,JavaScript Engine,0.4741365881947999,True
+1885089,Networking,Networking,0.8044391718404525,True
+1885106,Layout,Graphics,0.4694889738384593,True
+1885112,Graphics,Networking,0.33702667809394676,False
+1885197,Graphics,Graphics,0.5052550447841219,True
+1885254,Layout,Layout,0.9447820401955597,True
+1885255,Layout,Layout,0.640001074591681,True
+1885268,Audio/Video: Playback,Graphics,0.4035081558974597,True
+1885275,Graphics,Networking,0.2768765692690558,False
+1885350,Audio/Video: Playback,Graphics,0.2566897311685509,False
+1885396,Audio/Video: Playback,Audio/Video: Playback,0.596753581256758,True
+1885397,Graphics,Graphics,0.6410442088303341,False
+1885411,Layout,Layout,0.9715688670636741,True
+1885412,Layout,Layout,0.9689402936225763,True
+1885422,Audio/Video: Playback,Audio/Video: Playback,0.49823389626883047,True
+1885424,Audio/Video: Playback,Graphics,0.4518720592005768,True
+1885428,Graphics,Graphics,0.4677213134086624,True
+1885490,Graphics,Networking,0.2761444703733972,False
+1885503,Layout,Layout,0.44776453568552665,True
+1885509,Layout,JavaScript Engine,0.5465161588702253,True
+1885536,Layout,Layout,0.4271395708776083,True
+1885559,Networking,Networking,0.3833538002908029,False
+1885599,Graphics,JavaScript Engine,0.3674211792670889,False
+1885615,Layout,Layout,0.961315897970812,True
+1885684,Graphics,Graphics,0.6257761111998211,True
+1885691,Layout,JavaScript Engine,0.4066546342067255,True
+1885693,Layout,JavaScript Engine,0.4066546342067255,True
+1885695,Layout,JavaScript Engine,0.4066546342067255,True
+1885702,Layout,Audio/Video: Playback,0.34965510872454336,False
+1885725,Layout,Layout,0.33730108197755015,False
+1885737,Layout,Layout,0.2823857318622577,False
+1885739,Audio/Video: Playback,JavaScript Engine,0.2814380937925764,False
+1885743,Audio/Video: Playback,Networking,0.3288961715950006,False
+1885752,Layout,Layout,0.6140867514746422,True
+1885753,Layout,Layout,0.45803004131133523,True
+1885761,Audio/Video: Playback,Audio/Video: Playback,0.4060184716729179,True
+1885795,Audio/Video: Playback,Audio/Video: Playback,0.7497788846845878,True
+1885959,Audio/Video: Playback,Audio/Video: Playback,0.5338115882297351,True
+1886065,Graphics,Graphics,0.32744262454948714,False
+1886079,Graphics,Graphics,0.6107671360641166,True
+1886146,Layout,Layout,0.8761689990362252,True
+1886238,Graphics,Layout,0.2915333529867005,False
+1886251,Layout,Layout,0.9574096901718367,True
+1886275,Audio/Video: Playback,Audio/Video: Playback,0.8099167981798031,True
+1886324,Audio/Video: Playback,Layout,0.9360395481769984,True
+1886344,Audio/Video: Playback,Audio/Video: Playback,0.918749942479639,True
+1886400,Audio/Video: Playback,Audio/Video: Playback,0.49862535023546806,True
+1886490,Audio/Video: Playback,Audio/Video: Playback,0.6187770526573568,True
+1886508,Layout,Layout,0.8846634791105377,True
+1886517,Audio/Video: Playback,Audio/Video: Playback,0.4904276012590151,True
+1886571,Networking,Graphics,0.27363992952955757,False
+1886573,Graphics,Graphics,0.3547251980481706,False
+1886594,Layout,Layout,0.9033493019718508,True
+1886639,Layout,Layout,0.9319458078419864,True
+1886654,Audio/Video: Playback,Audio/Video: Playback,0.9269216619188242,True
+1886693,Audio/Video: Playback,Graphics,0.6370055591829166,True
+1886699,Graphics,Graphics,0.8401424616727321,True
+1886741,Layout,Graphics,0.3900028035139067,False
+1886765,Graphics,Graphics,0.4501580908708533,True
+1886772,Layout,Layout,0.8864318793101099,True
+1886815,Layout,Layout,0.47364349622433755,True
+1886826,Audio/Video: Playback,Graphics,0.352053406497626,False
+1886906,Graphics,Graphics,0.5719524166676697,True
+1886929,Networking,Networking,0.5903179772654398,True
+1886934,Audio/Video: Playback,Audio/Video: Playback,0.5869094218989084,True
+1886962,Audio/Video: Playback,Audio/Video: Playback,0.5881957719981441,True
+1887005,Layout,Layout,0.5107509961513756,True
+1887053,Audio/Video: Playback,Graphics,0.3941214651726075,False
+1887054,Layout,Layout,0.5187583931943961,True
+1887086,Layout,Layout,0.587458933772379,True
+1887141,Layout,Layout,0.8237228402452013,True
+1887150,Networking,JavaScript Engine,0.3597176590084627,False
+1887225,Audio/Video: Playback,Audio/Video: Playback,0.7708038904439787,True
+1887241,Layout,Layout,0.8683543926781876,True
+1887262,Layout,Layout,0.5622446113610056,True
+1887265,Layout,Layout,0.6394833385328164,True
+1887266,Layout,Layout,0.6791212231078656,True
+1887267,Layout,Layout,0.6791212231078656,True
+1887268,Layout,Layout,0.6791212231078656,True
+1887269,Layout,Layout,0.6791212231078656,True
+1887271,Layout,Layout,0.6974211853938745,True
+1887291,Audio/Video: Playback,Networking,0.5851223304059641,True
+1887297,Audio/Video: Playback,Audio/Video: Playback,0.41434750496750683,True
+1887342,Audio/Video: Playback,Audio/Video: Playback,0.8767091800113361,True
+1887344,Audio/Video: Playback,Audio/Video: Playback,0.7468119992065948,True
+1887378,Layout,Layout,0.7708388852565753,True
+1887379,Layout,Layout,0.7544927725232903,True
+1887408,Layout,Layout,0.6973922210876613,True
+1887440,Layout,Layout,0.7954129869382809,True
+1887456,Layout,Layout,0.7169143424929808,True
+1887463,Layout,Layout,0.8686515395682238,True
+1887464,Layout,Layout,0.844946506579498,True
+1887466,Layout,Layout,0.8969915273520327,True
+1887473,Layout,Layout,0.6621362432603917,True
+1887475,Layout,Layout,0.8647644112650075,True
+1887476,Layout,Layout,0.7159781336790896,True
+1887496,Layout,Layout,0.6729770347978502,True
+1887497,Layout,Layout,0.8099974113905342,True
+1887498,Layout,Layout,0.7584163125723599,True
+1887500,Layout,Layout,0.5564868338158997,True
+1887501,Layout,Layout,0.7568471475582478,True
+1887512,Audio/Video: Playback,Audio/Video: Playback,0.6531836330658158,True
+1887527,Audio/Video: Playback,Audio/Video: Playback,0.9110177074837418,True
+1887536,Networking,Graphics,0.5501651514316178,True
+1887573,Audio/Video: Playback,Graphics,0.3045712073667226,False
+1887576,Networking,Networking,0.5948515199266481,True
+1887599,Graphics,Graphics,0.4242895496102599,True
+1887602,Audio/Video: Playback,Audio/Video: Playback,0.8234650274637316,True
+1887614,Networking,Audio/Video: Playback,0.269778213232121,False
+1887660,Networking,Networking,0.5070883074802639,True
+1887671,Layout,Networking,0.4886268402021045,True
+1887681,Layout,Layout,0.792160484512252,True
+1887703,Graphics,Graphics,0.44242700334513724,True
+1887714,Networking,Networking,0.8115688643956864,True
+1887731,Networking,Networking,0.882113394499306,True
+1887735,Audio/Video: Playback,Audio/Video: Playback,0.6614404228974765,True
+1887783,Networking,Networking,0.7153068816493592,True
+1887864,Audio/Video: Playback,Graphics,0.6124485597519559,True
+1887874,Graphics,Graphics,0.5387374414164112,True
+1887877,Networking,Networking,0.2920382781716823,False
+1887898,Networking,Networking,0.33879438537356665,False
+1887901,Audio/Video: Playback,Audio/Video: Playback,0.8935038325959407,True
+1887942,Audio/Video: Playback,Audio/Video: Playback,0.6661374059509697,True
+1887950,Graphics,Graphics,0.7475627328452962,True
+1887971,Audio/Video: Playback,Audio/Video: Playback,0.6777143115455159,True
+1888052,Graphics,Audio/Video: Playback,0.4973329675634656,True
+1888064,Networking,Networking,0.5473100466142815,True
+1888093,Layout,Layout,0.8911307096767918,True
+1888112,Graphics,Networking,0.5742806813443722,True
+1888143,Layout,Layout,0.8919962578908566,True
+1888194,Layout,Layout,0.6270853149885266,True
+1888207,Graphics,Graphics,0.4828761831412725,True
+1888220,Audio/Video: Playback,Audio/Video: Playback,0.5828399855655565,True
+1888227,Networking,Networking,0.9433364125592764,True
+1888238,Audio/Video: Playback,Networking,0.5134613979173038,True
+1888265,Audio/Video: Playback,JavaScript Engine,0.5471889411699343,True
+1888333,Graphics,Graphics,0.6307902336678199,True
+1888354,Audio/Video: Playback,Audio/Video: Playback,0.38196112074933714,False
+1888382,Layout,Layout,0.6246983519835392,True
+1888384,Audio/Video: Playback,Audio/Video: Playback,0.9068408947007203,True
+1888387,Audio/Video: Playback,Audio/Video: Playback,0.9267761003317102,True
+1888459,Audio/Video: Playback,Audio/Video: Playback,0.5363094291136407,True
+1888467,Audio/Video: Playback,Audio/Video: Playback,0.9068408947007203,True
+1888535,Layout,JavaScript Engine,0.5667309896439966,True
+1888577,Layout,Graphics,0.35593446086525904,False
+1888595,Layout,Layout,0.6490701380358906,True
+1888685,Networking,Networking,0.41660973431210446,True
+1888702,Layout,Layout,0.37648100119910893,False
+1888753,Layout,Layout,0.3841050192679216,False
+1888780,Layout,Graphics,0.344955541306492,False
+1888818,Audio/Video: Playback,Networking,0.39804395698189743,False
+1888863,Layout,Layout,0.5783702311295019,True
+1888931,Graphics,Graphics,0.7895399332593955,True
+1889019,Graphics,Graphics,0.5064975407398514,True
+1889034,Graphics,Graphics,0.355867671537851,False
+1889098,Audio/Video: Playback,Networking,0.290700126582385,False
+1889101,Audio/Video: Playback,Audio/Video: Playback,0.8326102734047197,True
+1889108,Audio/Video: Playback,JavaScript Engine,0.3170298341348314,False
+1889146,Graphics,Graphics,0.7012674344589253,True
+1889155,Graphics,Graphics,0.6624729563336194,True
+1889202,Layout,Layout,0.4122344503646731,True
+1889291,Audio/Video: Playback,Networking,0.465691793795092,True
+1889332,Layout,Graphics,0.7399164239900888,True
+1889375,Audio/Video: Playback,Audio/Video: Playback,0.8067347097635037,True
+1889376,Audio/Video: Playback,Audio/Video: Playback,0.8067347097635037,True
+1889457,Graphics,Audio/Video: Playback,0.4541090651553089,True
+1889476,Audio/Video: Playback,Audio/Video: Playback,0.690831566450026,True
+1889480,Layout,Layout,0.9672938575770358,True
+1889489,Audio/Video: Playback,Audio/Video: Playback,0.7979199555929698,True
+1889523,Layout,Layout,0.9017729758629486,True
+1889532,Layout,Graphics,0.41299126231122296,True
+1889539,Audio/Video: Playback,Graphics,0.25584048027304657,False
+1889580,Layout,Layout,0.47428327413185756,True
+1889630,Graphics,Graphics,0.3763195669131067,False
+1889633,Layout,Graphics,0.3441977061792152,False
+1889723,Layout,Graphics,0.34604262779206624,False
+1889733,Audio/Video: Playback,Audio/Video: Playback,0.5696090799795722,True
+1889757,Graphics,Graphics,0.9050784548439486,True
+1889771,Networking,JavaScript Engine,0.4481475716423704,True
+1889776,Graphics,Graphics,0.638086558689319,True
+1889791,Audio/Video: Playback,Audio/Video: Playback,0.7004809263633042,True
+1889811,Layout,Layout,0.70130941841666,True
+1889921,Audio/Video: Playback,Audio/Video: Playback,0.6332237992081566,True
+1889928,Layout,Layout,0.6916976196534612,True
+1889964,Graphics,Graphics,0.4169662308783497,True
+1889978,Audio/Video: Playback,Graphics,0.3938521849964752,False
+1889988,Networking,Graphics,0.36492659489257273,False
+1889996,Layout,Layout,0.5646980635965022,True
+1890039,Audio/Video: Playback,Audio/Video: Playback,0.7602043658509346,True
+1890070,Audio/Video: Playback,Networking,0.27532801659569417,False
+1890124,Audio/Video: Playback,Graphics,0.5564092216424454,True
+1890184,Graphics,Graphics,0.5345573431048757,True
+1890246,Audio/Video: Playback,Audio/Video: Playback,0.5130495940496286,True
+1890263,Networking,Networking,0.5987362041293578,True
+1890274,Networking,Networking,0.7645663433904165,True
+1890319,Audio/Video: Playback,Audio/Video: Playback,0.39284799368392254,False
+1890346,Networking,Networking,0.40543169801556,True
+1890347,Audio/Video: Playback,Audio/Video: Playback,0.39920477554799527,False
+1890370,Audio/Video: Playback,JavaScript Engine,0.32323692873336324,False
+1890432,Audio/Video: Playback,Audio/Video: Playback,0.5838622745229078,True
+1890472,Audio/Video: Playback,Audio/Video: Playback,0.3883987350418808,False
+1890533,Audio/Video: Playback,Audio/Video: Playback,0.5549608137338443,True
+1890545,Audio/Video: Playback,Audio/Video: Playback,0.918749942479639,True
+1890559,Networking,JavaScript Engine,0.6602592511283459,True
+1890622,Graphics,Graphics,0.5679327089661481,True
+1890692,Audio/Video: Playback,Audio/Video: Playback,0.5527961825745822,True
+1890939,Graphics,Graphics,0.7122970154325009,True
+1891058,Graphics,Graphics,0.4933094366481265,True
+1891087,Audio/Video: Playback,Audio/Video: Playback,0.3198452807353078,False
+1891091,Graphics,Graphics,0.6847228566260573,True
+1891172,Audio/Video: Playback,Audio/Video: Playback,0.7101067481008131,True
+1891175,Audio/Video: Playback,Audio/Video: Playback,0.4002452669223499,True
+1891180,Graphics,Graphics,0.3815909222214255,False
+1891196,Audio/Video: Playback,Audio/Video: Playback,0.365506985788892,False
+1891265,Audio/Video: Playback,Audio/Video: Playback,0.604379631494915,True
+1891385,Audio/Video: Playback,Layout,0.2644862860754357,False
+1891395,Graphics,Graphics,0.6843834426137166,True
+1891464,Networking,Graphics,0.30149009557536516,False
+1891482,Graphics,Graphics,0.6529246520353491,True
+1891506,Networking,Graphics,0.5586972261145773,True
+1891554,Networking,Audio/Video: Playback,0.48729131443591095,True
+1891649,Networking,Networking,0.34234572827464016,False
+1891666,Networking,Graphics,0.33821779724593815,False
+1891675,Graphics,Networking,0.31818941992358457,False
+1892165,Graphics,Audio/Video: Playback,0.6838219665342906,True
+1892209,Networking,Graphics,0.29391094353013464,False
+1892368,Graphics,Graphics,0.6843834426137166,True
+1892383,Graphics,Graphics,0.3807935982125713,False
+1892449,Networking,Networking,0.469455439847147,True
+1892528,Networking,Networking,0.6031947790776685,True
+1892584,Graphics,Layout,0.3112218491988619,False
+1892648,Graphics,JavaScript Engine,0.36925552125363437,False
+1892734,Networking,Networking,0.6571659326733461,True
+1892913,Graphics,Graphics,0.47397774010264226,True
+1893095,Graphics,Graphics,0.7995726200163074,True
+1893185,Graphics,Graphics,0.280849958015266,False
+1893191,Graphics,Audio/Video: Playback,0.8099226630659186,True
+1893219,Networking,Layout,0.39024797660990673,False
+1893313,Networking,Networking,0.303592276970937,False
+1893323,Networking,Networking,0.28872546563347695,False
+1893354,Graphics,Graphics,0.5729988861167428,True
+1893364,Graphics,Audio/Video: Playback,0.44448608475151696,True
+1893470,Graphics,Audio/Video: Playback,0.45218545416646216,True
+1893779,Graphics,Networking,0.28086802456807847,False
+1893851,Networking,Graphics,0.34286858821006677,False
+1893948,Networking,Layout,0.2472734179915962,False
+1894045,Graphics,Graphics,0.6457479073210994,True
+1894047,Networking,Networking,0.36880337300715127,False
+1894077,Graphics,Audio/Video: Playback,0.3086639547250831,False
+1894163,Graphics,Graphics,0.4684460609552116,True
+1894268,Graphics,Networking,0.3965825440744488,False
+1894329,Networking,Networking,0.35775281396628,False
+1894498,Graphics,Graphics,0.44368160368382903,True
+1894585,Graphics,Audio/Video: Playback,0.41647585010092414,True
+1894747,Networking,Networking,0.38932902939003555,False
+1894796,Graphics,Graphics,0.4324028146396126,True
+1894881,Networking,Networking,0.7207614412836727,True
+1895075,Networking,Graphics,0.4134617072201608,True
+1895163,Graphics,Graphics,0.37934640490396554,False
+1895198,Networking,JavaScript Engine,0.30165712372066283,False
+1895232,Networking,Networking,0.6448332630482687,True
+1895233,Networking,Audio/Video: Playback,0.30692401359753035,False
+1895277,Networking,Networking,0.5140319139660435,True
+1895319,Networking,JavaScript Engine,0.40165944707173595,True
+1895345,Networking,Networking,0.6004435402202718,True
+1895349,Networking,JavaScript Engine,0.34819207012741366,False
+1895351,Networking,Networking,0.3447607585360248,False
+1895353,Networking,Networking,0.5492770933981397,True
+1895355,Networking,Networking,0.31687894678626366,False
+1895357,Networking,Graphics,0.2917311591365832,False
+1895359,Networking,Networking,0.5115654112010288,True
+1895361,Networking,Graphics,0.5654109979548753,True
+1895362,Networking,JavaScript Engine,0.28773605840091687,False
+1895363,Networking,Graphics,0.29108259581767415,False
+1895364,Networking,Graphics,0.3446326509051366,False
+1895365,Networking,Graphics,0.3742019700458908,False
+1895366,Networking,Networking,0.32479516419544774,False
+1895368,Networking,Graphics,0.2898014545282116,False
+1895558,Graphics,Graphics,0.7104003288898219,True
+1895684,Graphics,Layout,0.6207181360089505,True
+1895687,Networking,Graphics,0.341284191082267,False
+1896006,Graphics,Graphics,0.5694428749948901,True
+1896040,Graphics,Graphics,0.6843834426137166,True
+1896085,Graphics,JavaScript Engine,0.3265795887611104,False
+1896113,Networking,Networking,0.2815841501341409,False
+1896121,Graphics,Graphics,0.34215108080019363,False
+1896124,Graphics,Graphics,0.5914249317546492,True
+1896216,Networking,Networking,0.5007475514717178,True
+1896279,Graphics,Graphics,0.3916594954838184,False
+1896282,Networking,Audio/Video: Playback,0.31493499917484674,False
+1896350,Networking,Networking,0.7211132625195211,True
+1896453,Networking,JavaScript Engine,0.34518734872751955,False
+1896611,Graphics,Graphics,0.5600378588588293,True
+1896647,Graphics,Graphics,0.44242700334513724,True
+1896780,Graphics,Networking,0.3151262475801929,False
+1896789,Graphics,Graphics,0.3492123199011848,False
+1896823,Graphics,Audio/Video: Playback,0.3437627452357221,False
+1896902,Graphics,Graphics,0.7128345026767702,True
+1896929,Networking,Graphics,0.4437521330138749,True
+1897075,Networking,Networking,0.6960819439838736,True
+1897129,Networking,Networking,0.5665835616966965,True
+1897132,Networking,Networking,0.9246654957443668,True
+1897290,Networking,Graphics,0.343831580895495,False
+1897424,Networking,Networking,0.5168610369890778,True
+1897534,Graphics,Graphics,0.3763195669131067,False
+1897636,Graphics,JavaScript Engine,0.30964315322100916,False
+1897668,Graphics,Networking,0.5882949666508934,True
+1897674,Graphics,Graphics,0.5868435511130645,True
+1897684,Graphics,Graphics,0.4335552447500176,True
+1897747,Graphics,Graphics,0.6846790569480153,True
+1897753,Networking,Networking,0.5439565795649993,True
+1897783,Graphics,Graphics,0.3327581486780146,False
+1897796,Graphics,Audio/Video: Playback,0.3302842161547914,False
+1898018,Networking,Audio/Video: Playback,0.4548516349035097,True
+1898121,Graphics,Graphics,0.39453138572116225,False
+1898142,Graphics,Graphics,0.8272942977911072,True
+1898164,Graphics,Graphics,0.7533394817214846,True
+1898185,Networking,Graphics,0.3771547614199069,False
+1898238,Graphics,Graphics,0.6219455973388518,True
+1898239,Networking,Audio/Video: Playback,0.2844041124940743,False
+1898240,Graphics,Graphics,0.334680697297787,False
+1898247,Networking,Graphics,0.343831580895495,False
+1898296,Networking,JavaScript Engine,0.4148704299052181,True
+1898436,Graphics,Graphics,0.41125875609020845,True
+1898439,Graphics,Audio/Video: Playback,0.3547984252866715,False
+1898465,Networking,Audio/Video: Playback,0.30767003143959615,False
+1898497,Graphics,Audio/Video: Playback,0.737606196340624,True
+1898595,Networking,Networking,0.5591610560586912,True
+1898650,Graphics,Graphics,0.36652576499461403,False
+1898652,Networking,Networking,0.5940250722463241,True
+1898659,Networking,Networking,0.5940250722463241,True
+1898679,Networking,Graphics,0.33915207448498924,False
+1898695,Networking,Networking,0.5612817857529602,True
+1898842,Networking,Networking,0.9296781346747529,True
+1898891,Networking,Networking,0.6608634221482461,True
+1899075,Networking,Graphics,0.7551017561735681,False
+1899179,Graphics,Graphics,0.2867965413069726,False
+1899204,Networking,Layout,0.31117162510108565,False
+1899219,Graphics,Graphics,0.5064975407398514,True
+1899225,Networking,Networking,0.5785573695283055,True
+1899226,Networking,Networking,0.42219642457241974,True
+1899233,Networking,Networking,0.42531390498027166,True
+1899284,Graphics,Graphics,0.4716125506433638,True
+1899361,Networking,Networking,0.6429175671988555,True
+1899378,Graphics,Audio/Video: Playback,0.33612794350913405,False
+1899379,Graphics,Graphics,0.5246483699507607,True
+1899383,Graphics,Networking,0.32667701718517433,False
+1899424,Networking,Networking,0.9625607923192728,True
+1899454,Graphics,Graphics,0.7056580715392108,True
+1899456,Graphics,Graphics,0.35600660553089386,False
+1899460,Networking,Networking,0.5159209648493353,True
+1899563,Networking,Graphics,0.38138804906347834,False
+1899605,Networking,Graphics,0.33071916927229517,False
+1899607,Graphics,Graphics,0.3244255996316581,False
+1899691,Graphics,JavaScript Engine,0.3836124185458049,False
+1899726,Networking,Networking,0.5231918752875717,True
+1899735,Graphics,Networking,0.41588817277644685,True
+1899786,Networking,Networking,0.3226539110368253,False
+1899888,Graphics,Graphics,0.3861593123515253,False
+1899898,Graphics,Graphics,0.4574979741306403,True
+1899931,Graphics,Graphics,0.4310300657418133,True
+1899938,Graphics,Graphics,0.4768370126604928,True
+1899968,Networking,JavaScript Engine,0.4835911272686539,True
+1900101,Graphics,Audio/Video: Playback,0.43784025216980466,True
+1900104,Networking,Networking,0.26090179781889955,False
+1900105,Graphics,Graphics,0.3277646895865489,False
+1900134,Graphics,Graphics,0.30440968553751657,False
+1900374,Networking,Networking,0.6763354921445413,True
+1900375,Networking,Graphics,0.3843475066557714,False
+1900472,Graphics,Graphics,0.44242700334513724,True
+1900473,Graphics,Graphics,0.44242700334513724,True
+1900509,Graphics,Graphics,0.370877913406123,False
+1900515,Graphics,JavaScript Engine,0.2698617122478971,False
+1900520,Graphics,Graphics,0.46077880121889736,True
+1900524,Networking,Graphics,0.40370727536551904,True
+1900555,Networking,Networking,0.355478515764398,False
+1900561,Networking,JavaScript Engine,0.49730111694397855,True
+1900574,Graphics,Graphics,0.5921891681185739,True
+1900730,Networking,Networking,0.3242798870757688,False
+1900764,Networking,Layout,0.4626774859186368,True
+1900766,Networking,Networking,0.5857141711810129,True
+1900875,Networking,JavaScript Engine,0.433114004518251,True
+1901072,Networking,Layout,0.3519663435389771,False
+1901082,Networking,Networking,0.43219999759711786,True
+1901135,Graphics,Graphics,0.2655924535836653,False
+1901220,Networking,Graphics,0.26133343129121417,False
+1901241,Networking,JavaScript Engine,0.34522989692547085,False
+1901292,Networking,Networking,0.5016131472839885,True
+1901295,Networking,Networking,0.36816616693560783,False
+1901300,Graphics,Graphics,0.551711074876018,True
+1901352,Networking,Networking,0.5532738889162937,True
+1901355,Networking,Networking,0.9405642755098433,True
+1901507,Networking,Graphics,0.2924011450033507,False
+1901558,Graphics,Audio/Video: Playback,0.9647967770370027,True
+1901604,Networking,Networking,0.34809327326721745,False
+1901632,Networking,Networking,0.5624444861815949,True
+1901734,Graphics,Graphics,0.30517403201916565,False
+1901798,Networking,Graphics,0.4791904925258094,True
+1901810,Networking,Graphics,0.5044076152581568,True
+1901834,Graphics,JavaScript Engine,0.3770610838345292,False
+1901907,Graphics,Audio/Video: Playback,0.35814093752689935,False
+1901908,Networking,Audio/Video: Playback,0.2799628273707488,False
+1901928,Graphics,JavaScript Engine,0.6842150027606988,False
+1901947,Graphics,Graphics,0.29362578724896393,False
+1901950,Graphics,Audio/Video: Playback,0.35101000232408447,False

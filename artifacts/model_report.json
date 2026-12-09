@@ -1,0 +1,281 @@
+{
+  "status": "ready",
+  "model_version": "title-tfidf-v1-8872f1fcc7",
+  "task": "Suggest one of five software component categories from an original submitted title",
+  "data_summary": {
+    "source": "Mozilla Bugzilla public API; curated original-title cohort",
+    "source_url": "https://bugzilla.mozilla.org/rest/bug",
+    "training_rows": 2192,
+    "validation_rows": 1079,
+    "test_rows": 1080,
+    "categories": [
+      "Audio/Video: Playback",
+      "Graphics",
+      "JavaScript Engine",
+      "Layout",
+      "Networking"
+    ],
+    "feature_scope": "Original submitted title only; description is retained by the application but is not a model input.",
+    "downloaded_at_utc": "2026-12-09T05:45:39Z"
+  },
+  "metrics": {
+    "accuracy": 0.6777777777777778,
+    "macro_f1": 0.6827047328135615,
+    "weighted_f1": 0.6805193459196884,
+    "review_coverage": 0.6472222222222223,
+    "recommendation_precision": 0.8354792560801144,
+    "human_review_rate": 0.3527777777777778,
+    "suggestions_count": 699
+  },
+  "baseline": {
+    "name": "Fixed keyword rules",
+    "accuracy": 0.5148148148148148,
+    "macro_f1": 0.5364734777999522,
+    "weighted_f1": 0.5333078169544767
+  },
+  "majority_baseline": {
+    "name": "Training majority class",
+    "accuracy": 0.21296296296296297,
+    "macro_f1": 0.07022900763358778,
+    "weighted_f1": 0.07478088775798698
+  },
+  "per_class": [
+    {
+      "category": "Audio/Video: Playback",
+      "precision": 0.697560975609756,
+      "recall": 0.6589861751152074,
+      "f1": 0.6777251184834123,
+      "support": 217
+    },
+    {
+      "category": "Graphics",
+      "precision": 0.5222929936305732,
+      "recall": 0.7130434782608696,
+      "f1": 0.6029411764705882,
+      "support": 230
+    },
+    {
+      "category": "JavaScript Engine",
+      "precision": 0.6730769230769231,
+      "recall": 0.7106598984771574,
+      "f1": 0.691358024691358,
+      "support": 197
+    },
+    {
+      "category": "Layout",
+      "precision": 0.873015873015873,
+      "recall": 0.7783018867924528,
+      "f1": 0.8229426433915212,
+      "support": 212
+    },
+    {
+      "category": "Networking",
+      "precision": 0.7317073170731707,
+      "recall": 0.5357142857142857,
+      "f1": 0.6185567010309279,
+      "support": 224
+    }
+  ],
+  "threshold": 0.4,
+  "evaluation": {
+    "split_method": "Calendar-chronological, globally deduplicated before split",
+    "train_period": "2021\u20132022",
+    "validation_period": "2023",
+    "test_period": "2024",
+    "feature_selection": "Original summaries reconstructed using public change history; no later comments, current summary edits, labels, assignees or resolution fields as features",
+    "hyperparameter_trials": [
+      {
+        "C": 0.5,
+        "accuracy": 0.6969416126042632,
+        "macro_f1": 0.7077487473120841,
+        "weighted_f1": 0.7057287502938712
+      },
+      {
+        "C": 2.0,
+        "accuracy": 0.7099165894346617,
+        "macro_f1": 0.715723191944552,
+        "weighted_f1": 0.7140308813429268
+      }
+    ],
+    "selected_C": 2.0,
+    "threshold_policy": "Highest validation coverage with at least 50 suggestions and at least 80% validation correctness. This is a selection policy, not a guarantee.",
+    "threshold_trials": [
+      {
+        "threshold": 0.4,
+        "count": 763,
+        "coverage": 0.7071362372567191,
+        "precision": 0.8466579292267365
+      },
+      {
+        "threshold": 0.5,
+        "count": 568,
+        "coverage": 0.5264133456904542,
+        "precision": 0.9084507042253521
+      },
+      {
+        "threshold": 0.6,
+        "count": 428,
+        "coverage": 0.39666357738646896,
+        "precision": 0.9532710280373832
+      },
+      {
+        "threshold": 0.65,
+        "count": 368,
+        "coverage": 0.3410565338276182,
+        "precision": 0.9782608695652174
+      },
+      {
+        "threshold": 0.7,
+        "count": 322,
+        "coverage": 0.29842446709916587,
+        "precision": 0.984472049689441
+      },
+      {
+        "threshold": 0.75,
+        "count": 275,
+        "coverage": 0.2548656163113994,
+        "precision": 0.9818181818181818
+      },
+      {
+        "threshold": 0.8,
+        "count": 219,
+        "coverage": 0.20296570898980537,
+        "precision": 0.9817351598173516
+      },
+      {
+        "threshold": 0.85,
+        "count": 177,
+        "coverage": 0.16404077849860982,
+        "precision": 0.9774011299435028
+      },
+      {
+        "threshold": 0.9,
+        "count": 136,
+        "coverage": 0.12604263206672844,
+        "precision": 0.9852941176470589
+      }
+    ]
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Audio/Video: Playback",
+      "Graphics",
+      "JavaScript Engine",
+      "Layout",
+      "Networking"
+    ],
+    "values": [
+      [
+        143,
+        41,
+        12,
+        4,
+        17
+      ],
+      [
+        32,
+        164,
+        17,
+        6,
+        11
+      ],
+      [
+        4,
+        38,
+        140,
+        6,
+        9
+      ],
+      [
+        5,
+        21,
+        14,
+        165,
+        7
+      ],
+      [
+        21,
+        50,
+        25,
+        8,
+        120
+      ]
+    ]
+  },
+  "limitations": [
+    "Bounded first-by-ID sample per component/year is not a random production population.",
+    "Five selected component classes; no claim of coverage for every issue type.",
+    "Deduplication reduces leakage but cannot guarantee all related issue families are found.",
+    "Retrospective current component labels may reflect later triage; original summary text is reconstructed from history.",
+    "A title-only model discards useful description detail deliberately to control submission-time leakage.",
+    "Model scores are not calibrated guarantees. Predictions only assist a human reviewer.",
+    "Vocabulary and confidence checks are basic safeguards, not proven detection of every unfamiliar domain.",
+    "Category-to-team routing is a configured demonstration rule, not a learned fact about Mozilla teams.",
+    "Synthetic application histories do not enter this evaluation or substantiate operational savings.",
+    "Final-label retrospective benchmark evaluates a restricted component task; deployment quality requires new in-domain monitoring."
+  ],
+  "error_examples": [
+    {
+      "issue_id": 1872650,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872650",
+      "actual": "JavaScript Engine",
+      "predicted": "Graphics",
+      "confidence": 0.290381205965448
+    },
+    {
+      "issue_id": 1872654,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872654",
+      "actual": "Networking",
+      "predicted": "Layout",
+      "confidence": 0.31992132555130626
+    },
+    {
+      "issue_id": 1872655,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872655",
+      "actual": "Networking",
+      "predicted": "JavaScript Engine",
+      "confidence": 0.3102786093244103
+    },
+    {
+      "issue_id": 1872657,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872657",
+      "actual": "Networking",
+      "predicted": "JavaScript Engine",
+      "confidence": 0.31179647911809194
+    },
+    {
+      "issue_id": 1872666,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872666",
+      "actual": "JavaScript Engine",
+      "predicted": "Networking",
+      "confidence": 0.39892353825577087
+    },
+    {
+      "issue_id": 1872710,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872710",
+      "actual": "Audio/Video: Playback",
+      "predicted": "Graphics",
+      "confidence": 0.615300122589343
+    },
+    {
+      "issue_id": 1872801,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872801",
+      "actual": "Audio/Video: Playback",
+      "predicted": "Graphics",
+      "confidence": 0.3027649365941213
+    },
+    {
+      "issue_id": 1872828,
+      "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1872828",
+      "actual": "Networking",
+      "predicted": "Graphics",
+      "confidence": 0.40830184336685055
+    }
+  ],
+  "provenance_note": "Real public issue-title benchmark. Operational charts use separately labelled synthetic demonstration records.",
+  "software": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0"
+  },
+  "input_sha256": "8872f1fcc74b134ca01e258119514726f38667b9e059aa343198cdae1607a58e"
+}

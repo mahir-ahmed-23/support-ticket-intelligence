@@ -1,0 +1,10 @@
+[project]
+name = "support-ticket-system"
+version = "1.0.0"
+description = "A local support workflow with evaluated issue classification and operational analysis."
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

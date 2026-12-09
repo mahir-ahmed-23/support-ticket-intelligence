@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Layout",
+    "team": "Rendering"
+  },
+  {
+    "name": "Graphics",
+    "team": "Rendering"
+  },
+  {
+    "name": "Networking",
+    "team": "Connectivity"
+  },
+  {
+    "name": "JavaScript Engine",
+    "team": "Runtime"
+  },
+  {
+    "name": "Audio/Video: Playback",
+    "team": "Media"
+  }
+]

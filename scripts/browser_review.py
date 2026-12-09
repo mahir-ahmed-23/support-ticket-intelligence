@@ -1,0 +1,241 @@
+"""Run an optional real-browser review against an isolated fictional demo.
+
+Install requirements.txt and requirements-browser.txt, then run:
+    python -m playwright install chromium
+    python scripts/browser_review.py
+
+This helper has not completed a browser run in the original build environment;
+see docs/BROWSER_REVIEW.md. A successful run still needs human visual inspection.
+"""
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def unused_port() -> int:
+    # The bind is released for the child service. Startup detects a race if a
+    # different process takes the port before the service opens it.
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+def wait_for_service(url: str, process: subprocess.Popen, timeout: int = 40) -> None:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            raise RuntimeError(f"The demo service exited while starting {url}.")
+        try:
+            with urllib.request.urlopen(url, timeout=1) as response:
+                if response.status == 200:
+                    return
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        time.sleep(0.15)
+    raise RuntimeError(f"The demo service did not become ready: {url}")
+
+
+def stop_services(processes: list[subprocess.Popen]) -> None:
+    for process in reversed(processes):
+        if process.poll() is None:
+            process.terminate()
+    for process in reversed(processes):
+        try:
+            process.wait(timeout=8)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+
+
+@contextmanager
+def isolated_workspace(processes: list[subprocess.Popen]):
+    # Stop children before deleting the SQLite directory, including when startup
+    # fails. This ordering also matters on Windows, which locks open DB files.
+    with TemporaryDirectory(prefix="supportdesk-browser-") as directory:
+        try:
+            yield directory
+        finally:
+            stop_services(processes)
+
+
+def show_navigation(page) -> None:
+    expand = page.get_by_role("button", name="Expand sidebar", exact=True)
+    if expand.is_visible():
+        expand.click()
+    page.get_by_role("radio", name="Work queue", exact=True).wait_for(state="visible")
+
+
+def hide_mobile_navigation(page, mobile: bool) -> None:
+    if mobile:
+        collapse = page.get_by_role("button", name="Collapse sidebar", exact=True)
+        if collapse.is_visible():
+            collapse.click()
+
+
+def navigate(page, name: str, expected_text: str, mobile: bool) -> None:
+    show_navigation(page)
+    page.get_by_role("radio", name=name, exact=True).check()
+    hide_mobile_navigation(page, mobile)
+    page.get_by_text(expected_text, exact=True).first.wait_for(state="visible")
+
+
+def capture(page, directory: Path, name: str, report: dict) -> None:
+    # Streamlit exception output is an application failure even when HTTP is200.
+    if page.get_by_test_id("stException").count():
+        raise RuntimeError(f"Streamlit displayed an exception on {name}.")
+    page.screenshot(path=str(directory / f"{name}.png"), full_page=True)
+    layout = page.evaluate("""() => ({
+      viewport: {width: innerWidth, height: innerHeight},
+      documentWidth: document.documentElement.scrollWidth,
+      documentClientWidth: document.documentElement.clientWidth,
+      mainWidth: document.querySelector('[data-testid="stMain"]')?.scrollWidth ?? null,
+      mainClientWidth: document.querySelector('[data-testid="stMain"]')?.clientWidth ?? null
+    })""")
+    layout["horizontal_overflow"] = (
+        layout["documentWidth"] > layout["documentClientWidth"] + 2
+        or (layout["mainWidth"] is not None and
+            layout["mainWidth"] > layout["mainClientWidth"] + 2)
+    )
+    report["captures"].append({"file": f"{name}.png", **layout})
+
+
+def inspect_viewport(browser, url: str, directory: Path, name: str,
+                     width: int, height: int, record: bool, report: dict) -> None:
+    mobile = width < 700
+    options = {"viewport": {"width": width, "height": height},
+               "device_scale_factor": 1, "locale": "en-CA", "timezone_id": "UTC"}
+    if record:
+        options["record_video_dir"] = str(directory / "video")
+        options["record_video_size"] = {"width": width, "height": height}
+    context = browser.new_context(**options)
+    page = context.new_page()
+    page.set_default_timeout(20000)
+    page_errors: list[str] = []
+    page.on("pageerror", lambda error: page_errors.append(str(error)))
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        page.get_by_role("button", name="Sign in", exact=True).wait_for(state="visible")
+        capture(page, directory, f"{name}-01-login", report)
+        # The default selected account is the fictional supervisor. Filling the
+        # fields explicitly makes this independent of browser autofill state.
+        page.get_by_label("Username", exact=True).fill("sam.supervisor")
+        page.get_by_label("Password", exact=True).fill("LearnDesk!2026")
+        page.get_by_role("button", name="Sign in", exact=True).click()
+        page.get_by_text("Open tickets", exact=True).wait_for(state="visible")
+        hide_mobile_navigation(page, mobile)
+        capture(page, directory, f"{name}-02-queue", report)
+
+        # A seeded ticket gives a reproducible detail screen with no private data.
+        page.get_by_role("button", name="Open ticket ↗", exact=True).first.click()
+        page.get_by_role("tab", name="Conversation", exact=True).wait_for(state="visible")
+        capture(page, directory, f"{name}-03-ticket", report)
+        page.get_by_role("tab", name="Change history", exact=True).click()
+        capture(page, directory, f"{name}-04-history", report)
+
+        navigate(page, "Insights", "Operational insights", mobile)
+        page.get_by_test_id("stPlotlyChart").first.wait_for(state="visible")
+        capture(page, directory, f"{name}-05-insights", report)
+        navigate(page, "Model Lab", "Performance by category", mobile)
+        capture(page, directory, f"{name}-06-model", report)
+
+        navigate(page, "Submit ticket", "Short title", mobile)
+        page.get_by_label("Short title", exact=True).fill(
+            "Text overlaps when the browser window is resized")
+        page.get_by_label("What happened?", exact=True).fill(
+            "Fictional browser-review scenario. Open the sample settings page "
+            "and resize the window. The text overlaps the save button instead "
+            "of wrapping within its panel.")
+        capture(page, directory, f"{name}-07-submit", report)
+        page.get_by_role("button", name="Submit ticket", exact=True).click()
+        page.get_by_role("tab", name="Conversation", exact=True).wait_for(state="visible")
+        page.get_by_text("User-submitted ticket", exact=True).wait_for(state="visible")
+        capture(page, directory, f"{name}-08-created", report)
+        if page_errors:
+            raise RuntimeError(f"Browser page errors during {name}: {page_errors}")
+        report["viewports"].append({"name": name, "width": width, "height": height,
+                                    "journey": "completed", "page_errors": page_errors})
+    finally:
+        context.close()  # Finalizes an optional Playwright video.
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "browser-review-output",
+                        help="Parent directory; each run writes a new timestamped folder.")
+    parser.add_argument("--headed", action="store_true", help="Show Chromium while it runs.")
+    parser.add_argument("--record", action="store_true", help="Also record silent WebM browser video.")
+    args = parser.parse_args()
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        parser.error("Install requirements-browser.txt and run python -m playwright install chromium first.")
+    directory = args.output.resolve() / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
+    directory.mkdir(parents=True, exist_ok=False)
+    report = {"status": "started", "data": "isolated fictional demo database",
+              "captures": [], "viewports": [], "human_visual_review": "not performed by this script"}
+    processes: list[subprocess.Popen] = []
+    code = 1
+    try:
+        with isolated_workspace(processes) as temporary:
+            env = os.environ.copy()
+            env["SUPPORTDESK_DB"] = str(Path(temporary) / "demo.db")
+            # Do not inherit a separately configured model directory.
+            env["SUPPORTDESK_ARTIFACTS"] = str(ROOT / "artifacts")
+            api_port, ui_port = unused_port(), unused_port()
+            while api_port == ui_port:
+                ui_port = unused_port()
+            env["SUPPORTDESK_API_URL"] = f"http://127.0.0.1:{api_port}"
+            ui_url = f"http://127.0.0.1:{ui_port}"
+            with (directory / "services.log").open("w", encoding="utf-8") as log:
+                api_process = subprocess.Popen(
+                    [sys.executable, "-m", "uvicorn", "supportdesk.api:app", "--host", "127.0.0.1", "--port", str(api_port)],
+                    cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+                processes.append(api_process)
+                wait_for_service(env["SUPPORTDESK_API_URL"] + "/health", api_process)
+                ui_process = subprocess.Popen(
+                    [sys.executable, "-m", "streamlit", "run", "app.py", "--server.address", "127.0.0.1", "--server.port", str(ui_port), "--server.headless", "true", "--browser.gatherUsageStats", "false"],
+                    cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+                processes.append(ui_process)
+                wait_for_service(ui_url + "/_stcore/health", ui_process)
+                try:
+                    with sync_playwright() as playwright:
+                        browser = playwright.chromium.launch(headless=not args.headed)
+                        try:
+                            inspect_viewport(browser, ui_url, directory, "desktop", 1440, 1000, args.record, report)
+                            inspect_viewport(browser, ui_url, directory, "mobile", 390, 844, args.record, report)
+                        finally:
+                            browser.close()
+                finally:
+                    stop_services(processes)
+        overflow = [item["file"] for item in report["captures"] if item["horizontal_overflow"]]
+        report["status"] = "needs_layout_review" if overflow else "browser_checks_completed"
+        report["overflow_captures"] = overflow
+        code = 1 if overflow else 0
+    except (Exception, KeyboardInterrupt) as exc:
+        report["status"] = "failed_or_interrupted"
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        print(report["error"], file=sys.stderr)
+    finally:
+        stop_services(processes)
+        (directory / "review.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"Browser review files: {directory}")
+    print("Inspect the screenshots using docs/BROWSER_REVIEW.md before reporting visual approval.")
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
