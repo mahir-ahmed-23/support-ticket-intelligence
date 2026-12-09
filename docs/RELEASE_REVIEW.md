@@ -4,9 +4,9 @@ Review date: **9 December 2026**. Scope: a local portfolio application that can 
 
 ## Verdict and boundaries
 
-The agreed local application and repository materials are implemented and published at [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). Release checks are recorded in [VALIDATION.md](VALIDATION.md). Known material defects found during the review were corrected and covered by regression scenarios. A separate public clone matched all 63 release files.
+The agreed local application and repository materials are implemented and published at [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). Release checks are recorded in [VALIDATION.md](VALIDATION.md). Known material defects found during the review were corrected and covered by regression scenarios. A separate public clone matched all 63 initial release files; later changes have their own recorded CI evidence.
 
-Real-browser visual, narrow-screen and accessibility approval remains unverified because the environment could not open the local application in a usable browser. An optional reproducible helper and checklist are supplied. GitHub Actions completed Python 3.12 installation, all 75 tests, classifier reproduction and release checks on Linux, Windows and macOS. These hosted-runner results do not establish visual or device-level approval.
+The [completed four-job CI run](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48252655779) at commit `ba186e506e60ce1c18e5ed9b3e30be24b71d9507` passed all **106 tests on each of Linux, Windows and macOS**, plus dependency, classifier-reproduction and saved-manifest checks. Chromium journeys also completed at desktop and narrow viewports. All 18 actual captures were inspected directly, with no material visual defect found in the captured regions. Full keyboard coverage, screen readers, 200% zoom, physical phones, other browsers and installation on the presenter's own computer remain unverified.
 
 ## Review rounds
 
@@ -18,7 +18,8 @@ Real-browser visual, narrow-screen and accessibility approval remains unverified
 | 4 — Clean environment | Install from public PyPI in an isolated environment; run tests, model verification and actual process startup/shutdown | Dependency constraints, advisory scan and executable evidence |
 | 5 — Final integration | Fresh review of the combined changes, clean source packaging, local-link and manifest checks | Final suite, reproducible ZIP and publication instructions |
 | 6 — Public publication | Inspect the published repository, independently clone its contents and inspect all three CI jobs | 63 matching release files; 75 tests and reproduction/release checks passed on each OS |
-| 7 — Additional professional review | Independently review backend, data/model evidence, presentation and packaging; test newly reproduced failures | 106 passing local cases; corrupt-report recovery, saved-manifest verification and consistent theme/contrast improvements |
+| 7 — Additional professional review | Independently review backend, data/model evidence, presentation and packaging; test newly reproduced failures | 106 passing local cases and on each CI operating system; corrupt-report recovery, saved-manifest verification and consistent theme/contrast improvements |
+| 8 — Actual browser review | Execute desktop/narrow Chromium journeys, correct observed interface failures and inspect genuine captures | Both journeys passed; 18 captures inspected; keyboard login, saved-comment/editor clearing and fresh-form reset verified |
 
 Automated test counts represent executed cases, not all possible behaviours. [Acceptance evidence](ACCEPTANCE_TESTS.md) maps the requirements to representative checks.
 
@@ -41,6 +42,7 @@ Automated test counts represent executed cases, not all possible behaviours. [Ac
 | Acquisition cache reuse could preserve stale metadata | Cache use is tied to current source metadata; title-history reconstruction has regression coverage |
 | Startup timeout messages did not bound actual elapsed startup | Both services have bounded readiness checks and cleanup tests |
 | A release might accidentally contain local state or broken links | Controlled packaging, credential-pattern checks, local-link checks and a per-file SHA-256 manifest |
+| A newly created ticket kept Submit selected in the sidebar, so clicking it again did nothing | Ticket details now select Work queue before rendering navigation; a new submission is reachable immediately and starts with empty fields |
 | A posted comment could leave its previous draft visible in the browser | Successful writes explicitly reset frontend widget values; failed writes retain the draft, with browser checks for the saved comment and empty input |
 | A damaged report could contain NaN, missing metrics or an inconsistent matrix and still appear ready | Required fields, finite values, UTF-8 serialization, metric/count relationships and matrix results are validated before the HTTP response; invalid reports use the unavailable response |
 | The release check did not verify the saved source manifest | Read-only verification rejects stale or malformed evidence; an explicit command refreshes it after reviewed changes |
@@ -56,11 +58,11 @@ Injected audit-write failures also verify atomic rollback: no partial ticket, up
 | Systems analysis | Working API, relationships, permissions, transitions, failure recovery, transactions and tests | Local demonstration; enterprise deployment and load validation are outside scope |
 | Data analysis | SQL, metric dictionary, charts, samples and independent reconciliation | Synthetic workflow population; elapsed time differs from business hours |
 | Data science | Source audit, temporal split, duplicate controls, baselines, error analysis and reproduced results | Bounded historical labels; no guarantee on new domains or unseen categories |
-| Repository quality | Public source, README, case study, figure, licence/source notes, locked dependencies, three-platform CI and independently verified clone | Later changes need their own passing CI run; browser review remains separate |
+| Repository quality | Public source, README, case study, actual screenshots, licence/source notes, locked dependencies, three-platform/browser CI and independently verified initial clone | Later changes need their own passing CI run; captured regions do not prove every device or accessibility scenario |
 
 ## Remaining explicit checks
 
-- Execute and inspect the [real-browser review](BROWSER_REVIEW.md), including keyboard navigation and long content. No screenshots are presented as if they had been captured.
+- Extend the [completed browser review](BROWSER_REVIEW.md) to full keyboard navigation, screen-reader use, 200% zoom, physical phones and other browsers. The [gallery](SCREENSHOTS.md) and [recorded result](BROWSER_REVIEW_RESULT.json) establish the narrower completed scope.
 - Install and practise on the presenter's own computer. A prepared learning guide does not establish the presenter's understanding.
 - Keep dependency advisories under review. Zero known advisories at one scan date is not a permanent guarantee.
 

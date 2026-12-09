@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11215,
-      "sha256": "59b4005a5d4e55c26756728b269733ed78190e546a367a64ea75ab394c9d5d5c"
+      "bytes": 11916,
+      "sha256": "fd2821d911ca177b5c766d5771929ed1351a682283231b8c63a32919b019c58a"
     },
     {
       "path": "SECURITY.md",
@@ -93,8 +93,8 @@
     },
     {
       "path": "docs/ACCEPTANCE_TESTS.md",
-      "bytes": 7349,
-      "sha256": "cb86fcebc46d049f7e92d9562fb3167a8e266a88f0fa0e1e4c6594d9a20862f7"
+      "bytes": 7981,
+      "sha256": "c6a5a34b3d19dfb8e31904326d58c1a41e8cb48634775d8f30355cae7b907e2c"
     },
     {
       "path": "docs/API.md",
@@ -108,8 +108,13 @@
     },
     {
       "path": "docs/BROWSER_REVIEW.md",
-      "bytes": 5043,
-      "sha256": "a26a1747cf441840ed9af34b69dec41327b0adbab1fde7d3e4704802dbc62d8c"
+      "bytes": 6493,
+      "sha256": "d954f0cada841aa8ec6672ef2d06484a12d76712062c506778c181563d93d79a"
+    },
+    {
+      "path": "docs/BROWSER_REVIEW_RESULT.json",
+      "bytes": 8756,
+      "sha256": "d67e4422f40d9a782c42d1381ab7b9334b4176dd461d7563f8910eeef225be52"
     },
     {
       "path": "docs/CASE_STUDY.md",
@@ -163,18 +168,23 @@
     },
     {
       "path": "docs/RELEASE_NOTES.md",
-      "bytes": 4585,
-      "sha256": "db3b9a7e909dacee53fafbd183b53e53355a7bdafa7cecc606d814df0da30f77"
+      "bytes": 5164,
+      "sha256": "39813f2e8e924657bc10815cd382fbd2a3ba90cf116d388dd09c779efef2bd1b"
     },
     {
       "path": "docs/RELEASE_REVIEW.md",
-      "bytes": 8250,
-      "sha256": "3c651ac689123c454ba5f2c15ebcc206421efd5424e7c0eb0a9773991d03d5f2"
+      "bytes": 9197,
+      "sha256": "a7b21625c53b269f2e6c85e744b2cd40f2bc67c86ee99a0847ae898a722abe6d"
     },
     {
       "path": "docs/REQUIREMENTS.md",
       "bytes": 6893,
       "sha256": "918b30abe6ea4397350ed6fc5395fc6e409546a72f831bed8b46faf34dda4b87"
+    },
+    {
+      "path": "docs/SCREENSHOTS.md",
+      "bytes": 2619,
+      "sha256": "3d92d1478d962c7259a8657a9202205a80a5d011f2207bf0f9d7d1ea94d5fc91"
     },
     {
       "path": "docs/SECOND_LESSON.md",
@@ -188,8 +198,33 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 8673,
-      "sha256": "5fa874c640cff08cc7037b9daa8baa3ebe74ff5f4fdeb43348e801306af4d96a"
+      "bytes": 10352,
+      "sha256": "91c5fde08f4240368193d03032cd2959a3ac2e7d68bdf767f407f76b7ee395f3"
+    },
+    {
+      "path": "docs/images/app-insights.png",
+      "bytes": 88593,
+      "sha256": "861549712c81b74c01ebeccf63be05ba88fdd50981c2cbc85fd15dd4766be8e3"
+    },
+    {
+      "path": "docs/images/app-model-lab.png",
+      "bytes": 93724,
+      "sha256": "d778ea93b13db519531f55d278e7c80373376dc3ea8566a40ce6b4c4d9f25b65"
+    },
+    {
+      "path": "docs/images/app-narrow-submit.png",
+      "bytes": 36324,
+      "sha256": "5aad9bd65ae2912d38a4fadd83a9dfdfbf9ec299511d59f943060f8dfda07496"
+    },
+    {
+      "path": "docs/images/app-ticket.png",
+      "bytes": 102929,
+      "sha256": "8ac56ee3beb4d480d1e6b9eb1f52620ead33de701ceddf21509b155ba784feb8"
+    },
+    {
+      "path": "docs/images/app-work-queue.png",
+      "bytes": 105663,
+      "sha256": "1ae650b58f2afe65e0018d74258c73be0e81757e0afda055b234c43c77166150"
     },
     {
       "path": "docs/images/model_evaluation.png",

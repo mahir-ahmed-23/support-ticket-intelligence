@@ -47,7 +47,7 @@ Use [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for a shorter hiring-manager walkthrough an
 
 ## Human/device checks
 
-These must not be marked complete merely because pytest passes. Consult the final validation record for any executed browser checks or remaining limitations.
+These must not be marked complete merely because pytest passes. The current validation record includes completed desktop/narrow Chromium journeys and direct inspection of 18 actual captures; it distinguishes those results from broader device/accessibility checks that remain unverified.
 
 | Check | Acceptance condition | Evidence to retain |
 | --- | --- | --- |
@@ -58,4 +58,4 @@ These must not be marked complete merely because pytest passes. Consult the fina
 | GitHub clone | A new directory can install, test and run from the published repository | Commit ID and recorded command results after publication |
 | Presenter understanding | Presenter can explain workflow, SQL denominator, model limitation and one failure recovery | A completed practice demonstration |
 
-GitHub publication, an independently verified public clone and completed Linux/Windows/macOS CI are recorded in [VALIDATION.md](VALIDATION.md). Installation on the presenter's computer, visual-browser checks and presenter understanding still need their own evidence.
+GitHub publication, an independently verified initial public clone and **106 passing tests on each of Linux, Windows and macOS** are recorded in [VALIDATION.md](VALIDATION.md). The same completed CI run exercised Chromium at 1440 × 1000 and 390 × 844, including Tab/Enter login, saved-comment/editor clearing and fresh-form reset, with no recorded page errors or horizontal page overflow. All 18 captures were inspected directly; the [gallery](SCREENSHOTS.md) and [result file](BROWSER_REVIEW_RESULT.json) retain the evidence. These results apply to the tested journeys and captured regions. Installation on the presenter's computer, full keyboard/screen-reader/zoom coverage, physical phones, other browsers and presenter understanding still need their own evidence.

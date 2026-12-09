@@ -10,7 +10,7 @@ A fresh isolated **Python 3.12.16 Linux** virtual environment installed `require
 python -m pytest -q
 ```
 
-**Latest local review result: 106 passing cases.** The remaining Starlette/httpx deprecation warning is recorded; it is not a test failure. The warning concerns the test client rather than a failed user workflow.
+**Latest local review result: 106 passing cases in 32.42 seconds.** The remaining Starlette/httpx deprecation warning is recorded; it is not a test failure. The warning concerns the test client rather than a failed user workflow.
 
 | Area | Coverage |
 | --- | --- |
@@ -36,19 +36,29 @@ The additional review made `--check` verify the saved source manifest as well. C
 
 ## Public repository and completed cross-platform CI
 
-The public repository is [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). A separate public clone of release commit `e27140be9ef556d91275c074d7578c0e6ff8f137` matched all **63 release files** by SHA-256 and Git blob hash. All 33 relative README links resolved; local databases, raw downloads, environments and caches were absent from the tracked tree.
+The public repository is [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). A separate public clone of initial release commit `e27140be9ef556d91275c074d7578c0e6ff8f137` matched all **63 initial release files** by SHA-256 and Git blob hash. All 33 relative README links resolved; local databases, raw downloads, environments and caches were absent from that tracked tree. That initial publication passed 75 tests on each operating system in [run 1](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48246907959).
 
-[GitHub Actions run 1](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48246907959) completed successfully on 9 December 2026 for that exact commit:
+Following the additional review and fixes, [GitHub Actions run 48252655779](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48252655779) completed all four jobs successfully on 9 December 2026 for commit `ba186e506e60ce1c18e5ed9b3e30be24b71d9507`:
 
 | Python 3.12 job | pytest result | Dependency check | Classifier reproduction | Release/link check |
 | --- | --- | --- | --- | --- |
-| Linux — `ubuntu-24.04` | 75 passed; 48.04 s | Passed | Verified, including refit | Passed |
-| Windows — `windows-latest` | 75 passed; 81.26 s | Passed | Verified, including refit | Passed |
-| macOS — `macos-latest` | 75 passed; 48.07 s | Passed | Verified, including refit | Passed |
+| Linux — `ubuntu-24.04` | 106 passed; 35.51 s | Passed | Verified, including refit | Passed, including saved manifest |
+| Windows — `windows-latest` | 106 passed; 45.88 s | Passed | Verified, including refit | Passed, including saved manifest |
+| macOS — `macos-latest` | 106 passed; 49.91 s | Passed | Verified, including refit | Passed, including saved manifest |
 
-Each job installed the declared dependencies in its own runner and reported the same one test-client deprecation warning. There were no platform failures requiring code changes. These are hosted-runner results, not installation or visual-browser results from the learner's computer.
+Each Python job installed the declared dependencies in its own runner and reported the same one test-client deprecation warning. The fourth job completed the Chromium browser journeys described below. These hosted-runner results do not establish installation on the learner's own computer.
 
-The workflow pins official checkout/setup-python actions by verified commit SHA and grants read-only repository contents permission. Future pushes rerun all three platforms; consult the [latest workflow results](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/workflows/ci.yml) for later commits.
+The workflow pins checkout/setup-python actions by verified commit SHA and grants read-only repository contents permission. Future pushes rerun the platform and browser checks; consult the [latest workflow results](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/workflows/ci.yml) for later commits.
+
+## Executed Chromium and visual review
+
+The completed browser job used **Chromium 151.0.7922.34**, **Playwright 1.62.0** and **Streamlit 1.68.0**. Both the **1440 × 1000 desktop** and **390 × 844 narrow** viewport journeys completed against a temporary fictional database. The run recorded no browser page errors and no detected horizontal page overflow.
+
+The browser checks confirmed login using Tab/Enter, a saved comment followed by an empty comment editor, and a new submission form with reset fields after returning from a created ticket. These checks cover the specific interactions exercised; they do not constitute a complete keyboard audit.
+
+All **18 actual captures** were inspected directly. No material visual defect was found in the captured regions. The [screenshot gallery](SCREENSHOTS.md) presents selected captures; [BROWSER_REVIEW_RESULT.json](BROWSER_REVIEW_RESULT.json) records the machine-readable result. Screenshots show the actual application and fictional records, not generated interface mockups.
+
+The narrow viewport is a responsive-layout check, not a physical-phone test. Full keyboard coverage, screen-reader use, 200% zoom, other browsers and the learner's own device remain unverified. See the [browser review procedure](BROWSER_REVIEW.md) for those follow-up checks.
 
 ## Independently reproduced classifier and preparation
 
@@ -78,7 +88,7 @@ Read-only SQL exercises reproduced these values. The create–triage–resolve�
 
 ## Unverified or intentionally excluded
 
-- **Real-browser visual, narrow-layout and keyboard/accessibility review:** blocked by this environment's browser/network restrictions. The optional helper is syntax/CLI checked, but its browser journey has not completed. See [browser review](BROWSER_REVIEW.md).
+- **Broader browser/device/accessibility coverage:** physical phones, full keyboard navigation, screen readers, 200% zoom and other browsers remain unverified. Completed Chromium journeys and inspection of their captured regions are recorded above.
 - **Installation and practice on the learner's own computer:** not yet observed.
 - **Public production deployment, load/abuse testing, enterprise authentication, real business impact and broad-domain model generalisation:** outside the stated release claim.
 - **Comment retry idempotency:** comments have no request UUID. After an uncertain response, the UI preserves the draft and asks the user to check the conversation before retrying.

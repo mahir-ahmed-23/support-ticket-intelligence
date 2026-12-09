@@ -4,9 +4,11 @@ The local application, documented contracts, model evidence and repository mater
 
 This release adds a case study, schema dictionary, ERDs, requirements-to-test mapping, GitHub publishing instructions, pinned transitive dependencies, CI configuration, a reproducible ZIP builder and an optional browser-review helper. It also corrects access revalidation, malformed-response recovery, literal user-text display, current review accounting, password handling, integer bounds, model-report integrity and process readiness/cleanup. No database migration or model retraining is required.
 
+The additional professional review strengthens malformed UTF-8/non-finite model-report handling and saved-manifest verification, improves small-text contrast and theme consistency, and fixes visible comment-draft clearing and navigation back to a fresh submission form. Browser regression checks cover the corrected interactions.
+
 Use Python 3.12. Keep an earlier project folder until the new release works. A new extracted folder uses its own database by default; set `SUPPORTDESK_DB` to an existing database's absolute path only after stopping the old instance. No subscription or paid API has been added.
 
-The model and published metrics are unchanged. The project is now [public on GitHub](https://github.com/mahir-ahmed-23/support-ticket-intelligence), and Linux, Windows and macOS each passed all 75 tests, dependency compatibility, classifier reproduction and release checks. A separate public clone matched all 63 initial release files. See [validation](VALIDATION.md) for the exact commit and CI evidence. A real-browser visual review and installation on the learner's own computer remain unverified.
+The model and published metrics are unchanged. The project is [public on GitHub](https://github.com/mahir-ahmed-23/support-ticket-intelligence), and Linux, Windows and macOS each passed all **106 tests**, dependency compatibility, classifier reproduction and saved-manifest/release checks. A fourth CI job completed Chromium journeys at desktop and narrow viewports. All **18 actual captures** were inspected directly, with no material visual defect found in the captured regions. See [validation](VALIDATION.md) for the exact commit and CI evidence, and the [gallery](SCREENSHOTS.md) for selected captures. Installation on the learner's computer and broader device/accessibility coverage remain unverified.
 
 ---
 
@@ -39,4 +41,4 @@ This release builds on the existing local workflow and classifier. No additional
 
 No schema change is required for this release. Never overwrite your existing database just to reproduce the untouched-seed examples.
 
-The current release is a local educational prototype. Browser-session loss can clear pending submission recovery state, and offset pages can move when records are updated. The SQL lessons use elapsed time, not business hours. A visual browser/mobile/accessibility audit and installation on the learner's computer remain outstanding.
+Release 0.2 was a local educational prototype. Browser-session loss can clear pending submission recovery state, and offset pages can move when records are updated. The SQL lessons use elapsed time, not business hours. Browser and device checks were outstanding at that release; the current executed results and remaining limits are recorded in [validation](VALIDATION.md).

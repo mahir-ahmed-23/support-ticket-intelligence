@@ -9,6 +9,10 @@ A local support-ticket application that connects a business process, a permissio
 
 This is an independent, AI-assisted portfolio project for a fictional software support team. It is not a Mozilla product or a client deployment. Operational demonstration records are synthetic; classifier results come from a separately audited historical public issue cohort.
 
+![Support Desk work queue with fictional tickets, role-aware navigation and queue filters](docs/images/app-work-queue.png)
+
+[View the application screenshot gallery](docs/SCREENSHOTS.md) · [Read the completed browser review](docs/BROWSER_REVIEW.md)
+
 ## Review the project in five minutes
 
 1. Read the [case study](docs/CASE_STUDY.md): problem, design decisions, observed results and a proposed real-world evaluation.
@@ -54,7 +58,7 @@ Training uses 2,192 issues from 2021–2022, validation uses 1,079 from 2023, an
 
 ## Run locally
 
-Use **Python 3.12**. Installation, all 75 tests, model reproduction and release checks passed on Linux, Windows and macOS in [GitHub Actions](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48246907959). Clone the repository, or extract its ZIP, and open the folder containing `run.py`:
+Use **Python 3.12**. Installation, all 106 tests, model reproduction and release checks passed on Linux, Windows and macOS in [GitHub Actions](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48252655779). Clone the repository, or extract its ZIP, and open the folder containing `run.py`:
 
 ```bash
 git clone https://github.com/mahir-ahmed-23/support-ticket-intelligence.git
@@ -109,7 +113,7 @@ The UI calls FastAPI over HTTP. The API authenticates the user, applies business
 | `tests/` | API, UI, model, launcher and packaging regressions |
 | `artifacts/` | Trusted bundled model, numeric benchmark features and evaluation/provenance records |
 | `docs/` | Case study, requirements, architecture, data dictionary, model card and review evidence |
-| `.github/workflows/ci.yml` | Python 3.12 validation on Ubuntu, Windows and macOS |
+| `.github/workflows/ci.yml` | Python 3.12 validation on Ubuntu, Windows and macOS, plus desktop and narrow Chromium journeys |
 
 ## Verify and reproduce
 
@@ -125,7 +129,7 @@ python scripts/build_release.py --check
 
 The evaluator checks metrics, class results, confusion matrix, validation policy and stored prediction alignment. `--retrain` selects and refits the classifier from frozen numeric training/validation features. It does **not** reacquire the source or rebuild text features. The release audit separately reproduced preparation from the retained source snapshot; new public-source downloads can change. Raw issue text is excluded from the repository.
 
-The suite passed **75 tests on each of Linux, Windows and macOS**. All three jobs also passed dependency compatibility, offline classifier reproduction and release checks. The [validation report](docs/VALIDATION.md) records the exact published commit, completed CI run, clean installation, dependency audit and remaining limits. The badge above links to the latest workflow status.
+The suite passed **106 tests on each of Linux, Windows and macOS**. All three jobs also passed dependency compatibility, offline classifier reproduction and release checks. The [validation report](docs/VALIDATION.md) records the exact published commit, completed CI run, clean installation, dependency audit and remaining limits. The badge above links to the latest workflow status.
 
 To build a clean, reproducible ZIP with a SHA-256 file manifest:
 
@@ -135,7 +139,7 @@ python scripts/build_release.py --output ../Support_Ticket_System_v1.0.zip
 
 `--check` also verifies the checked-in `RELEASE_MANIFEST.json` against the source files. After reviewing intentional edits, run `python scripts/build_release.py --write-manifest`, then rerun `--check` and commit the updated manifest with those edits. Verification never silently refreshes it. A matching manifest establishes file integrity, not trust in an unknown source.
 
-To run the optional real-browser journeys and capture actual screenshots, follow [the browser review](docs/BROWSER_REVIEW.md). The build environment blocked browser execution, so visual/mobile/accessibility approval is **not claimed**. The evaluation image above is a data figure, not an application screenshot.
+To run the optional real-browser journeys and capture actual screenshots, follow [the browser review](docs/BROWSER_REVIEW.md). The Chromium journeys passed in GitHub Actions at 1440 × 1000 and 390 × 844, including keyboard login, saved comments, cleared drafts and starting a new ticket. All 18 captures were inspected directly; selected genuine screenshots are in the [gallery](docs/SCREENSHOTS.md). This is bounded viewport evidence, not physical-phone testing or full accessibility certification. The model evaluation image above is a data figure.
 
 ## Scope and limits
 
@@ -150,6 +154,7 @@ Model scores are not calibrated guarantees. Operational metrics use elapsed UTC 
 - [Architecture and ERDs](docs/ARCHITECTURE.md), [data dictionary](docs/DATA_DICTIONARY.md), [API](docs/API.md)
 - [Data audit](docs/DATA_AUDIT.md), [model card](docs/MODEL_CARD.md), [source terms](docs/SOURCE_NOTES.md)
 - [Validation](docs/VALIDATION.md), [release review](docs/RELEASE_REVIEW.md), [release notes](docs/RELEASE_NOTES.md)
+- [Application screenshots](docs/SCREENSHOTS.md), [browser review](docs/BROWSER_REVIEW.md) and [machine-readable browser evidence](docs/BROWSER_REVIEW_RESULT.json)
 - [GitHub publishing instructions](docs/GITHUB_PUBLISHING.md)
 - [Lesson 1](docs/FIRST_LESSON.md), [Lesson 2](docs/SECOND_LESSON.md), [learning guide](docs/LEARNING_GUIDE.md)
 
