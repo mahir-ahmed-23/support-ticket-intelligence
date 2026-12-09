@@ -18,6 +18,7 @@ Real-browser visual, narrow-screen and accessibility approval remains unverified
 | 4 — Clean environment | Install from public PyPI in an isolated environment; run tests, model verification and actual process startup/shutdown | Dependency constraints, advisory scan and executable evidence |
 | 5 — Final integration | Fresh review of the combined changes, clean source packaging, local-link and manifest checks | Final suite, reproducible ZIP and publication instructions |
 | 6 — Public publication | Inspect the published repository, independently clone its contents and inspect all three CI jobs | 63 matching release files; 75 tests and reproduction/release checks passed on each OS |
+| 7 — Additional professional review | Independently review backend, data/model evidence, presentation and packaging; test newly reproduced failures | 106 passing local cases; corrupt-report recovery, saved-manifest verification and consistent theme/contrast improvements |
 
 Automated test counts represent executed cases, not all possible behaviours. [Acceptance evidence](ACCEPTANCE_TESTS.md) maps the requirements to representative checks.
 
@@ -40,6 +41,10 @@ Automated test counts represent executed cases, not all possible behaviours. [Ac
 | Acquisition cache reuse could preserve stale metadata | Cache use is tied to current source metadata; title-history reconstruction has regression coverage |
 | Startup timeout messages did not bound actual elapsed startup | Both services have bounded readiness checks and cleanup tests |
 | A release might accidentally contain local state or broken links | Controlled packaging, credential-pattern checks, local-link checks and a per-file SHA-256 manifest |
+| A posted comment could leave its previous draft visible in the browser | Successful writes explicitly reset frontend widget values; failed writes retain the draft, with browser checks for the saved comment and empty input |
+| A damaged report could contain NaN, missing metrics or an inconsistent matrix and still appear ready | Required fields, finite values, UTF-8 serialization, metric/count relationships and matrix results are validated before the HTTP response; invalid reports use the unavailable response |
+| The release check did not verify the saved source manifest | Read-only verification rejects stale or malformed evidence; an explicit command refreshes it after reviewed changes |
+| Some small labels and badges had weak contrast, and a heading could sit beneath the fixed toolbar | Darker text colours, additional top spacing and an explicit light theme with matching sidebar colours |
 
 Injected audit-write failures also verify atomic rollback: no partial ticket, update or comment is left behind when the associated history write fails. Expiry and logout checks verify that invalid sessions cannot continue using the API.
 

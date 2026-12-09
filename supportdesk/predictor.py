@@ -112,7 +112,7 @@ def _validate_report(report: dict) -> list[str]:
     evaluation. The offline reproduction command verifies those supported stages.
     Unknown metadata is retained, but every value must remain JSON-serializable.
     """
-    json.dumps(report, allow_nan=False)
+    json.dumps(report, allow_nan=False, ensure_ascii=False).encode("utf-8")
     summary = _report_mapping(report.get("data_summary"), "data summary")
     metrics = _report_mapping(report.get("metrics"), "metrics")
     classes = summary.get("categories")

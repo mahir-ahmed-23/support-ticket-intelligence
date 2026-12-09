@@ -27,8 +27,10 @@ CSS = """
 .stApp { background:#f5f7fa; color:var(--ink); }
 [data-testid="stHeader"] { background:rgba(245,247,250,.94); }
 [data-testid="stMainBlockContainer"] { max-width:1440px; padding-top:4.5rem; padding-bottom:3rem; }
+[data-testid="stCaptionContainer"] { color:#52677c; opacity:1; }
 [data-testid="stSidebar"] { background:#122b45; border-right:0; }
 [data-testid="stSidebar"] * { color:#e5edf5; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color:#a5b6c6; }
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color:#a5b6c6; }
 [data-testid="stSidebar"] .stButton button { background:#203d57; border:1px solid #38536a; }
 [data-testid="stSidebar"] .stRadio label { padding:.35rem .25rem; }
@@ -373,8 +375,11 @@ def submit_page() -> None:
     heading("Submit a ticket", "Describe the problem clearly so the support team can take the right next step.", "NEW REQUEST")
     st.session_state.setdefault("submission_id", str(uuid.uuid4()))
     if st.session_state.pop("clear_submission_form", False):
-        for key in ("new_title", "new_description", "new_priority"):
-            st.session_state.pop(key, None)
+        # Explicit values reset the browser widget state as well as the Python
+        # session. Deleting a key can restore the previous frontend value.
+        st.session_state["new_title"] = ""
+        st.session_state["new_description"] = ""
+        st.session_state["new_priority"] = "Normal"
     pending = st.session_state.get("pending_submission")
     if pending:
         st.warning("We could not confirm whether your request was saved. Retry the original request to recover the saved ticket or finish submitting it without creating a duplicate.")
@@ -531,7 +536,7 @@ def detail_page(user: dict, meta: dict) -> None:
             if is_closed:
                 st.info("This ticket is closed. A support agent or supervisor must reopen it before new updates can be posted.")
             if st.session_state.pop(f"clear_comment_{ticket_id}", False):
-                st.session_state.pop(f"comment_message_{ticket_id}", None)
+                st.session_state[f"comment_message_{ticket_id}"] = ""
             with st.form(f"comment_{ticket_id}", clear_on_submit=False):
                 message = st.text_area("Add an update", placeholder="Share the next step or ask for more information.", height=110, max_chars=5000, key=f"comment_message_{ticket_id}", disabled=is_closed)
                 add = st.form_submit_button("Post update", type="primary", key=f"comment_submit_{ticket_id}", disabled=is_closed)

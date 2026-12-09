@@ -10,15 +10,15 @@ A fresh isolated **Python 3.12.16 Linux** virtual environment installed `require
 python -m pytest -q
 ```
 
-**Local release result: 75 passing cases in 37.15 seconds.** The remaining Starlette/httpx deprecation warning is recorded; it is not a test failure. The warning concerns the test client rather than a failed user workflow.
+**Latest local review result: 106 passing cases.** The remaining Starlette/httpx deprecation warning is recorded; it is not a test failure. The warning concerns the test client rather than a failed user workflow.
 
 | Area | Coverage |
 | --- | --- |
 | API and workflow — 29 cases | Authentication, exact password matching, expiry/revocation, requester/team access, lifecycle, history, stale/concurrent edits, retry IDs, oversized inputs, partial-write rollback, consistent reads and metric reconciliation |
 | Real-HTTP UI — 17 cases | Submission/triage, staff pages, stale edits, pagination, lost/malformed responses, explicit recovery, preserved drafts, transfer-revoked access, literal text, session expiry and denominators |
-| Model and preparation — 17 cases | Corrupt/missing/mismatched artifacts, unsupported inputs, report consistency, title reconstruction, cache invalidation, threshold policy and prediction alignment |
+| Model and preparation — 38 cases | Corrupt/missing/mismatched artifacts, finite and consistent report metrics, matrix/count validation, Unicode-safe HTTP fallback, unsupported inputs, title reconstruction, cache invalidation, threshold policy and prediction alignment |
 | Launcher — nine cases | Invalid/occupied ports, readiness success/failure/timeout, cleanup and unresponsive child handling |
-| Release package — three cases | Excluded local state, content manifest, reproducible bytes, broken links, credential patterns and version consistency |
+| Release package — 13 cases | Excluded local state and theme secrets, exact saved-manifest verification, explicit refresh, reproducible bytes, broken links, credential patterns and version consistency |
 
 Streamlit AppTest exercises real widgets and reruns against a real temporary HTTP API. It is functional UI evidence, not a pixel-level browser or accessibility audit. [Acceptance mapping](ACCEPTANCE_TESTS.md) identifies representative tests by requirement.
 
@@ -26,7 +26,9 @@ Streamlit AppTest exercises real widgets and reruns against a real temporary HTT
 
 The clean environment launched the API and Streamlit against a new temporary database. Both health endpoints responded; login and a scoped/paginated queue request succeeded with the expected seed totals. Ctrl+C returned exit code zero and both child listeners stopped.
 
-The final ZIP was extracted into a separate directory for its release smoke check. Its manifest verifies the exact bytes of packaged files. The release builder parses Python, checks relative Markdown targets, verifies application/package versions, and rejects unexpected file types in release areas or matching private-key/token patterns. Local databases, raw downloads, environments and caches are excluded. These pattern checks are an additional safeguard, not proof that no possible secret can exist.
+The initial release ZIP was extracted into a separate directory for its release smoke check. Its manifest verifies the exact bytes of packaged files. The release builder parses Python, checks relative Markdown targets, verifies application/package versions, and rejects unexpected file types in release areas or matching private-key/token patterns. Local databases, raw downloads, environments and caches are excluded. These pattern checks are an additional safeguard, not proof that no possible secret can exist.
+
+The additional review made `--check` verify the saved source manifest as well. Changed hashes, sizes, versions, missing/extra/duplicate entries and unreadable manifests now fail verification. Only an explicit `--write-manifest` refreshes it after reviewed edits. `.gitattributes` keeps text bytes at LF across platforms; a checkout with `core.autocrlf=true` preserved both text and binary bytes. The exact theme configuration is included, while its sibling secrets file is excluded from Git and release archives.
 
 ## Dependency advisory scan
 

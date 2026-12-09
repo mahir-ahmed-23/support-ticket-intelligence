@@ -155,12 +155,16 @@ def test_report_preserves_valid_additional_metadata(copied_report):
     assert result["review_metadata"] == report["review_metadata"]
 
 
-def test_nonfinite_report_returns_safe_http_response(copied_report, tmp_path):
+@pytest.mark.parametrize("invalid_content", ["nonfinite", "lone_surrogate"])
+def test_unserializable_report_returns_safe_http_response(copied_report, tmp_path, invalid_content):
     from fastapi.testclient import TestClient
     from supportdesk.api import create_app
 
     report_path, report = copied_report
-    report["metrics"]["accuracy"] = float("nan")
+    if invalid_content == "nonfinite":
+        report["metrics"]["accuracy"] = float("nan")
+    else:
+        report["review_metadata"] = {"note": "\ud800"}
     report_path.write_text(json.dumps(report), encoding="utf-8")
     with TestClient(create_app(tmp_path / "report.db"), raise_server_exceptions=False) as client:
         login = client.post("/auth/login", json={"username": "sam.supervisor", "password": "LearnDesk!2026"})

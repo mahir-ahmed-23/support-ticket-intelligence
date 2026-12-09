@@ -18,6 +18,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import socket
 import subprocess
 import sys
@@ -86,9 +87,14 @@ def show_navigation(page) -> None:
 
 def hide_mobile_navigation(page, mobile: bool) -> None:
     if mobile:
+        from playwright.sync_api import expect
+
         collapse = page.get_by_role("button", name="Collapse sidebar", exact=True)
         if collapse.is_visible():
             collapse.click()
+        # Wait for the closing transition; a click returning does not mean the
+        # overlay is already clear of the form underneath it.
+        expect(page.get_by_test_id("stSidebar")).not_to_be_in_viewport()
 
 
 def navigate(page, name: str, expected_text: str, mobile: bool) -> None:
@@ -104,7 +110,7 @@ def navigate(page, name: str, expected_text: str, mobile: bool) -> None:
     hide_mobile_navigation(page, mobile)
 
 
-def capture(page, directory: Path, name: str, report: dict) -> None:
+def capture(page, directory: Path, name: str, report: dict, *, at_top: bool = True) -> None:
     from playwright.sync_api import expect
 
     # A visible form button can precede Streamlit's hydrated inputs and fonts.
@@ -114,6 +120,19 @@ def capture(page, directory: Path, name: str, report: dict) -> None:
     )
     expect(page.locator('[data-testid="stSkeletonElement"]:visible')).to_have_count(0)
     page.evaluate("() => document.fonts.ready.then(() => true)")
+    if at_top:
+        # Streamlit scrolls its main region independently of the document.
+        # Reset normal screen captures after locator actions auto-scroll.
+        page.get_by_test_id("stMain").evaluate(
+            "element => element.scrollTo({top: 0, left: 0, behavior: 'instant'})"
+        )
+        page.wait_for_function(
+            "document.querySelector('[data-testid=\"stMain\"]').scrollTop === 0"
+        )
+    # Let the completed layout paint before recording its visible pixels.
+    page.evaluate(
+        "() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))"
+    )
     # Streamlit exception output is an application failure even when HTTP is 200.
     has_application_error = bool(page.get_by_test_id("stException").count())
     page.screenshot(path=str(directory / f"{name}.png"), full_page=True)
@@ -190,6 +209,19 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         page.get_by_test_id("stPlotlyChart").first.wait_for(state="visible")
         capture(page, directory, f"{name}-05-insights", report)
         navigate(page, "Model Lab", "Performance by category", mobile)
+        # Dataframes are lazy React/canvas components. Server-script completion
+        # alone can leave their loading placeholders in an otherwise ready page.
+        frames = page.locator('[data-testid="stDataFrame"]:visible')
+        # The baseline comparison and per-category results are the two visible
+        # tables; the split table remains inside its collapsed expander.
+        expect(frames).to_have_count(2)
+        for index in range(frames.count()):
+            frame = frames.nth(index)
+            frame.scroll_into_view_if_needed()
+            expect(frame.get_by_test_id("data-grid-canvas")).to_be_visible()
+            expect(frame.get_by_role("grid")).to_have_attribute(
+                "aria-rowcount", re.compile(r"^(?:[2-9]|\d{2,})$")
+            )
         capture(page, directory, f"{name}-06-model", report)
 
         navigate(page, "Submit ticket", "Short title", mobile)
@@ -215,11 +247,26 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         )
         page.get_by_label("Add an update", exact=True).fill(long_comment)
         page.get_by_role("button", name="Post update", exact=True).click()
-        page.get_by_text(long_comment, exact=True).wait_for(state="visible")
-        capture(page, directory, f"{name}-09-long-comment", report)
+        page.get_by_text("Your update was posted.", exact=True).wait_for(state="visible")
+        # A textarea's draft text can also match get_by_text. Require the saved
+        # conversation element and an empty editor after confirmed success.
+        saved_comment = page.get_by_test_id("stText").filter(has_text=long_comment)
+        saved_comment.wait_for(state="visible")
+        expect(saved_comment).to_have_text(long_comment)
+        expect(page.get_by_label("Add an update", exact=True)).to_have_value("")
+        saved_comment.scroll_into_view_if_needed()
+        capture(page, directory, f"{name}-09-long-comment", report, at_top=False)
         report["long_content_checks"].append({
             "viewport": name, "status": "passed",
             "comment_characters": len(long_comment), "unbroken_token_characters": 210,
+            "saved_comment_visible": True, "comment_editor_cleared": True,
+        })
+        navigate(page, "Submit ticket", "Short title", mobile)
+        expect(page.get_by_label("Short title", exact=True)).to_have_value("")
+        expect(page.get_by_label("What happened?", exact=True)).to_have_value("")
+        report["form_reset_checks"].append({
+            "viewport": name, "status": "passed",
+            "scenario": "A fresh submission form is empty after the prior ticket was saved",
         })
         if page_errors:
             raise RuntimeError(f"Browser page errors during {name}: {page_errors}")
@@ -259,7 +306,8 @@ def main() -> int:
             "github_commit": os.environ.get("GITHUB_SHA"),
         },
         "captures": [], "viewports": [], "keyboard_checks": [],
-        "long_content_checks": [], "human_visual_review": "not performed by this script",
+        "long_content_checks": [], "form_reset_checks": [],
+        "human_visual_review": "not performed by this script",
         "accessibility_scope": "A single keyboard sign-in path; no WCAG or screen-reader claim",
     }
     processes: list[subprocess.Popen] = []
