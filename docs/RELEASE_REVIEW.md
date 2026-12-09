@@ -4,9 +4,9 @@ Review date: **9 December 2026**. Scope: a local portfolio application that can 
 
 ## Verdict and boundaries
 
-The agreed local application and repository materials are implemented. Release checks are recorded in [VALIDATION.md](VALIDATION.md). Known material defects found during the review were corrected and covered by regression scenarios. GitHub publication itself has not been performed.
+The agreed local application and repository materials are implemented and published at [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). Release checks are recorded in [VALIDATION.md](VALIDATION.md). Known material defects found during the review were corrected and covered by regression scenarios. A separate public clone matched all 63 release files.
 
-Real-browser visual, narrow-screen and accessibility approval remains unverified because the environment could not open the local application in a usable browser. An optional reproducible helper and checklist are supplied. Linux Python 3.12 is the executed installation; Windows/macOS are configured CI targets, not completed platform runs. These boundaries must remain visible in a public presentation.
+Real-browser visual, narrow-screen and accessibility approval remains unverified because the environment could not open the local application in a usable browser. An optional reproducible helper and checklist are supplied. GitHub Actions completed Python 3.12 installation, all 75 tests, classifier reproduction and release checks on Linux, Windows and macOS. These hosted-runner results do not establish visual or device-level approval.
 
 ## Review rounds
 
@@ -17,6 +17,7 @@ Real-browser visual, narrow-screen and accessibility approval remains unverified
 | 3 — Independent analysis | Recalculate workflow metrics and reprocess the retained model source/feature pipeline | Seed reconciliation, exact evaluation reproduction and source limitations |
 | 4 — Clean environment | Install from public PyPI in an isolated environment; run tests, model verification and actual process startup/shutdown | Dependency constraints, advisory scan and executable evidence |
 | 5 — Final integration | Fresh review of the combined changes, clean source packaging, local-link and manifest checks | Final suite, reproducible ZIP and publication instructions |
+| 6 — Public publication | Inspect the published repository, independently clone its contents and inspect all three CI jobs | 63 matching release files; 75 tests and reproduction/release checks passed on each OS |
 
 Automated test counts represent executed cases, not all possible behaviours. [Acceptance evidence](ACCEPTANCE_TESTS.md) maps the requirements to representative checks.
 
@@ -50,12 +51,11 @@ Injected audit-write failures also verify atomic rollback: no partial ticket, up
 | Systems analysis | Working API, relationships, permissions, transitions, failure recovery, transactions and tests | Local demonstration; enterprise deployment and load validation are outside scope |
 | Data analysis | SQL, metric dictionary, charts, samples and independent reconciliation | Synthetic workflow population; elapsed time differs from business hours |
 | Data science | Source audit, temporal split, duplicate controls, baselines, error analysis and reproduced results | Bounded historical labels; no guarantee on new domains or unseen categories |
-| Repository quality | README, case study, figure, licence/source notes, locked dependencies, CI configuration and build script | GitHub-hosted CI and fresh public clone verification occur after upload |
+| Repository quality | Public source, README, case study, figure, licence/source notes, locked dependencies, three-platform CI and independently verified clone | Later changes need their own passing CI run; browser review remains separate |
 
 ## Remaining explicit checks
 
 - Execute and inspect the [real-browser review](BROWSER_REVIEW.md), including keyboard navigation and long content. No screenshots are presented as if they had been captured.
-- Observe the configured Windows/macOS CI jobs and record actual outcomes after publication.
 - Install and practise on the presenter's own computer. A prepared learning guide does not establish the presenter's understanding.
 - Keep dependency advisories under review. Zero known advisories at one scan date is not a permanent guarantee.
 

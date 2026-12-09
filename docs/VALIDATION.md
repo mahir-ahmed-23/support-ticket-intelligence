@@ -10,7 +10,7 @@ A fresh isolated **Python 3.12.16 Linux** virtual environment installed `require
 python -m pytest -q
 ```
 
-**Final result: 75 passing cases in 37.15 seconds.** The remaining Starlette/httpx deprecation warning is recorded; it is not a test failure. The warning concerns the test client rather than a failed user workflow.
+**Local release result: 75 passing cases in 37.15 seconds.** The remaining Starlette/httpx deprecation warning is recorded; it is not a test failure. The warning concerns the test client rather than a failed user workflow.
 
 | Area | Coverage |
 | --- | --- |
@@ -32,7 +32,21 @@ The final ZIP was extracted into a separate directory for its release smoke chec
 
 `pip-audit 2.10.1` checked **53 installed packages**, reported **zero known vulnerabilities** and skipped **zero packages** in the audited environment. The dated machine-readable result is [DEPENDENCY_AUDIT.json](DEPENDENCY_AUDIT.json). This is an advisory lookup at a point in time, not a guarantee that dependencies contain no vulnerabilities.
 
-The workflow pins official checkout/setup-python actions by verified commit SHA and grants read-only repository contents permission. It configures Python 3.12 on Ubuntu, Windows and macOS. **GitHub-hosted CI has not run**, and Windows/macOS installation has not been observed in this environment.
+## Public repository and completed cross-platform CI
+
+The public repository is [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). A separate public clone of release commit `e27140be9ef556d91275c074d7578c0e6ff8f137` matched all **63 release files** by SHA-256 and Git blob hash. All 33 relative README links resolved; local databases, raw downloads, environments and caches were absent from the tracked tree.
+
+[GitHub Actions run 1](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48246907959) completed successfully on 9 December 2026 for that exact commit:
+
+| Python 3.12 job | pytest result | Dependency check | Classifier reproduction | Release/link check |
+| --- | --- | --- | --- | --- |
+| Linux — `ubuntu-24.04` | 75 passed; 48.04 s | Passed | Verified, including refit | Passed |
+| Windows — `windows-latest` | 75 passed; 81.26 s | Passed | Verified, including refit | Passed |
+| macOS — `macos-latest` | 75 passed; 48.07 s | Passed | Verified, including refit | Passed |
+
+Each job installed the declared dependencies in its own runner and reported the same one test-client deprecation warning. There were no platform failures requiring code changes. These are hosted-runner results, not installation or visual-browser results from the learner's computer.
+
+The workflow pins official checkout/setup-python actions by verified commit SHA and grants read-only repository contents permission. Future pushes rerun all three platforms; consult the [latest workflow results](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/workflows/ci.yml) for later commits.
 
 ## Independently reproduced classifier and preparation
 
@@ -63,7 +77,7 @@ Read-only SQL exercises reproduced these values. The create–triage–resolve�
 ## Unverified or intentionally excluded
 
 - **Real-browser visual, narrow-layout and keyboard/accessibility review:** blocked by this environment's browser/network restrictions. The optional helper is syntax/CLI checked, but its browser journey has not completed. See [browser review](BROWSER_REVIEW.md).
-- **Installation on the learner's own computer, Windows/macOS execution, published-repository clone and GitHub CI:** not yet observed.
+- **Installation and practice on the learner's own computer:** not yet observed.
 - **Public production deployment, load/abuse testing, enterprise authentication, real business impact and broad-domain model generalisation:** outside the stated release claim.
 - **Comment retry idempotency:** comments have no request UUID. After an uncertain response, the UI preserves the draft and asks the user to check the conversation before retrying.
 - **Offset pages under concurrent changes:** each response is consistent, but separate page requests do not form a frozen export.

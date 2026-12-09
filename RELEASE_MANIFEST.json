@@ -23,8 +23,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10346,
-      "sha256": "a216c05e50ca8cf31c77bc7ec7e06cdd7413e6a72cc4f813593cfda90129e0d1"
+      "bytes": 10841,
+      "sha256": "2b164d2177800a18bac87b98a6e2a62af290a339e7488e5be6b2744f481857fd"
     },
     {
       "path": "SECURITY.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/ACCEPTANCE_TESTS.md",
-      "bytes": 7229,
-      "sha256": "6627da0fcb6fe0437edaa065e529c658ca0c3831db46f522e602292ff26b2de9"
+      "bytes": 7349,
+      "sha256": "cb86fcebc46d049f7e92d9562fb3167a8e266a88f0fa0e1e4c6594d9a20862f7"
     },
     {
       "path": "docs/API.md",
@@ -138,8 +138,8 @@
     },
     {
       "path": "docs/GITHUB_PUBLISHING.md",
-      "bytes": 5777,
-      "sha256": "4640adbd37a6d3dcfae0b11ea5d3c18836b83be1cb48459441214e415f93fe1c"
+      "bytes": 6124,
+      "sha256": "d123df573540de0dc7ba209f6a289e261c0d0be3f2c67da8280f68ee61578b7f"
     },
     {
       "path": "docs/LEARNING_GUIDE.md",
@@ -153,13 +153,13 @@
     },
     {
       "path": "docs/RELEASE_NOTES.md",
-      "bytes": 4288,
-      "sha256": "e87c6a4268a026a9062b8957146b6f5e069d8e7eb1e9d10b9ca6f101e5f4d482"
+      "bytes": 4585,
+      "sha256": "db3b9a7e909dacee53fafbd183b53e53355a7bdafa7cecc606d814df0da30f77"
     },
     {
       "path": "docs/RELEASE_REVIEW.md",
-      "bytes": 6747,
-      "sha256": "92a8d967c9996fbf9ccf1002711f8d84ebe6dce0a01aeb33e11599166801910d"
+      "bytes": 7070,
+      "sha256": "13acfdb98f4131d18cd437aee40fe572c4e819920412575a37860677ac093657"
     },
     {
       "path": "docs/REQUIREMENTS.md",
@@ -178,8 +178,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 6707,
-      "sha256": "5a4bb8050e6677b4f2f4c62d39c56eaf8434ca6508716c9cab9355899024bafb"
+      "bytes": 8038,
+      "sha256": "6a85e4ad072c9e4790a3e206478af7cf155a71ecc6487338f20c07885b447ead"
     },
     {
       "path": "docs/images/model_evaluation.png",
@@ -203,8 +203,8 @@
     },
     {
       "path": "requirements-lock.txt",
-      "bytes": 1211,
-      "sha256": "b9abf203a195ff8d55a4847fa82fcf31ddb527fce593ccac22eee748b6f7bc91"
+      "bytes": 1219,
+      "sha256": "d2c31f77857753d14670b3abd2548c54e4a4c3e7f0ea5c873510a90a920be768"
     },
     {
       "path": "requirements.txt",

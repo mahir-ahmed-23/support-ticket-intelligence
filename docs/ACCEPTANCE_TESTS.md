@@ -58,4 +58,4 @@ These must not be marked complete merely because pytest passes. Consult the fina
 | GitHub clone | A new directory can install, test and run from the published repository | Commit ID and recorded command results after publication |
 | Presenter understanding | Presenter can explain workflow, SQL denominator, model limitation and one failure recovery | A completed practice demonstration |
 
-GitHub publication, a GitHub-hosted CI run and installation on the presenter's computer cannot be claimed based only on this local release review.
+GitHub publication, an independently verified public clone and completed Linux/Windows/macOS CI are recorded in [VALIDATION.md](VALIDATION.md). Installation on the presenter's computer, visual-browser checks and presenter understanding still need their own evidence.

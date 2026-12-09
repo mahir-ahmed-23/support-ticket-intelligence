@@ -6,7 +6,7 @@ This release adds a case study, schema dictionary, ERDs, requirements-to-test ma
 
 Use Python 3.12. Keep an earlier project folder until the new release works. A new extracted folder uses its own database by default; set `SUPPORTDESK_DB` to an existing database's absolute path only after stopping the old instance. No subscription or paid API has been added.
 
-The model and published metrics are unchanged. A real-browser visual review and Windows/macOS CI execution remain unverified. Publishing instructions do not mean the repository has already been uploaded.
+The model and published metrics are unchanged. The project is now [public on GitHub](https://github.com/mahir-ahmed-23/support-ticket-intelligence), and Linux, Windows and macOS each passed all 75 tests, dependency compatibility, classifier reproduction and release checks. A separate public clone matched all 63 initial release files. See [validation](VALIDATION.md) for the exact commit and CI evidence. A real-browser visual review and installation on the learner's own computer remain unverified.
 
 ---
 

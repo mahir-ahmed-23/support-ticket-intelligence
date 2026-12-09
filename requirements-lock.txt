@@ -1,6 +1,6 @@
 # Tested Python 3.12 dependency constraints, resolved from public PyPI on 2026-12-09.
 # These constrain installations; requirements.txt / requirements-dev.txt choose packages.
-# Linux was installed and executed locally. Other operating systems are CI targets.
+# Python 3.12 installation and checks passed on Linux, Windows and macOS in GitHub Actions.
 altair==6.4.0
 annotated-doc==0.0.7
 annotated-types==0.8.0

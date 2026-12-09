@@ -1,5 +1,7 @@
 # Support Desk — workflow, analytics and human-reviewed classification
 
+[![Validate Support Desk](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/workflows/ci.yml)
+
 A local support-ticket application that connects a business process, a permission-controlled API, SQL reporting and an evaluated text classifier. A request is saved even when prediction fails; people confirm its category and assignment.
 
 **Python 3.12 · FastAPI · Streamlit · SQLite · scikit-learn · Plotly**  
@@ -52,7 +54,12 @@ Training uses 2,192 issues from 2021–2022, validation uses 1,079 from 2023, an
 
 ## Run locally
 
-Use **Python 3.12**. The validated release environment is Python 3.12 on Linux; Windows/macOS commands are provided and CI is configured, but those operating-system runs have not yet been observed. Extract the project and open the folder containing `run.py`.
+Use **Python 3.12**. Installation, all 75 tests, model reproduction and release checks passed on Linux, Windows and macOS in [GitHub Actions](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48246907959). Clone the repository, or extract its ZIP, and open the folder containing `run.py`:
+
+```bash
+git clone https://github.com/mahir-ahmed-23/support-ticket-intelligence.git
+cd support-ticket-intelligence
+```
 
 ### macOS / Linux
 
@@ -118,7 +125,7 @@ python scripts/build_release.py --check
 
 The evaluator checks metrics, class results, confusion matrix, validation policy and stored prediction alignment. `--retrain` selects and refits the classifier from frozen numeric training/validation features. It does **not** reacquire the source or rebuild text features. The release audit separately reproduced preparation from the retained source snapshot; new public-source downloads can change. Raw issue text is excluded from the repository.
 
-The final clean-environment suite passed **75 tests**. The [validation report](docs/VALIDATION.md) records the clean installation, dependency audit and remaining limits. The workflow is supplied as configuration; only a completed run in GitHub Actions can establish its remote CI status.
+The suite passed **75 tests on each of Linux, Windows and macOS**. All three jobs also passed dependency compatibility, offline classifier reproduction and release checks. The [validation report](docs/VALIDATION.md) records the exact published commit, completed CI run, clean installation, dependency audit and remaining limits. The badge above links to the latest workflow status.
 
 To build a clean, reproducible ZIP with a SHA-256 file manifest:
 

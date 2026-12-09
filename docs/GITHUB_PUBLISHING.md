@@ -1,12 +1,14 @@
-# Publish the project on GitHub
+# GitHub publication and future copies
 
-The release is prepared for source-code publication. These instructions do not mean it has already been uploaded. Publishing the repository shares the files; it does not host the working Python application.
+The project is published publicly at [mahir-ahmed-23/support-ticket-intelligence](https://github.com/mahir-ahmed-23/support-ticket-intelligence). Its initial release passed all three operating-system CI jobs; the [validation record](VALIDATION.md) links the exact commit and run. Publishing the repository shares the files; it does not host the working Python application.
 
-Suggested repository name: **support-ticket-intelligence**.
+Repository name: **support-ticket-intelligence**.
 
-Suggested description: **A local support desk with human-reviewed text classification, permission-controlled workflows, SQL analytics and reproducible evaluation.**
+Description: **A local support desk with human-reviewed text classification, permission-controlled workflows, SQL analytics and reproducible evaluation.**
 
-Suggested topics: `python`, `fastapi`, `streamlit`, `sqlite`, `scikit-learn`, `data-analysis`, `business-analysis`, `portfolio-project`.
+Topics: `python`, `fastapi`, `streamlit`, `sqlite`, `scikit-learn`, `data-analysis`, `business-analysis`, `portfolio-project`.
+
+For the existing project, clone the repository and follow its README. The instructions below are retained for publishing a separate copy from a release ZIP; the original publication is already complete.
 
 ## 1. Use the project folder as the repository root
 
