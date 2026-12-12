@@ -1,4 +1,5 @@
 """Launcher regressions: reject invalid setup, bound readiness, clean up children."""
+
 import socket
 import subprocess
 import sys
@@ -9,11 +10,14 @@ import pytest
 import run
 
 
-@pytest.mark.parametrize("args", [
-    ["--api-port", "8000", "--ui-port", "8000"],
-    ["--api-port", "80"],
-    ["--ui-port", "65536"],
-])
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--api-port", "8000", "--ui-port", "8000"],
+        ["--api-port", "80"],
+        ["--ui-port", "65536"],
+    ],
+)
 def test_invalid_ports_never_start_children(monkeypatch, args):
     popen = Mock()
     monkeypatch.setattr(sys, "argv", ["run.py", *args])
@@ -29,7 +33,17 @@ def test_occupied_port_does_not_start_children(monkeypatch):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
         popen = Mock()
-        monkeypatch.setattr(sys, "argv", ["run.py", "--api-port", str(port), "--ui-port", str(port + 1 if port < 65535 else port - 1)])
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "run.py",
+                "--api-port",
+                str(port),
+                "--ui-port",
+                str(port + 1 if port < 65535 else port - 1),
+            ],
+        )
         monkeypatch.setattr(run.subprocess, "Popen", popen)
         with pytest.raises(SystemExit) as error:
             run.main()
@@ -52,9 +66,11 @@ def test_readiness_timeout_is_elapsed_time(monkeypatch):
     clock = [0.0]
     monkeypatch.setattr(run.time, "monotonic", lambda: clock[0])
     monkeypatch.setattr(run.time, "sleep", lambda delay: clock.__setitem__(0, clock[0] + delay))
+
     def no_response(url, timeout):
         clock[0] += timeout
         raise TimeoutError()
+
     monkeypatch.setattr(run.urllib.request, "urlopen", no_response)
     assert not run.wait_for_service(process, "http://127.0.0.1:8000/health", timeout=3)
     assert clock[0] == 3

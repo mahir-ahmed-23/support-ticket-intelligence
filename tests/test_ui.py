@@ -2,6 +2,7 @@
 
 Streamlit AppTest exercises widgets and reruns; these are not pixel/browser tests.
 """
+
 import socket
 import threading
 import time
@@ -24,7 +25,15 @@ def live_api(tmp_path, monkeypatch):
         port = sock.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     monkeypatch.setenv("SUPPORTDESK_API_URL", url)
-    server = uvicorn.Server(uvicorn.Config(create_app(tmp_path / "ui.db"), host="127.0.0.1", port=port, log_level="critical", access_log=False))
+    server = uvicorn.Server(
+        uvicorn.Config(
+            create_app(tmp_path / "ui.db"),
+            host="127.0.0.1",
+            port=port,
+            log_level="critical",
+            access_log=False,
+        )
+    )
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
     for _ in range(100):
@@ -45,7 +54,11 @@ def clean(app):
 
 
 def supervisor_headers(url):
-    response = requests.post(url + "/auth/login", json={"username": "sam.supervisor", "password": "LearnDesk!2026"}, timeout=5)
+    response = requests.post(
+        url + "/auth/login",
+        json={"username": "sam.supervisor", "password": "LearnDesk!2026"},
+        timeout=5,
+    )
     response.raise_for_status()
     return {"Authorization": "Bearer " + response.json()["token"]}
 
@@ -58,16 +71,22 @@ def test_requester_submission_comment_and_supervisor_triage(live_api):
     assert app.radio(key="navigation").options == ["Work queue", "Submit ticket"]
     app.radio(key="navigation").set_value("Submit ticket").run()
     app.text_input(key="new_title").set_value("HTTP connection stalls after a network reconnect")
-    app.text_area(key="new_description").set_value("Open the sample page, disconnect the network, reconnect and retry. The request remains pending instead of completing.")
+    app.text_area(key="new_description").set_value(
+        "Open the sample page, disconnect the network, reconnect and retry. The request remains pending instead of completing."
+    )
     app.button(key="new_submit").click().run()
     clean(app)
     ticket_id = app.session_state["selected_ticket"]
     assert not any((button.key or "").startswith("edit_") for button in app.button)
-    app.text_area(key=f"comment_message_{ticket_id}").set_value("This also happens after restarting the sample browser.")
+    app.text_area(key=f"comment_message_{ticket_id}").set_value(
+        "This also happens after restarting the sample browser."
+    )
     app.button(key=f"comment_submit_{ticket_id}").click().run()
     clean(app)
     headers = supervisor_headers(live_api)
-    ticket = requests.get(f"{live_api}/tickets/{ticket_id}", headers=headers, timeout=5).json()["ticket"]
+    ticket = requests.get(f"{live_api}/tickets/{ticket_id}", headers=headers, timeout=5).json()[
+        "ticket"
+    ]
     assert ticket["status"] == "New"
     assert ticket["synthetic"] is False
     assert len(ticket["comments"]) == 1
@@ -86,10 +105,14 @@ def test_requester_submission_comment_and_supervisor_triage(live_api):
     prefix = f"edit_{ticket_id}_{ticket['version']}"
     app.selectbox(key=prefix + "_category").select("Networking").run()
     app.selectbox(key=prefix + "_status").select("Triaged")
-    app.text_input(key=prefix + "_reason").set_value("Reviewed the issue and confirmed the networking category.")
+    app.text_input(key=prefix + "_reason").set_value(
+        "Reviewed the issue and confirmed the networking category."
+    )
     app.button(key=prefix + "_save").click().run()
     clean(app)
-    updated = requests.get(f"{live_api}/tickets/{ticket_id}", headers=headers, timeout=5).json()["ticket"]
+    updated = requests.get(f"{live_api}/tickets/{ticket_id}", headers=headers, timeout=5).json()[
+        "ticket"
+    ]
     assert updated["status"] == "Triaged"
     assert updated["category"] == "Networking"
     assert updated["team"] == "Connectivity"
@@ -113,7 +136,16 @@ def test_staff_pages_and_stale_edit_warning(live_api):
     clean(app)
     old = app.session_state["snapshot_1"]
     headers = supervisor_headers(live_api)
-    response = requests.patch(live_api + "/tickets/1", headers=headers, json={"expected_version": old["version"], "priority": "High", "reason": "A second supervisor updated this record."}, timeout=5)
+    response = requests.patch(
+        live_api + "/tickets/1",
+        headers=headers,
+        json={
+            "expected_version": old["version"],
+            "priority": "High",
+            "reason": "A second supervisor updated this record.",
+        },
+        timeout=5,
+    )
     response.raise_for_status()
     prefix = f"edit_1_{old['version']}"
     app.selectbox(key=prefix + "_category").select("Layout").run()
@@ -133,13 +165,21 @@ def test_queue_pages_full_counts_and_filter_reset(live_api):
 
     headers = supervisor_headers(live_api)
     for number in range(14):
-        response = requests.post(live_api + "/tickets", headers=headers, json={
-            "title": f"Pagination example {number}: layout overlaps controls",
-            "description": "Open the demo settings page. Its layout overlaps the save controls at a narrow width.",
-            "priority": "High", "request_id": str(uuid4()),
-        }, timeout=10)
+        response = requests.post(
+            live_api + "/tickets",
+            headers=headers,
+            json={
+                "title": f"Pagination example {number}: layout overlaps controls",
+                "description": "Open the demo settings page. Its layout overlaps the save controls at a narrow width.",
+                "priority": "High",
+                "request_id": str(uuid4()),
+            },
+            timeout=10,
+        )
         response.raise_for_status()
-    expected = requests.get(live_api + "/tickets", headers=headers, params={"limit": 100}, timeout=5).json()
+    expected = requests.get(
+        live_api + "/tickets", headers=headers, params={"limit": 100}, timeout=5
+    ).json()
     app = clean(AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run())
     app.button(key="login_submit").click().run()
     clean(app)
@@ -168,7 +208,19 @@ def test_queue_pages_full_counts_and_filter_reset(live_api):
     assert {metric.label: metric.value for metric in app.metric} == metrics
 
 
-@pytest.mark.parametrize("failure", ["timeout", "truncated", "invalid_json", "empty_body", "missing_id", "wrong_shape", "bool_id", "negative_id"])
+@pytest.mark.parametrize(
+    "failure",
+    [
+        "timeout",
+        "truncated",
+        "invalid_json",
+        "empty_body",
+        "missing_id",
+        "wrong_shape",
+        "bool_id",
+        "negative_id",
+    ],
+)
 def test_lost_submission_response_recovers_once(live_api, monkeypatch, failure):
     """A committed POST followed by a lost response must not create a duplicate."""
     headers = supervisor_headers(live_api)
@@ -176,7 +228,9 @@ def test_lost_submission_response_recovers_once(live_api, monkeypatch, failure):
     app = clean(AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run())
     app.button(key="login_submit").click().run()
     app.radio(key="navigation").set_value("Submit ticket").run()
-    app.text_input(key="new_title").set_value("Recover a lost response when the browser layout breaks")
+    app.text_input(key="new_title").set_value(
+        "Recover a lost response when the browser layout breaks"
+    )
     description = "Resize the demo browser. The settings panel overlaps the save button.\n![Literal example](https://example.invalid/pixel.png)"
     app.text_area(key="new_description").set_value(description)
     original_id = app.session_state["submission_id"]
@@ -190,9 +244,13 @@ def test_lost_submission_response_recovers_once(live_api, monkeypatch, failure):
             if len(attempts) == 1:
                 response.raise_for_status()
                 if failure == "timeout":
-                    raise requests.Timeout("Test simulates a lost response after the server commits.")
+                    raise requests.Timeout(
+                        "Test simulates a lost response after the server commits."
+                    )
                 if failure == "truncated":
-                    raise requests.exceptions.ChunkedEncodingError("Test simulates a truncated response after commit.")
+                    raise requests.exceptions.ChunkedEncodingError(
+                        "Test simulates a truncated response after commit."
+                    )
                 bodies = {
                     "invalid_json": b"Unusable response after commit",
                     "empty_body": b"",
@@ -225,7 +283,9 @@ def test_lost_submission_response_recovers_once(live_api, monkeypatch, failure):
     after = requests.get(live_api + "/tickets", headers=headers, timeout=5).json()
     assert after["total"] == before + 1
     recovered_id = app.session_state["selected_ticket"]
-    recovered = requests.get(f"{live_api}/tickets/{recovered_id}", headers=headers, timeout=5).json()["ticket"]
+    recovered = requests.get(
+        f"{live_api}/tickets/{recovered_id}", headers=headers, timeout=5
+    ).json()["ticket"]
     assert recovered["title"] == attempts[0]["title"]
 
 
@@ -246,13 +306,17 @@ def test_failed_comment_keeps_draft_and_success_clears_it(live_api, monkeypatch)
     app.button(key="comment_submit_1").click().run()
     clean(app)
     assert any("could not confirm" in error.value for error in app.error)
-    assert any("Reload the conversation before posting again" in warning.value for warning in app.warning)
+    assert any(
+        "Reload the conversation before posting again" in warning.value for warning in app.warning
+    )
     assert app.text_area(key="comment_message_1").value == draft
     monkeypatch.setattr(requests, "request", original_request)
     app.button(key="comment_submit_1").click().run()
     clean(app)
     assert app.text_area(key="comment_message_1").value == ""
-    assert any(comment["message"] == draft for comment in app.session_state["snapshot_1"]["comments"])
+    assert any(
+        comment["message"] == draft for comment in app.session_state["snapshot_1"]["comments"]
+    )
 
 
 def test_new_request_after_uncertain_submission_requires_explicit_action(live_api, monkeypatch):
@@ -260,7 +324,9 @@ def test_new_request_after_uncertain_submission_requires_explicit_action(live_ap
     app.button(key="login_submit").click().run()
     app.radio(key="navigation").set_value("Submit ticket").run()
     app.text_input(key="new_title").set_value("Original request during a network outage")
-    app.text_area(key="new_description").set_value("The demo browser cannot connect after the network connection is interrupted.")
+    app.text_area(key="new_description").set_value(
+        "The demo browser cannot connect after the network connection is interrupted."
+    )
     original_id = app.session_state["submission_id"]
     original_request = requests.request
 
@@ -279,12 +345,19 @@ def test_new_request_after_uncertain_submission_requires_explicit_action(live_ap
     assert app.text_input(key="new_title").value == ""
     assert app.text_area(key="new_description").value == ""
     monkeypatch.setattr(requests, "request", original_request)
-    app.text_input(key="new_title").set_value("A separate request about overlapping layout controls")
-    app.text_area(key="new_description").set_value("Open the settings page at a narrow width. The save controls overlap the navigation panel.")
+    app.text_input(key="new_title").set_value(
+        "A separate request about overlapping layout controls"
+    )
+    app.text_area(key="new_description").set_value(
+        "Open the settings page at a narrow width. The save controls overlap the navigation panel."
+    )
     app.button(key="new_submit").click().run()
     clean(app)
     ticket_id = app.session_state["selected_ticket"]
-    assert app.session_state[f"snapshot_{ticket_id}"]["title"] == "A separate request about overlapping layout controls"
+    assert (
+        app.session_state[f"snapshot_{ticket_id}"]["title"]
+        == "A separate request about overlapping layout controls"
+    )
 
 
 def test_transferred_ticket_does_not_remain_visible_from_cached_detail(live_api):
@@ -299,10 +372,20 @@ def test_transferred_ticket_does_not_remain_visible_from_cached_detail(live_api)
     app.button(key=f"open_{ticket_id}").click().run()
     clean(app)
     assert app.session_state[f"snapshot_{ticket_id}"]["id"] == ticket_id
-    assert set(app.selectbox(key=f"edit_{ticket_id}_{ticket['version']}_category").options) == {"Layout", "Graphics"}
-    response = requests.patch(f"{live_api}/tickets/{ticket_id}", headers=headers, json={
-        "expected_version": ticket["version"], "category": "Networking", "reason": "Transfer to the connectivity team after review."
-    }, timeout=5)
+    assert set(app.selectbox(key=f"edit_{ticket_id}_{ticket['version']}_category").options) == {
+        "Layout",
+        "Graphics",
+    }
+    response = requests.patch(
+        f"{live_api}/tickets/{ticket_id}",
+        headers=headers,
+        json={
+            "expected_version": ticket["version"],
+            "category": "Networking",
+            "reason": "Transfer to the connectivity team after review.",
+        },
+        timeout=5,
+    )
     response.raise_for_status()
     app.run()
     clean(app)
@@ -321,7 +404,9 @@ def test_revoked_session_clears_cached_ticket_and_returns_to_sign_in(live_api):
     app.button(key="open_1").click().run()
     assert "snapshot_1" in app.session_state
     token = app.session_state["token"]
-    requests.post(live_api + "/auth/logout", headers={"Authorization": "Bearer " + token}, timeout=5).raise_for_status()
+    requests.post(
+        live_api + "/auth/logout", headers={"Authorization": "Bearer " + token}, timeout=5
+    ).raise_for_status()
     app.run()
     clean(app)
     assert "token" not in app.session_state and "snapshot_1" not in app.session_state
@@ -349,7 +434,10 @@ def test_report_and_comment_markup_remain_literal_text(live_api):
     app.selectbox(key="demo_account_choice").select("Requester · submit and follow an issue").run()
     app.button(key="login_submit").click().run()
     app.radio(key="navigation").set_value("Submit ticket").run()
-    description = '<script>alert("example")</script>\n![example](https://example.invalid/pixel.png)\n' + "A long reproduction step. " * 60
+    description = (
+        '<script>alert("example")</script>\n![example](https://example.invalid/pixel.png)\n'
+        + "A long reproduction step. " * 60
+    )
     app.text_input(key="new_title").set_value("Literal report containing Markdown and HTML syntax")
     app.text_area(key="new_description").set_value(description)
     app.button(key="new_submit").click().run()

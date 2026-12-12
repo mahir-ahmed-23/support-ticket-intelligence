@@ -1,4 +1,5 @@
 """API request contracts and input validation."""
+
 from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator

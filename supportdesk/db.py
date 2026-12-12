@@ -1,4 +1,5 @@
 """SQLite schema, connections, and explicitly synthetic demonstration records."""
+
 from contextlib import contextmanager, closing
 from datetime import datetime, timedelta, timezone
 import json
@@ -97,7 +98,12 @@ def taxonomy():
     if path.exists():
         raw = json.loads(path.read_text(encoding="utf-8"))
         rows = raw.get("categories", raw) if isinstance(raw, dict) else raw
-        if rows and all(isinstance(x, dict) and isinstance(x.get("name"), str) and isinstance(x.get("team"), str) for x in rows):
+        if rows and all(
+            isinstance(x, dict)
+            and isinstance(x.get("name"), str)
+            and isinstance(x.get("team"), str)
+            for x in rows
+        ):
             return rows
     return DEFAULT_TAXONOMY
 
@@ -109,68 +115,182 @@ def initialize(path=None, seed=True):
         cats = taxonomy()
         for cat in cats:
             conn.execute("INSERT OR IGNORE INTO teams(name) VALUES (?)", (cat["team"],))
-            conn.execute("INSERT OR IGNORE INTO categories(name,team) VALUES (?,?)", (cat["name"], cat["team"]))
+            conn.execute(
+                "INSERT OR IGNORE INTO categories(name,team) VALUES (?,?)",
+                (cat["name"], cat["team"]),
+            )
         teams = list(dict.fromkeys(x["team"] for x in cats))
         first = teams[0]
         second = teams[1] if len(teams) > 1 else first
         third = teams[2] if len(teams) > 2 else second
-        users = [(1, "maya.requester", "Maya Chen", "requester", None),
-                 (2, "jules.requester", "Jules Morgan", "requester", None),
-                 (3, "alex.agent", "Alex Rivera", "agent", first),
-                 (4, "riley.agent", "Riley Park", "agent", second),
-                 (5, "sam.supervisor", "Sam Taylor", "supervisor", None),
-                 (6, "casey.agent", "Casey Ellis", "agent", third)]
+        users = [
+            (1, "maya.requester", "Maya Chen", "requester", None),
+            (2, "jules.requester", "Jules Morgan", "requester", None),
+            (3, "alex.agent", "Alex Rivera", "agent", first),
+            (4, "riley.agent", "Riley Park", "agent", second),
+            (5, "sam.supervisor", "Sam Taylor", "supervisor", None),
+            (6, "casey.agent", "Casey Ellis", "agent", third),
+        ]
         if len(teams) > 3:
             users.append((7, "taylor.agent", "Taylor Brooks", "agent", teams[3]))
         for user in users:
             if not conn.execute("SELECT id FROM users WHERE id=?", (user[0],)).fetchone():
-                conn.execute("INSERT INTO users(id,username,display_name,role,team,password_hash,created_at) VALUES (?,?,?,?,?,?,?)", (*user, hash_password(DEMO_PASSWORD), utcnow()))
+                conn.execute(
+                    "INSERT INTO users(id,username,display_name,role,team,password_hash,created_at) VALUES (?,?,?,?,?,?,?)",
+                    (*user, hash_password(DEMO_PASSWORD), utcnow()),
+                )
         if seed and conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 0:
             seed_tickets(conn, cats)
 
 
 def seed_tickets(conn, cats):
-    """Fixed, explainable examples. No claims of model accuracy or business savings."""
-    titles = [
-        "Document text overlaps after resizing", "Page script stops after saving a form",
-        "Connection hangs while loading a report", "Form field loses its selected value",
-        "Chart flickers when scrolling the page", "Preview panel clips the final paragraph",
-        "Background task uses excessive memory", "Upload retry does not finish",
-        "Keyboard focus skips a required field", "Image becomes blurred after zooming",
-        "Printed report has a missing footer", "Repeated calculation freezes the screen",
-        "Download stalls after reconnecting", "Newly added button ignores a click",
-        "Animation leaves a blank rectangle", "Layout shifts when opening the sidebar",
-        "Script error prevents exporting a file", "A report times out on initial load",
+    """Create 18 fictional tickets spanning five categories and all six states."""
+    examples = [
+        (
+            "Document text overlaps after resizing",
+            "Narrowing the preview window moves the last line of the heading over the first paragraph.",
+        ),
+        (
+            "Chart flickers when scrolling the page",
+            "The sales chart flashes white on each scroll. The table below stays visible.",
+        ),
+        (
+            "Connection hangs while loading a report",
+            "The monthly report stays on Connecting after a change from Wi-Fi to a wired network.",
+        ),
+        (
+            "Form field loses its selected value",
+            "Saving a draft resets the region field. The other entries are still there.",
+        ),
+        (
+            "Audio drifts out of sync",
+            "After seeking ahead in a recorded meeting, the sound lags behind the video by two seconds.",
+        ),
+        (
+            "Preview panel clips the final paragraph",
+            "The export includes the last three lines but the print preview cuts them off.",
+        ),
+        (
+            "Background tab uses excessive graphics memory",
+            "Keeping the map open in a background tab doubles graphics memory use in ten minutes.",
+        ),
+        (
+            "Upload retry does not finish",
+            "After the network reconnects, Retry restarts the progress bar but never completes the upload.",
+        ),
+        (
+            "Keyboard focus skips a required field",
+            "Pressing Tab after selecting the account skips the required billing code and goes straight to Save.",
+        ),
+        (
+            "Video becomes blurred after zooming",
+            "Expanding a recording to full screen leaves the video blurry until playback is restarted.",
+        ),
+        (
+            "Printed report has a missing footer",
+            "The page number and date disappear on page two when the report is printed in landscape.",
+        ),
+        (
+            "Heatmap colours disappear after refresh",
+            "Refreshing a dashboard clears the heatmap colours while the values remain visible.",
+        ),
+        (
+            "Download stalls after reconnecting",
+            "A paused download stays at 80% after reconnecting to the network and clicking Resume.",
+        ),
+        (
+            "Newly added button ignores a click",
+            "The first click on a new row's Edit button has no effect. Reloading the page makes it work.",
+        ),
+        (
+            "Video stops when subtitles are enabled",
+            "Turning on captions pauses the video but leaves the audio playing.",
+        ),
+        (
+            "Layout shifts when opening the sidebar",
+            "The sidebar pushes the Save button beyond the right edge at tablet width.",
+        ),
+        (
+            "Exported chart loses its legend",
+            "The legend is visible on screen but turns into an empty rectangle in the exported image.",
+        ),
+        (
+            "Report times out on initial load",
+            "The first request times out after 30 seconds. A second request returns the same report immediately.",
+        ),
     ]
     now = datetime.now(timezone.utc)
-    def iso(dt): return dt.isoformat(timespec="microseconds")
-    for i, title in enumerate(titles):
+
+    def iso(dt):
+        return dt.isoformat(timespec="microseconds")
+
+    for i, (title, description) in enumerate(examples):
         cat = cats[i % len(cats)]
         status = STATUSES[i % len(STATUSES)]
-        created = now - timedelta(days=14-i//2, hours=i % 5)
+        created = now - timedelta(days=14 - i // 2, hours=i % 5)
         category = None if status == "New" else cat["name"]
         team = None if status == "New" else cat["team"]
-        assigned = conn.execute("SELECT id FROM users WHERE role='agent' AND team=? ORDER BY id LIMIT 1", (team,)).fetchone() if team else None
+        assigned = (
+            conn.execute(
+                "SELECT id FROM users WHERE role='agent' AND team=? ORDER BY id LIMIT 1", (team,)
+            ).fetchone()
+            if team
+            else None
+        )
         agent_id = assigned[0] if assigned else None
         requester = 1 if i % 2 == 0 else 2
         first_response = created + timedelta(hours=2 + i % 3) if status != "New" else None
         resolved = created + timedelta(hours=10 + i) if status in ("Resolved", "Closed") else None
         closed = resolved + timedelta(hours=2) if status == "Closed" else None
         updated = closed or resolved or first_response or created
-        prediction = {"status": "unavailable", "category": None, "confidence": None, "model_version": None, "reason": "Synthetic workflow example; no model prediction was generated."}
-        cur = conn.execute("""INSERT INTO tickets(title,description,priority,status,category,team,assignee_id,requester_id,
+        prediction = {
+            "status": "unavailable",
+            "category": None,
+            "confidence": None,
+            "model_version": None,
+            "reason": "Sample ticket without a prediction.",
+        }
+        cur = conn.execute(
+            """INSERT INTO tickets(title,description,priority,status,category,team,assignee_id,requester_id,
             created_at,updated_at,first_response_at,resolved_at,closed_at,prediction_json,synthetic,source,request_id,request_hash)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,'synthetic_demo',?,?)""",
-            (title, "Synthetic demonstration issue. " + title + ". The requester can reproduce this behaviour in the sample application and needs assistance.",
-             PRIORITIES[i % 3], status, category, team, agent_id, requester, iso(created), iso(updated),
-             iso(first_response) if first_response else None, iso(resolved) if resolved else None,
-             iso(closed) if closed else None, json.dumps(prediction), f"seed-{i}", f"seed-{i}"))
+            (
+                title,
+                description,
+                PRIORITIES[i % 3],
+                status,
+                category,
+                team,
+                agent_id,
+                requester,
+                iso(created),
+                iso(updated),
+                iso(first_response) if first_response else None,
+                iso(resolved) if resolved else None,
+                iso(closed) if closed else None,
+                json.dumps(prediction),
+                f"seed-{i}",
+                f"seed-{i}",
+            ),
+        )
         tid = cur.lastrowid
-        conn.execute("INSERT INTO events(ticket_id,actor_id,event_type,changes_json,reason,created_at) VALUES (?,?,?,?,?,?)",
-                     (tid, requester, "created", json.dumps({"status": {"old": None, "new": "New"}}), "Synthetic example", iso(created)))
+        conn.execute(
+            "INSERT INTO events(ticket_id,actor_id,event_type,changes_json,reason,created_at) VALUES (?,?,?,?,?,?)",
+            (
+                tid,
+                requester,
+                "created",
+                json.dumps({"status": {"old": None, "new": "New"}}),
+                "Synthetic example",
+                iso(created),
+            ),
+        )
         if first_response:
             actor = agent_id or 5
-            conn.execute("INSERT INTO comments(ticket_id,author_id,message,created_at) VALUES (?,?,?,?)", (tid, actor, "We have received the issue and are investigating. This is a synthetic demonstration response.", iso(first_response)))
+            conn.execute(
+                "INSERT INTO comments(ticket_id,author_id,message,created_at) VALUES (?,?,?,?)",
+                (tid, actor, "We are checking the steps you reported.", iso(first_response)),
+            )
             steps = ["Triaged"]
             if status in ("In Progress", "Waiting for Requester", "Resolved", "Closed"):
                 steps.append("In Progress")
@@ -180,7 +300,22 @@ def seed_tickets(conn, cats):
                 steps.extend(["Resolved", "Closed"])
             previous = "New"
             for idx, target in enumerate(steps):
-                event_at = closed if target == "Closed" else resolved if target == "Resolved" else created + timedelta(minutes=30*(idx+1))
-                conn.execute("INSERT INTO events(ticket_id,actor_id,event_type,changes_json,reason,created_at) VALUES (?,?,?,?,?,?)",
-                             (tid, actor, "updated", json.dumps({"status": {"old": previous, "new": target}}), "Synthetic example", iso(event_at)))
+                event_at = (
+                    closed
+                    if target == "Closed"
+                    else resolved
+                    if target == "Resolved"
+                    else created + timedelta(minutes=30 * (idx + 1))
+                )
+                conn.execute(
+                    "INSERT INTO events(ticket_id,actor_id,event_type,changes_json,reason,created_at) VALUES (?,?,?,?,?,?)",
+                    (
+                        tid,
+                        actor,
+                        "updated",
+                        json.dumps({"status": {"old": previous, "new": target}}),
+                        "Synthetic example",
+                        iso(event_at),
+                    ),
+                )
                 previous = target

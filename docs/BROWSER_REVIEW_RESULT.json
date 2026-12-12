@@ -1,15 +1,15 @@
 {
   "status": "browser_checks_completed",
   "data": "isolated fictional demo database",
-  "started_at_utc": "2026-12-09T07:32:21.175090+00:00",
+  "started_at_utc": "2026-12-12T07:48:20.233229+00:00",
   "environment": {
     "python": "3.12.16",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
     "playwright": "1.62.0",
     "streamlit": "1.68.0",
     "headless": true,
-    "github_commit": "ba186e506e60ce1c18e5ed9b3e30be24b71d9507",
-    "browser": "Chromium 151.0.7922.34"
+    "github_commit": null,
+    "browser": "Chromium 141.0.7390.0"
   },
   "captures": [
     {
@@ -53,7 +53,7 @@
       "documentClientWidth": 1440,
       "mainWidth": 1140,
       "mainClientWidth": 1140,
-      "mainHeight": 1274,
+      "mainHeight": 1204,
       "mainClientHeight": 1000,
       "horizontal_overflow": false
     },
@@ -68,7 +68,7 @@
       "documentClientWidth": 1440,
       "mainWidth": 1140,
       "mainClientWidth": 1140,
-      "mainHeight": 1274,
+      "mainHeight": 1204,
       "mainClientHeight": 1000,
       "horizontal_overflow": false
     },
@@ -83,7 +83,7 @@
       "documentClientWidth": 1440,
       "mainWidth": 1140,
       "mainClientWidth": 1140,
-      "mainHeight": 1736,
+      "mainHeight": 1647,
       "mainClientHeight": 1000,
       "horizontal_overflow": false
     },
@@ -98,7 +98,7 @@
       "documentClientWidth": 1440,
       "mainWidth": 1140,
       "mainClientWidth": 1140,
-      "mainHeight": 4187,
+      "mainHeight": 4076,
       "mainClientHeight": 1000,
       "horizontal_overflow": false
     },
@@ -128,7 +128,7 @@
       "documentClientWidth": 1440,
       "mainWidth": 1140,
       "mainClientWidth": 1140,
-      "mainHeight": 1428,
+      "mainHeight": 1345,
       "mainClientHeight": 1000,
       "horizontal_overflow": false
     },
@@ -143,7 +143,7 @@
       "documentClientWidth": 1440,
       "mainWidth": 1140,
       "mainClientWidth": 1140,
-      "mainHeight": 1428,
+      "mainHeight": 1345,
       "mainClientHeight": 1000,
       "horizontal_overflow": false
     },
@@ -158,7 +158,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 1405,
+      "mainHeight": 844,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -188,7 +188,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 2279,
+      "mainHeight": 2171,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -203,7 +203,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 1858,
+      "mainHeight": 1749,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -218,7 +218,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 3204,
+      "mainHeight": 3005,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -233,7 +233,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 5851,
+      "mainHeight": 5673,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -248,7 +248,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 1301,
+      "mainHeight": 934,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -263,7 +263,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 2006,
+      "mainHeight": 1897,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     },
@@ -278,7 +278,7 @@
       "documentClientWidth": 390,
       "mainWidth": 390,
       "mainClientWidth": 390,
-      "mainHeight": 2351,
+      "mainHeight": 2243,
       "mainClientHeight": 844,
       "horizontal_overflow": false
     }
@@ -344,5 +344,5 @@
   "human_visual_review": "not performed by this script",
   "accessibility_scope": "A single keyboard sign-in path; no WCAG or screen-reader claim",
   "overflow_captures": [],
-  "finished_at_utc": "2026-12-09T07:32:40.327637+00:00"
+  "finished_at_utc": "2026-12-12T07:48:39.897926+00:00"
 }

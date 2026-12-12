@@ -1,35 +1,10 @@
-# Model card: original-title component classifier
+# Category classifier
 
-## Intended use
+The model suggests one of five Mozilla Core components from the original issue title. A person confirms the category before a [routing rule](../artifacts/taxonomy.json) assigns a team.
 
-Assist a person reviewing software issue tickets by suggesting one of five supported component categories. Category suggestions map to fictional teams through application rules. The model does not resolve issues, diagnose root cause, predict urgency, or replace a reviewer.
+## Held-out performance
 
-Input: the original submitted **title**. The application description is deliberately excluded from this first model. Training labels are the retrospective component assignments of public Mozilla Core issues.
-
-## Method
-
-- Training: 2,192 deduplicated issues created in 2021–2022.
-- Validation: 1,079 issues created in 2023.
-- Final test: 1,080 issues created in 2024.
-- Features: word TF-IDF with unigrams/bigrams, minimum document frequency 2, at most 20,000 features; fit on training titles only.
-- Model: logistic regression, comparing regularisation settings C=0.5 and C=2.0 on validation macro-F1. C=2.0 selected.
-- Baselines: fixed keyword rules and training-majority classification.
-- Submission-time histories, duplicate controls, and sampling limits are described in `DATA_AUDIT.md`.
-
-## Held-out test results
-
-| Measure | Result |
-| --- | ---: |
-| All-ticket classification accuracy | 67.78% |
-| Macro-F1 | 0.6827 |
-| Keyword baseline accuracy | 51.48% |
-| Keyword baseline macro-F1 | 0.5365 |
-| Majority baseline accuracy | 21.30% |
-| Suggestions passing review policy | 699 / 1,080 (64.72%) |
-| Correctness among those suggestions | 83.55% |
-| Tickets routed to explicit low-confidence review | 35.28% |
-
-All suggestions remain subject to a person confirming or changing them. The 83.55% figure applies only to the accepted subset in this curated benchmark; it is not overall accuracy, a production guarantee, or an operational savings claim.
+Among 1,080 issues filed in 2024, the classifier matched 732 recorded labels. **Overall accuracy was 67.78%**, compared with 51.48% for keyword rules and 21.30% for the most common training label. Macro-F1 was 0.6827 for the classifier and 0.5365 for keyword rules.
 
 | Category | Precision | Recall | F1 | Test examples |
 | --- | ---: | ---: | ---: | ---: |
@@ -39,44 +14,34 @@ All suggestions remain subject to a person confirming or changing them. The 83.5
 | Layout | 0.873 | 0.778 | 0.823 | 212 |
 | Networking | 0.732 | 0.536 | 0.619 | 224 |
 
-Graphics has relatively low precision; Networking has relatively low recall. These weaknesses are useful error-analysis priorities and reasons to retain human review.
+Graphics had the lowest precision. Nearly half its predicted labels were wrong. Networking had the lowest recall, so many networking issues received a different label.
 
-## Suggestion policy and failures
+[Evaluation chart](images/model_evaluation.png)
 
-Select the threshold with the highest validation coverage among tested thresholds with at least 50 suggestions and at least 80% validation correctness. The chosen score threshold is **0.40**. This is an evaluation policy, not a claim that a score of 0.40 means an exact 40% real-world probability.
+## When to show a suggestion
 
-The runtime also requires at least three word tokens and at least two nonzero TF-IDF features. Evaluation coverage and correctness use these same gates. Unfamiliar or low-score titles receive manual review. These simple gates are not a proven detector for every out-of-domain request. A missing or corrupt trusted model produces `unavailable`; ticket creation still works.
+A title needs at least three word tokens, two nonzero features and a top score of 0.40 or higher. This threshold gave the highest validation coverage among candidates with at least 50 suggestions and 80% correctness. The score ranks categories and has no probability calibration.
 
-The artifact is loaded only from the trusted local project path (or the developer-selected `SUPPORTDESK_ARTIFACTS` directory). Never load a user-uploaded joblib/pickle file: these formats may execute code. Runtime readiness checks the bundle, its labels and threshold, a prediction probe, and agreement with the report's version, categories and threshold. An existing but corrupt or mismatched artifact is reported as unavailable, while the historical evaluation remains separately identified.
+| Outcome on 2024 issues | Count |
+| --- | ---: |
+| Suggested the recorded component | 584 |
+| Suggested another component | 115 |
+| Withheld a suggestion | 381 |
 
-## Reproduction
+The policy covered **699 of 1,080 issues (64.72%)**. Among those suggestions, **584 of 699 (83.55%)** matched the recorded component. Unfamiliar titles can still pass the rule. Missing or inconsistent model files trigger manual review without blocking submission.
 
-From the project folder, after installing dependencies:
+## Training and scope
+
+The [data audit](DATA_AUDIT.md) documents the chronological split. A TF-IDF vocabulary of word unigrams and bigrams was fitted on the 2,192 training titles, with a minimum document frequency of two. Logistic regression with `C=2.0` scored higher than `C=0.5` on macro-F1 across 1,079 validation issues.
+
+The benchmark deliberately balances five components. Labels reflect later triage decisions. Performance on other software, languages or real help desks remains unmeasured.
+
+## Reproduce the results
 
 ```bash
-python scripts/reproduce_evaluation.py
 python scripts/reproduce_evaluation.py --retrain
 ```
 
-Both commands check manifest ID/title-hash uniqueness, chronological splits, feature dimensions, validation-selected review threshold, all model metrics, per-class results, confusion matrix, majority baseline, and row-level prediction alignment. The second command additionally refits each logistic-regression candidate from the frozen training/validation numeric matrices and verifies its validation results before selection. It reproduces the **classifier stage offline**. It does not independently recreate acquisition, text reconstruction, deduplication, vectorizer fitting, or the keyword baseline; those need the source-text pipeline.
+This refits both candidates on the frozen feature matrices and checks splits, threshold selection, predictions and metrics against the [model report](../artifacts/model_report.json) and [test rows](../artifacts/test_predictions.csv).
 
-To rerun acquisition and preparation separately:
-
-```bash
-python scripts/download_data.py
-python scripts/train_model.py
-```
-
-That contacts the public source. Later triage changes can alter the selected cohort or its labels. The distributed manifest records IDs, calendar splits, title hashes, and labels for the original benchmark; hashes identify the snapshot but do not freeze a changing website.
-
-History reconstruction caches are keyed by the search snapshot, including category and summary, rather than by issue IDs alone. A changed source label or title therefore invalidates the associated cache. The source download remains bounded, and a new download is not guaranteed to reproduce a historical website snapshot.
-
-## Release audit evidence
-
-On 9 December 2026, the retained source snapshot was independently reprocessed without overwriting the trained model. All 4,351 prepared IDs and cleaned-title hashes matched the manifest; the deduplication audit matched exactly. A fresh vectorizer fitted only to the 2,192 training titles reproduced the saved 3,992-feature vocabulary and IDF weights. Its train, validation and test transformations matched every frozen feature matrix exactly. The keyword baseline was separately recomputed from retained test text and matched all reported baseline metrics. That source snapshot is deliberately excluded from the public package; the offline command above verifies the stages supported by the included numeric evidence.
-
-The packaged model was trained with Python 3.12 and scikit-learn 1.8.0. Use the project's pinned requirements. The JSON report contains full values, hyperparameter trials, threshold trials, confusion matrix, and referenced errors.
-
-## Interpretation exercise
-
-Explain the difference between 67.78% all-ticket accuracy and 83.55% correctness among 64.72% of cases. Why does the latter not mean the entire system is 83.55% accurate?
+Reconstructing the source text, duplicate groups, vocabulary and keyword baseline requires a fresh download. Run `python scripts/download_data.py` and then `python scripts/train_model.py` in a separate working copy. Training replaces model files. Changes to public issue records can change the sample. See [source terms](SOURCE_NOTES.md) and [model file safety](../SECURITY.md).

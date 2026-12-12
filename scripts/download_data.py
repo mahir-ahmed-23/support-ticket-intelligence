@@ -1,9 +1,11 @@
-"""Fetch a small public Bugzilla benchmark; never download the 48 GB archive.
+"""Fetch public Bugzilla issues and reconstruct their original titles.
 
-Only issue IDs, component labels, creation time and original titles are retained.
-History actors, comments, email addresses and attachments are not retained.
+The local search cache includes unredacted summaries. The modelling file
+replaces email addresses and URLs in reconstructed titles.
 """
+
 from __future__ import annotations
+
 import argparse
 import concurrent.futures
 import hashlib
@@ -29,7 +31,9 @@ BASE = "https://bugzilla.mozilla.org/rest/bug"
 def fetch(url: str) -> dict:
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "SupportDeskEducationalBenchmark/1.0"})
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "SupportDeskEducationalBenchmark/1.0"}
+            )
             with urllib.request.urlopen(req, timeout=60) as response:
                 return json.load(response)
         except Exception:
@@ -46,13 +50,23 @@ def clean_title(value: str) -> str:
 
 
 def cohort(category: str, year: int, limit: int) -> list[dict]:
-    params = {"product": "Core", "component": category,
-              "creation_time": f"{year}-01-01T00:00:00Z",
-              "f1": "creation_ts", "o1": "lessthan", "v1": f"{year+1}-01-01",
-              "include_fields": "id,summary,component,creation_time,dupe_of",
-              "limit": limit, "order": "bug_id"}
+    params = {
+        "product": "Core",
+        "component": category,
+        "creation_time": f"{year}-01-01T00:00:00Z",
+        "f1": "creation_ts",
+        "o1": "lessthan",
+        "v1": f"{year + 1}-01-01",
+        "include_fields": "id,summary,component,creation_time,dupe_of",
+        "limit": limit,
+        "order": "bug_id",
+    }
     bugs = fetch(BASE + "?" + urllib.parse.urlencode(params)).get("bugs", [])
-    return [b for b in bugs if str(b["creation_time"]).startswith(str(year)) and b["component"] == category]
+    return [
+        b
+        for b in bugs
+        if str(b["creation_time"]).startswith(str(year)) and b["component"] == category
+    ]
 
 
 def original_titles(batch: list[dict]) -> list[dict]:
@@ -70,9 +84,16 @@ def original_titles(batch: list[dict]) -> list[dict]:
                 if change.get("field_name") in {"summary", "short_desc"}:
                     title = change.get("removed", "")
                     edits += 1
-        result.append({"id": bug["id"], "title": clean_title(title),
-                       "category": bug["component"], "created_at": bug["creation_time"],
-                       "dupe_of": bug.get("dupe_of"), "summary_edits_reversed": edits})
+        result.append(
+            {
+                "id": bug["id"],
+                "title": clean_title(title),
+                "category": bug["component"],
+                "created_at": bug["creation_time"],
+                "dupe_of": bug.get("dupe_of"),
+                "summary_edits_reversed": edits,
+            }
+        )
     return result
 
 
@@ -82,8 +103,10 @@ def history_cache_key(batch: list[dict]) -> str:
     An ID-only key would combine a new search with old cached category labels.
     The version prefix also keeps older ID-only caches out of this workflow.
     """
-    snapshot = [{key: bug.get(key) for key in ("id", "summary", "component", "creation_time", "dupe_of")}
-                for bug in batch]
+    snapshot = [
+        {key: bug.get(key) for key in ("id", "summary", "component", "creation_time", "dupe_of")}
+        for bug in batch
+    ]
     encoded = json.dumps(snapshot, sort_keys=True, ensure_ascii=False).encode("utf-8")
     return "v2_" + hashlib.sha256(encoded).hexdigest()[:20]
 
@@ -93,7 +116,7 @@ def main():
     parser.add_argument("--per-category-year", type=int, default=250)
     args = parser.parse_args()
     if not 1 <= args.per_category_year <= 250:
-        parser.error("Use 1–250 issues per category-year; this is a bounded educational download.")
+        parser.error("Choose 1–250 issues per component per year.")
     cache = ROOT / "data" / "raw" / "api_cache"
     cache.mkdir(parents=True, exist_ok=True)
     bugs = []
@@ -103,9 +126,9 @@ def main():
             bugs.extend(rows)
             print(f"Cohort {year} {cat}: {len(rows)}", flush=True)
     bugs = sorted({b["id"]: b for b in bugs}.values(), key=lambda b: b["id"])
-    # Temporary search cache contains no people fields and is excluded from releases.
+    # Keep unredacted search results outside the release.
     (cache / "search.json").write_text(json.dumps(bugs), encoding="utf-8")
-    batches = [bugs[i:i+75] for i in range(0, len(bugs), 75)]
+    batches = [bugs[i : i + 75] for i in range(0, len(bugs), 75)]
     clean = []
 
     def work(batch):
@@ -124,14 +147,18 @@ def main():
     clean.sort(key=lambda b: (b["created_at"], b["id"]))
     output = ROOT / "data" / "bugzilla_titles.jsonl"
     output.write_text("".join(json.dumps(row) + "\n" for row in clean), encoding="utf-8")
-    metadata = {"source": "Mozilla Bugzilla public API", "source_url": BASE,
-                "selection": f"First up to {args.per_category_year} issues by ID in each component and calendar year 2021–2024; balanced bounded benchmark, not a random production sample",
-                "downloaded_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "rows_searched": len(bugs), "rows_with_history": len(clean),
-                "missing_history_excluded": len(bugs)-len(clean),
-                "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
-                "fields_retained": list(clean[0]) if clean else [],
-                "title_edits_reversed": sum(r["summary_edits_reversed"] for r in clean)}
+    metadata = {
+        "source": "Mozilla Bugzilla public API",
+        "source_url": BASE,
+        "selection": f"First up to {args.per_category_year} issues by ID in each component and calendar year 2021–2024; balanced bounded benchmark, not a random production sample",
+        "downloaded_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "rows_searched": len(bugs),
+        "rows_with_history": len(clean),
+        "missing_history_excluded": len(bugs) - len(clean),
+        "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+        "fields_retained": list(clean[0]) if clean else [],
+        "title_edits_reversed": sum(r["summary_edits_reversed"] for r in clean),
+    }
     (ROOT / "data" / "download_metadata.json").write_text(json.dumps(metadata, indent=2))
     (ROOT / "artifacts").mkdir(exist_ok=True)
     (ROOT / "artifacts" / "taxonomy.json").write_text(json.dumps(CATEGORIES, indent=2))

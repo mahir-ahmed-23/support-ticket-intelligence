@@ -1,9 +1,11 @@
 """Meaningful model-adapter checks: fallback, unfamiliar text, and feature scope."""
-from pathlib import Path
+
 import json
 import shutil
+
 import joblib
 import pytest
+
 from supportdesk import predictor
 
 
@@ -16,7 +18,9 @@ def reset_cache():
 
 def test_missing_model_does_not_fail_ticket_prediction(tmp_path, monkeypatch):
     monkeypatch.setenv("SUPPORTDESK_ARTIFACTS", str(tmp_path))
-    result = predictor.predict_ticket("Video playback stops after seeking", "A detailed description of the problem.")
+    result = predictor.predict_ticket(
+        "Video playback stops after seeking", "A detailed description of the problem."
+    )
     assert result["status"] == "unavailable"
     assert result["confidence"] is None
     assert result["category"] is None
@@ -25,7 +29,10 @@ def test_missing_model_does_not_fail_ticket_prediction(tmp_path, monkeypatch):
 def test_corrupt_artifact_falls_back(tmp_path, monkeypatch):
     (tmp_path / "classifier.joblib").write_bytes(b"not a valid artifact")
     monkeypatch.setenv("SUPPORTDESK_ARTIFACTS", str(tmp_path))
-    assert predictor.predict_ticket("Network requests fail over HTTP", "description")["status"] == "unavailable"
+    assert (
+        predictor.predict_ticket("Network requests fail over HTTP", "description")["status"]
+        == "unavailable"
+    )
 
 
 def test_unfamiliar_title_requires_review(monkeypatch):
@@ -38,8 +45,12 @@ def test_unfamiliar_title_requires_review(monkeypatch):
 
 def test_description_does_not_change_title_only_prediction(monkeypatch):
     monkeypatch.delenv("SUPPORTDESK_ARTIFACTS", raising=False)
-    first = predictor.predict_ticket("Video playback stops after seeking", "A detailed description.")
-    second = predictor.predict_ticket("Video playback stops after seeking", "javascript jit engine gc wasm")
+    first = predictor.predict_ticket(
+        "Video playback stops after seeking", "A detailed description."
+    )
+    second = predictor.predict_ticket(
+        "Video playback stops after seeking", "javascript jit engine gc wasm"
+    )
     assert first == second
     assert first["status"] in {"review", "suggested"}
     assert 0 <= first["confidence"] <= 1
@@ -51,7 +62,10 @@ def test_report_has_real_evaluation_and_review_semantics(monkeypatch):
     assert report["status"] == "ready"
     assert report["data_summary"]["test_rows"] > 100
     assert report["evaluation"]["train_period"] == "2021–2022"
-    assert abs(report["metrics"]["review_coverage"] + report["metrics"]["human_review_rate"] - 1) < 1e-12
+    assert (
+        abs(report["metrics"]["review_coverage"] + report["metrics"]["human_review_rate"] - 1)
+        < 1e-12
+    )
     assert sum(c["support"] for c in report["per_class"]) == report["data_summary"]["test_rows"]
 
 
@@ -65,13 +79,17 @@ def test_report_is_honest_when_inference_missing(tmp_path, monkeypatch):
 
 
 def test_clean_title_removes_email_and_url():
-    text = predictor.clean_title("Reporter test@example.com sees crash at https://example.com/private")
+    text = predictor.clean_title(
+        "Reporter test@example.com sees crash at https://example.com/private"
+    )
     assert "test@example.com" not in text
     assert "https://" not in text
 
 
 def test_report_marks_corrupt_inference_unavailable(tmp_path, monkeypatch):
-    shutil.copyfile(predictor.ROOT / "artifacts" / "model_report.json", tmp_path / "model_report.json")
+    shutil.copyfile(
+        predictor.ROOT / "artifacts" / "model_report.json", tmp_path / "model_report.json"
+    )
     (tmp_path / "classifier.joblib").write_bytes(b"broken classifier")
     monkeypatch.setenv("SUPPORTDESK_ARTIFACTS", str(tmp_path))
     report = predictor.get_model_report()
@@ -79,12 +97,14 @@ def test_report_marks_corrupt_inference_unavailable(tmp_path, monkeypatch):
     assert "invalid or does not match" in report["runtime_note"]
 
 
-@pytest.mark.parametrize("field,value", [("model_version", "another-version"), ("threshold", .95)])
+@pytest.mark.parametrize("field,value", [("model_version", "another-version"), ("threshold", 0.95)])
 def test_report_rejects_mismatched_model_metadata(tmp_path, monkeypatch, field, value):
     report = json.loads((predictor.ROOT / "artifacts" / "model_report.json").read_text())
     report[field] = value
     (tmp_path / "model_report.json").write_text(json.dumps(report))
-    shutil.copyfile(predictor.ROOT / "artifacts" / "classifier.joblib", tmp_path / "classifier.joblib")
+    shutil.copyfile(
+        predictor.ROOT / "artifacts" / "classifier.joblib", tmp_path / "classifier.joblib"
+    )
     monkeypatch.setenv("SUPPORTDESK_ARTIFACTS", str(tmp_path))
     assert predictor.get_model_report()["status"] == "unavailable"
 
@@ -108,26 +128,29 @@ def copied_report(tmp_path, monkeypatch):
     return tmp_path / "model_report.json", report
 
 
-@pytest.mark.parametrize("path,value", [
-    (("metrics",), {}),
-    (("metrics", "accuracy"), float("nan")),
-    (("metrics", "macro_f1"), float("inf")),
-    (("metrics", "accuracy"), 1.5),
-    (("metrics", "suggestions_count"), True),
-    (("metrics", "suggestions_count"), 1081),
-    (("metrics", "review_coverage"), 0.5),
-    (("metrics", "human_review_rate"), 0.5),
-    (("metrics", "recommendation_precision"), None),
-    (("data_summary", "test_rows"), 0),
-    (("confusion_matrix", "values"), [[1, 2]]),
-    (("confusion_matrix", "values", 0, 0), -1),
-    (("per_class", 0, "support"), 216),
-    (("per_class", 0, "precision"), 0.5),
-    (("baseline", "accuracy"), -0.1),
-    (("evaluation", "threshold_trials", 0, "coverage"), 0.5),
-    (("evaluation", "threshold_trials", 0, "precision"), 610 / 763),
-    (("software", "unrecognised_numeric_metadata"), float("inf")),
-])
+@pytest.mark.parametrize(
+    "path,value",
+    [
+        (("metrics",), {}),
+        (("metrics", "accuracy"), float("nan")),
+        (("metrics", "macro_f1"), float("inf")),
+        (("metrics", "accuracy"), 1.5),
+        (("metrics", "suggestions_count"), True),
+        (("metrics", "suggestions_count"), 1081),
+        (("metrics", "review_coverage"), 0.5),
+        (("metrics", "human_review_rate"), 0.5),
+        (("metrics", "recommendation_precision"), None),
+        (("data_summary", "test_rows"), 0),
+        (("confusion_matrix", "values"), [[1, 2]]),
+        (("confusion_matrix", "values", 0, 0), -1),
+        (("per_class", 0, "support"), 216),
+        (("per_class", 0, "precision"), 0.5),
+        (("baseline", "accuracy"), -0.1),
+        (("evaluation", "threshold_trials", 0, "coverage"), 0.5),
+        (("evaluation", "threshold_trials", 0, "precision"), 610 / 763),
+        (("software", "unrecognised_numeric_metadata"), float("inf")),
+    ],
+)
 def test_inconsistent_report_is_unavailable(copied_report, path, value):
     report_path, report = copied_report
     target = report
@@ -158,6 +181,7 @@ def test_report_preserves_valid_additional_metadata(copied_report):
 @pytest.mark.parametrize("invalid_content", ["nonfinite", "lone_surrogate"])
 def test_unserializable_report_returns_safe_http_response(copied_report, tmp_path, invalid_content):
     from fastapi.testclient import TestClient
+
     from supportdesk.api import create_app
 
     report_path, report = copied_report
@@ -167,9 +191,13 @@ def test_unserializable_report_returns_safe_http_response(copied_report, tmp_pat
         report["review_metadata"] = {"note": "\ud800"}
     report_path.write_text(json.dumps(report), encoding="utf-8")
     with TestClient(create_app(tmp_path / "report.db"), raise_server_exceptions=False) as client:
-        login = client.post("/auth/login", json={"username": "sam.supervisor", "password": "LearnDesk!2026"})
+        login = client.post(
+            "/auth/login", json={"username": "sam.supervisor", "password": "LearnDesk!2026"}
+        )
         assert login.status_code == 200
-        response = client.get("/model/report", headers={"Authorization": f"Bearer {login.json()['token']}"})
+        response = client.get(
+            "/model/report", headers={"Authorization": f"Bearer {login.json()['token']}"}
+        )
 
     assert response.status_code == 200
     assert response.json()["status"] == "unavailable"
@@ -187,12 +215,55 @@ def test_invalid_bundle_threshold_falls_back(tmp_path, monkeypatch):
 
 def test_original_title_reconstruction_excludes_later_edits(monkeypatch):
     from scripts import download_data
-    rows = [{"id": 10, "summary": "Third title after triage", "component": "Layout", "creation_time": "2021-01-02T00:00:00Z", "dupe_of": None},
-            {"id": 11, "summary": "Missing historical evidence", "component": "Layout", "creation_time": "2021-01-03T00:00:00Z"}]
-    monkeypatch.setattr(download_data, "fetch", lambda url: {"bugs": [{"id": 10, "history": [
-        {"when": "2021-02-01T00:00:00Z", "changes": [{"field_name": "summary", "removed": "Original title before triage", "added": "Second title"}]},
-        {"when": "2021-03-01T00:00:00Z", "changes": [{"field_name": "summary", "removed": "Second title", "added": "Third title after triage"}]}
-    ]}]})
+
+    rows = [
+        {
+            "id": 10,
+            "summary": "Third title after triage",
+            "component": "Layout",
+            "creation_time": "2021-01-02T00:00:00Z",
+            "dupe_of": None,
+        },
+        {
+            "id": 11,
+            "summary": "Missing historical evidence",
+            "component": "Layout",
+            "creation_time": "2021-01-03T00:00:00Z",
+        },
+    ]
+    monkeypatch.setattr(
+        download_data,
+        "fetch",
+        lambda url: {
+            "bugs": [
+                {
+                    "id": 10,
+                    "history": [
+                        {
+                            "when": "2021-02-01T00:00:00Z",
+                            "changes": [
+                                {
+                                    "field_name": "summary",
+                                    "removed": "Original title before triage",
+                                    "added": "Second title",
+                                }
+                            ],
+                        },
+                        {
+                            "when": "2021-03-01T00:00:00Z",
+                            "changes": [
+                                {
+                                    "field_name": "summary",
+                                    "removed": "Second title",
+                                    "added": "Third title after triage",
+                                }
+                            ],
+                        },
+                    ],
+                }
+            ]
+        },
+    )
     clean = download_data.original_titles(rows)
     assert len(clean) == 1  # The row without a retrievable history must not enter training.
     assert clean[0]["title"] == "Original title before triage"
@@ -201,7 +272,13 @@ def test_original_title_reconstruction_excludes_later_edits(monkeypatch):
 
 def test_acquisition_cache_changes_when_source_label_or_title_changes():
     from scripts.download_data import history_cache_key
-    original = {"id": 10, "summary": "Original title", "component": "Layout", "creation_time": "2021-01-02T00:00:00Z"}
+
+    original = {
+        "id": 10,
+        "summary": "Original title",
+        "component": "Layout",
+        "creation_time": "2021-01-02T00:00:00Z",
+    }
     first = history_cache_key([original])
     assert first != history_cache_key([{**original, "component": "Graphics"}])
     assert first != history_cache_key([{**original, "summary": "Changed title"}])
@@ -209,8 +286,10 @@ def test_acquisition_cache_changes_when_source_label_or_title_changes():
 
 
 def test_frozen_evaluation_checks_row_alignment(tmp_path):
-    from scripts.reproduce_evaluation import verify
     import pandas as pd
+
+    from scripts.reproduce_evaluation import verify
+
     source = predictor.ROOT / "artifacts"
     shutil.copytree(source, tmp_path / "artifacts")
     base = tmp_path / "artifacts"

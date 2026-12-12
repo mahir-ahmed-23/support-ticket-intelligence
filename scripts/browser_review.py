@@ -8,6 +8,7 @@ GitHub Actions also runs this journey in an isolated Ubuntu runner. Check its
 actual result and docs/BROWSER_REVIEW.md; a successful run still needs visual
 inspection and does not establish accessibility conformance.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -79,9 +80,7 @@ def show_navigation(page) -> None:
     expand = page.get_by_role("button", name="Expand sidebar", exact=True)
     if expand.is_visible():
         expand.click()
-    page.get_by_test_id("stSidebar").get_by_text("Work queue", exact=True).wait_for(
-        state="visible"
-    )
+    page.get_by_test_id("stSidebar").get_by_text("Work queue", exact=True).wait_for(state="visible")
 
 
 def hide_mobile_navigation(page, mobile: bool) -> None:
@@ -125,9 +124,7 @@ def capture(page, directory: Path, name: str, report: dict, *, at_top: bool = Tr
         page.get_by_test_id("stMain").evaluate(
             "element => element.scrollTo({top: 0, left: 0, behavior: 'instant'})"
         )
-        page.wait_for_function(
-            "document.querySelector('[data-testid=\"stMain\"]').scrollTop === 0"
-        )
+        page.wait_for_function("document.querySelector('[data-testid=\"stMain\"]').scrollTop === 0")
     # Let the completed layout paint before recording its visible pixels.
     page.evaluate(
         "() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))"
@@ -144,25 +141,39 @@ def capture(page, directory: Path, name: str, report: dict, *, at_top: bool = Tr
       mainHeight: document.querySelector('[data-testid="stMain"]')?.scrollHeight ?? null,
       mainClientHeight: document.querySelector('[data-testid="stMain"]')?.clientHeight ?? null
     })""")
-    layout["horizontal_overflow"] = (
-        layout["documentWidth"] > layout["documentClientWidth"] + 2
-        or (layout["mainWidth"] is not None and
-            layout["mainWidth"] > layout["mainClientWidth"] + 2)
+    layout["horizontal_overflow"] = layout["documentWidth"] > layout["documentClientWidth"] + 2 or (
+        layout["mainWidth"] is not None and layout["mainWidth"] > layout["mainClientWidth"] + 2
     )
-    report["captures"].append({
-        "file": f"{name}.png", "application_error": has_application_error, **layout,
-    })
+    report["captures"].append(
+        {
+            "file": f"{name}.png",
+            "application_error": has_application_error,
+            **layout,
+        }
+    )
     if has_application_error:
         raise RuntimeError(f"Streamlit displayed an exception on {name}.")
 
 
-def inspect_viewport(browser, url: str, directory: Path, name: str,
-                     width: int, height: int, record: bool, report: dict) -> None:
+def inspect_viewport(
+    browser,
+    url: str,
+    directory: Path,
+    name: str,
+    width: int,
+    height: int,
+    record: bool,
+    report: dict,
+) -> None:
     from playwright.sync_api import expect
 
     mobile = width < 700
-    options = {"viewport": {"width": width, "height": height},
-               "device_scale_factor": 1, "locale": "en-CA", "timezone_id": "UTC"}
+    options = {
+        "viewport": {"width": width, "height": height},
+        "device_scale_factor": 1,
+        "locale": "en-CA",
+        "timezone_id": "UTC",
+    }
     if record:
         options["record_video_dir"] = str(directory / "video")
         options["record_video_size"] = {"width": width, "height": height}
@@ -174,9 +185,7 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
     try:
         page.goto(url, wait_until="domcontentloaded")
         page.get_by_role("button", name="Sign in", exact=True).wait_for(state="visible")
-        page.get_by_role("combobox", name="Demo account", exact=True).wait_for(
-            state="visible"
-        )
+        page.get_by_role("combobox", name="Demo account", exact=True).wait_for(state="visible")
         expect(page.get_by_label("Username", exact=True)).to_have_value("sam.supervisor")
         expect(page.get_by_label("Password", exact=True)).to_have_value("LearnDesk!2026")
         capture(page, directory, f"{name}-01-login", report)
@@ -190,10 +199,13 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         password.fill("LearnDesk!2026")
         password.press("Enter")
         page.get_by_text("Open tickets", exact=True).wait_for(state="visible")
-        report["keyboard_checks"].append({
-            "viewport": name, "status": "passed",
-            "scenario": "Tab from Username to Password; Enter submits sign-in",
-        })
+        report["keyboard_checks"].append(
+            {
+                "viewport": name,
+                "status": "passed",
+                "scenario": "Tab from Username to Password; Enter submits sign-in",
+            }
+        )
         hide_mobile_navigation(page, mobile)
         capture(page, directory, f"{name}-02-queue", report)
 
@@ -229,11 +241,13 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
 
         navigate(page, "Submit ticket", "Short title", mobile)
         page.get_by_label("Short title", exact=True).fill(
-            "Text overlaps when the browser window is resized")
+            "Text overlaps when the browser window is resized"
+        )
         page.get_by_label("What happened?", exact=True).fill(
-            "Fictional browser-review scenario. Open the sample settings page "
+            "Open the settings page "
             "and resize the window. The text overlaps the save button instead "
-            "of wrapping within its panel.")
+            "of wrapping within its panel."
+        )
         capture(page, directory, f"{name}-07-submit", report)
         page.get_by_role("button", name="Submit ticket", exact=True).click()
         page.get_by_role("tab", name="Conversation", exact=True).wait_for(state="visible")
@@ -259,22 +273,37 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
         expect(page.get_by_label("Add an update", exact=True)).to_have_value("")
         saved_comment.scroll_into_view_if_needed()
         capture(page, directory, f"{name}-09-long-comment", report, at_top=False)
-        report["long_content_checks"].append({
-            "viewport": name, "status": "passed",
-            "comment_characters": len(long_comment), "unbroken_token_characters": 210,
-            "saved_comment_visible": True, "comment_editor_cleared": True,
-        })
+        report["long_content_checks"].append(
+            {
+                "viewport": name,
+                "status": "passed",
+                "comment_characters": len(long_comment),
+                "unbroken_token_characters": 210,
+                "saved_comment_visible": True,
+                "comment_editor_cleared": True,
+            }
+        )
         navigate(page, "Submit ticket", "Short title", mobile)
         expect(page.get_by_label("Short title", exact=True)).to_have_value("")
         expect(page.get_by_label("What happened?", exact=True)).to_have_value("")
-        report["form_reset_checks"].append({
-            "viewport": name, "status": "passed",
-            "scenario": "A fresh submission form is empty after the prior ticket was saved",
-        })
+        report["form_reset_checks"].append(
+            {
+                "viewport": name,
+                "status": "passed",
+                "scenario": "A fresh submission form is empty after the prior ticket was saved",
+            }
+        )
         if page_errors:
             raise RuntimeError(f"Browser page errors during {name}: {page_errors}")
-        report["viewports"].append({"name": name, "width": width, "height": height,
-                                    "journey": "completed", "page_errors": page_errors})
+        report["viewports"].append(
+            {
+                "name": name,
+                "width": width,
+                "height": height,
+                "journey": "completed",
+                "page_errors": page_errors,
+            }
+        )
     except Exception:
         # Keep the visible failure state without masking the original error.
         try:
@@ -288,28 +317,42 @@ def inspect_viewport(browser, url: str, directory: Path, name: str,
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "browser-review-output",
-                        help="Parent directory; each run writes a new timestamped folder.")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "browser-review-output",
+        help="Parent directory; each run writes a new timestamped folder.",
+    )
     parser.add_argument("--headed", action="store_true", help="Show Chromium while it runs.")
-    parser.add_argument("--record", action="store_true", help="Also record silent WebM browser video.")
+    parser.add_argument(
+        "--record", action="store_true", help="Also record silent WebM browser video."
+    )
     args = parser.parse_args()
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        parser.error("Install requirements-browser.txt and run python -m playwright install chromium first.")
+        parser.error(
+            "Install requirements-browser.txt and run python -m playwright install chromium first."
+        )
     directory = args.output.resolve() / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     directory.mkdir(parents=True, exist_ok=False)
     report = {
-        "status": "started", "data": "isolated fictional demo database",
+        "status": "started",
+        "data": "isolated fictional demo database",
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
-            "python": platform.python_version(), "platform": platform.platform(),
+            "python": platform.python_version(),
+            "platform": platform.platform(),
             "playwright": package_version("playwright"),
-            "streamlit": package_version("streamlit"), "headless": not args.headed,
+            "streamlit": package_version("streamlit"),
+            "headless": not args.headed,
             "github_commit": os.environ.get("GITHUB_SHA"),
         },
-        "captures": [], "viewports": [], "keyboard_checks": [],
-        "long_content_checks": [], "form_reset_checks": [],
+        "captures": [],
+        "viewports": [],
+        "keyboard_checks": [],
+        "long_content_checks": [],
+        "form_reset_checks": [],
         "human_visual_review": "not performed by this script",
         "accessibility_scope": "A single keyboard sign-in path; no WCAG or screen-reader claim",
     }
@@ -328,22 +371,67 @@ def main() -> int:
             ui_url = f"http://127.0.0.1:{ui_port}"
             with (directory / "services.log").open("w", encoding="utf-8") as log:
                 api_process = subprocess.Popen(
-                    [sys.executable, "-m", "uvicorn", "supportdesk.api:app", "--host", "127.0.0.1", "--port", str(api_port)],
-                    cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+                    [
+                        sys.executable,
+                        "-m",
+                        "uvicorn",
+                        "supportdesk.api:app",
+                        "--host",
+                        "127.0.0.1",
+                        "--port",
+                        str(api_port),
+                    ],
+                    cwd=ROOT,
+                    env=env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
                 processes.append(api_process)
                 wait_for_service(env["SUPPORTDESK_API_URL"] + "/health", api_process)
                 ui_process = subprocess.Popen(
-                    [sys.executable, "-m", "streamlit", "run", "app.py", "--server.address", "127.0.0.1", "--server.port", str(ui_port), "--server.headless", "true", "--browser.gatherUsageStats", "false"],
-                    cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+                    [
+                        sys.executable,
+                        "-m",
+                        "streamlit",
+                        "run",
+                        "app.py",
+                        "--server.address",
+                        "127.0.0.1",
+                        "--server.port",
+                        str(ui_port),
+                        "--server.headless",
+                        "true",
+                        "--browser.gatherUsageStats",
+                        "false",
+                    ],
+                    cwd=ROOT,
+                    env=env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
                 processes.append(ui_process)
                 wait_for_service(ui_url + "/_stcore/health", ui_process)
                 try:
                     with sync_playwright() as playwright:
-                        browser = playwright.chromium.launch(headless=not args.headed)
+                        browser = playwright.chromium.launch(
+                            headless=not args.headed,
+                            executable_path=os.environ.get("CHROMIUM_PATH"),
+                        )
                         report["environment"]["browser"] = "Chromium " + browser.version
                         try:
-                            inspect_viewport(browser, ui_url, directory, "desktop", 1440, 1000, args.record, report)
-                            inspect_viewport(browser, ui_url, directory, "mobile", 390, 844, args.record, report)
+                            inspect_viewport(
+                                browser,
+                                ui_url,
+                                directory,
+                                "desktop",
+                                1440,
+                                1000,
+                                args.record,
+                                report,
+                            )
+                            inspect_viewport(
+                                browser, ui_url, directory, "mobile", 390, 844, args.record, report
+                            )
                         finally:
                             browser.close()
                 finally:
@@ -359,9 +447,11 @@ def main() -> int:
     finally:
         stop_services(processes)
         report["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
-        (directory / "review.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        (directory / "review.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )
     print(f"Browser review files: {directory}")
-    print("Inspect the screenshots using docs/BROWSER_REVIEW.md before reporting visual approval.")
+    print("Captures are ready for review.")
     return code
 
 

@@ -1,4 +1,5 @@
 """Local-demo authentication with salted hashes and revocable opaque sessions."""
+
 import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -13,7 +14,9 @@ def utcnow():
 
 def hash_password(password: str) -> str:
     salt = secrets.token_hex(16)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), PBKDF2_ITERATIONS).hex()
+    digest = hashlib.pbkdf2_hmac(
+        "sha256", password.encode(), bytes.fromhex(salt), PBKDF2_ITERATIONS
+    ).hex()
     return f"pbkdf2_sha256${PBKDF2_ITERATIONS}${salt}${digest}"
 
 
@@ -22,7 +25,9 @@ def verify_password(password: str, encoded: str) -> bool:
         algorithm, iterations, salt, expected = encoded.split("$")
         if algorithm != "pbkdf2_sha256":
             return False
-        actual = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), int(iterations)).hex()
+        actual = hashlib.pbkdf2_hmac(
+            "sha256", password.encode(), bytes.fromhex(salt), int(iterations)
+        ).hex()
         return secrets.compare_digest(actual, expected)
     except (ValueError, TypeError):
         return False
