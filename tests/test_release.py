@@ -147,3 +147,9 @@ def test_manifest_cli_requires_explicit_refresh_after_source_change(tmp_path, mo
     build_release.main()
     capsys.readouterr()
     verify_manifest(root, release_files(root), "1.0.0")
+
+
+def test_triage_chart_matches_held_out_predictions():
+    from scripts.triage_chart import OUTPUT, render
+
+    assert OUTPUT.read_text(encoding="utf8") == render()

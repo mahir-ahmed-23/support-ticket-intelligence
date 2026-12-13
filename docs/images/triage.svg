@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">How the review rule handled 1,080 Mozilla issues</title>
+  <desc id="desc">584 matched their recorded category, 115 differed and 381 received no suggestion.</desc>
+  <rect width="960" height="260" rx="16" fill="#f4f8fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#16344a">
+    <text x="34" y="51" font-size="29" font-weight="bold">Category suggestions</text>
+    <text x="924" y="49" font-size="22" text-anchor="end">1,080 Mozilla issues · 2024</text>
+    <rect x="36.00" y="85" width="480.18" height="38" fill="#08756e"/>
+    <g transform="translate(36 0)">
+      <rect y="159" width="15" height="15" rx="2" fill="#08756e"/>
+      <text x="26" y="175" font-size="22">Matched category</text>
+      <text y="224" font-weight="bold" font-size="40">584</text>
+    </g>
+    <rect x="516.18" y="85" width="94.56" height="38" fill="#b44827"/>
+    <g transform="translate(343 0)">
+      <rect y="159" width="15" height="15" rx="2" fill="#b44827"/>
+      <text x="26" y="175" font-size="22">Wrong category</text>
+      <text y="224" font-weight="bold" font-size="40">115</text>
+    </g>
+    <rect x="610.73" y="85" width="313.27" height="38" fill="#496783"/>
+    <g transform="translate(650 0)">
+      <rect y="159" width="15" height="15" rx="2" fill="#496783"/>
+      <text x="26" y="175" font-size="22">No suggestion</text>
+      <text y="224" font-weight="bold" font-size="40">381</text>
+    </g>
+  </g>
+</svg>

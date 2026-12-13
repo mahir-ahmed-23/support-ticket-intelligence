@@ -1,6 +1,5 @@
-# Tested Python 3.12 dependency constraints, resolved from public PyPI on 2026-12-09.
-# These constrain installations; requirements.txt / requirements-dev.txt choose packages.
-# Python 3.12 installation and checks passed on Linux, Windows and macOS in GitHub Actions.
+# Python 3.12 constraints for the app and test suite.
+# Install requirements.txt for the app or requirements-dev.txt to run tests.
 altair==6.4.0
 annotated-doc==0.0.7
 annotated-types==0.8.0
@@ -12,8 +11,8 @@ click==8.5.1
 colorama==0.4.6; sys_platform == "win32"
 fastapi==0.141.1
 h11==0.16.0
-httpcore==1.0.9
-httpx==0.28.1
+httpcore2==2.18.1
+httpx2==2.18.1
 idna==3.21
 iniconfig==2.3.1
 itsdangerous==2.2.0
@@ -47,6 +46,7 @@ scipy==1.17.0
 starlette==1.10.0
 streamlit==1.68.0
 threadpoolctl==3.8.0
+truststore==0.10.5
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6

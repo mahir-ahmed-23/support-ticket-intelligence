@@ -1,17 +1,21 @@
 # Support Ticket Intelligence
 
-Python · SQL · FastAPI · Streamlit · scikit-learn
+Python · FastAPI · SQLite · Streamlit · scikit-learn
 
-[**Screenshots**](docs/SCREENSHOTS.md) · [Case study](docs/CASE_STUDY.md) · [Run locally](docs/QUICKSTART.md)
+[**App tour**](docs/SCREENSHOTS.md) · [Case study](docs/CASE_STUDY.md) · [Run locally](docs/QUICKSTART.md)
 
-A support desk where requesters submit tickets, supervisors confirm categories and agents resolve issues. The queue tracks ownership, response times and overdue work using fictional tickets.
+A local support desk for submitting, assigning and resolving tickets. Supervisors can track unanswered requests and review suggested categories.
 
-![Supervisor queue with ticket counts, filters and assignments](docs/images/app-work-queue.png)
+**Triage the unassigned tickets first.** Three of the 12 open tickets in the sample queue have no team. None has received a staff reply, so the 3.2-hour average response time excludes all three.
 
-## When should the desk suggest a category?
+[![Supervisor queue with 12 open tickets, three awaiting triage and three marked high priority](docs/images/app-work-queue.png)](docs/SCREENSHOTS.md)
 
-On 1,080 Mozilla issues from 2024, the classifier matched **67.78%** of recorded categories. Keyword rules matched **51.48%**.
+## When should a supervisor see a suggestion?
 
-The classifier suggested a category for **699 issues**. Of those suggestions, 584 were correct and 115 were wrong. The remaining 381 issues required manual classification. In the app, a supervisor reviews every suggestion before assignment.
+On 1,080 Mozilla issues from 2024, the classifier matched **67.8%** of recorded categories, compared with **51.5%** for keyword rules. Applying the [review threshold](docs/MODEL_CARD.md) left 699 suggestions. Of those, 584 matched the recorded category and **115 differed**.
 
-[Model evaluation](docs/MODEL_CARD.md) · [Data sources](docs/SOURCE_NOTES.md) · [API](docs/API.md) · [Acceptance tests](docs/ACCEPTANCE_TESTS.md) · [Validation](docs/VALIDATION.md)
+Supervisors confirm each suggestion before assignment. Tickets with too little information or a low score go straight to manual review.
+
+[Workflow and permissions](docs/REQUIREMENTS.md) · [SQL reports](scripts/explore_database.py) · [API](docs/API.md) · [Tests](docs/VALIDATION.md)
+
+The queue uses fictional tickets. [Data sources and attribution](docs/SOURCE_NOTES.md)

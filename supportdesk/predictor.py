@@ -92,7 +92,7 @@ def predict_ticket(title: str, description: str = "") -> dict:
         suggested = confidence >= bundle["threshold"]
         return {
             "status": "suggested" if suggested else "review",
-            "category": category,
+            "category": category if suggested else None,
             "confidence": confidence,
             "model_version": bundle["model_version"],
             "reason": (

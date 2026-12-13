@@ -21,6 +21,4 @@ python scripts/build_release.py --check
 | [Release verification](../scripts/build_release.py) | File hashes, package version, Python syntax, local links and credential patterns |
 | [Browser checks](BROWSER_REVIEW.md) | Keyboard login, ticket creation, saved comments and layout |
 
-## Recorded evidence
-
-On 9 December 2026, [the cross-platform run](https://github.com/mahir-ahmed-23/support-ticket-intelligence/actions/runs/48252655779) passed 106 tests per operating system. The [dependency audit](DEPENDENCY_AUDIT.json) found no known vulnerabilities in 53 installed packages on that date. For newer revisions, see the workflow results above.
+The [dependency audit](DEPENDENCY_AUDIT.json) covers 53 packages as of 9 December 2026. To regenerate the [triage chart](images/triage.svg) after a new evaluation, run `python scripts/triage_chart.py`.

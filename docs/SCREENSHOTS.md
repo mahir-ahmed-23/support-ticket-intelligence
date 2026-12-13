@@ -1,23 +1,34 @@
 # Support Desk
 
-The screenshots use fictional accounts and tickets. [Browser checks](BROWSER_REVIEW.md) cover desktop and narrow layouts.
+[Run locally](QUICKSTART.md) · [Workflow and permissions](REQUIREMENTS.md) · [Browser checks](BROWSER_REVIEW.md)
 
-## Supervisor queue
+## 1. Find work that needs an owner
 
-![Queue totals and filters for status, priority and category](images/app-work-queue.png)
+The supervisor can filter by status, priority or category, or search for a ticket such as `SD-0018`. The totals cover the entire queue, even when the list is filtered.
 
-## Ticket review
+![Supervisor queue with workload totals and filters](images/app-work-queue.png)
 
-![Saved ticket with the suggested category awaiting review](images/app-ticket.png)
+## 2. Check the suggested category
 
-## Operations
+The title mentions overlapping text after a window resize. The classifier suggests **Graphics**. A supervisor can choose **Layout** and route the issue to Rendering. The ticket retains the original suggestion.
 
-![Open workload, ticket status and response times](images/app-insights.png)
+![New ticket with a Graphics suggestion awaiting a supervisor’s decision](images/app-ticket.png)
 
-## Model evaluation
+## 3. Check service levels
 
-![Classifier performance and baseline comparison](images/app-model-lab.png)
+Compare the open backlog with first response and resolution times. The [case study](CASE_STUDY.md) explains why the response average excludes unanswered tickets.
 
-## Submission at 390 pixels
+![Open workload by team, ticket status and the sample size for each time metric](images/app-insights.png)
 
-![Ticket form in a narrow Chromium viewport](images/app-narrow-submit.png)
+## 4. Review the classifier
+
+Compare the classifier with keyword rules and inspect precision and recall by category. The [model evaluation](MODEL_CARD.md) uses held-out Mozilla issues.
+
+![Model Lab showing the baseline, coverage and category results](images/app-model-lab.png)
+
+<details>
+<summary>Ticket submission on a narrow screen</summary>
+
+![Fictional ticket in a 390-pixel browser window](images/app-narrow-submit.png)
+
+</details>

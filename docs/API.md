@@ -19,7 +19,7 @@ Start [Support Desk](QUICKSTART.md) and open the [interactive schema](http://127
 
 ## Queue and access
 
-`limit` defaults to 25 and accepts 1–100. `offset` starts at zero. Rows sort by descending `updated_at` and then descending ID. Search treats wildcard characters literally.
+`limit` defaults to 25 and accepts 1–100. `offset` starts at zero. Rows sort by descending `updated_at` and then descending ID. Search matches literal text in titles and descriptions, including wildcard characters. Ticket numbers accept `SD-0018`, `sd-18`, `0018` or `18`.
 
 `total` and `summary` include every visible match. Each response uses a single database snapshot. Later page requests may reflect intervening edits. The UI requests unfiltered totals separately for the queue cards.
 
@@ -41,7 +41,7 @@ Read the current version before updating. Comments also advance the version. An 
 
 For an uncertain ticket submission, retry the same payload with the same UUID. This recovers the saved ticket if the first request succeeded. The UI retains the payload only for the current session. Check the queue after a lost session. Comments have no retry key, so check the discussion before reposting.
 
-`prediction.status` can be `suggested`, `review` or `unavailable`. Every new ticket awaits manual triage. The API preserves the prediction when a reviewer confirms or changes the category.
+Every new ticket awaits manual triage. Only `suggested` predictions expose a category and count toward review metrics once checked. For `review` and `unavailable`, the supervisor chooses a category manually. The original prediction remains unchanged.
 
 ## Operational metrics
 

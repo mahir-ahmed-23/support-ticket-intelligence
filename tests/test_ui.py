@@ -159,6 +159,18 @@ def test_staff_pages_and_stale_edit_warning(live_api):
     requests.post(live_api + "/auth/logout", headers=headers, timeout=5).raise_for_status()
 
 
+def test_queue_distinguishes_no_matches_from_an_empty_queue(live_api):
+    app = clean(AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run())
+    app.button(key="login_submit").click().run()
+    app.text_input(key="queue_search").set_value("SD-9999").run()
+    clean(app)
+    assert any("No matching tickets" in item.value for item in app.markdown)
+    assert not any("Your queue is clear" in item.value for item in app.markdown)
+    app.text_input(key="queue_search").set_value("SD-0018").run()
+    clean(app)
+    assert [b.key for b in app.button if (b.key or "").startswith("open_")] == ["open_18"]
+
+
 def test_queue_pages_full_counts_and_filter_reset(live_api):
     """Rows are paged, while the cards reconcile to the full permitted queue."""
     from uuid import uuid4

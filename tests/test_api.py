@@ -24,7 +24,7 @@ def desk(tmp_path, monkeypatch):
         service,
         "safe_prediction",
         lambda title, description: {
-            "status": "review",
+            "status": "suggested",
             "category": "Layout",
             "confidence": 0.55,
             "model_version": "test-model",
@@ -449,6 +449,27 @@ def test_literal_search_and_safe_plain_text(desk):
     assert "<script>" in client.get(f"/tickets/{ticket['id']}", headers=h).json()["ticket"]["title"]
 
 
+def test_queue_search_accepts_displayed_ticket_numbers_and_keeps_access_scope(desk):
+    client, _ = desk
+    owner, _ = sign_in(client, "maya.requester")
+    other, _ = sign_in(client, "jules.requester")
+    ticket, _ = submit(client, owner)
+    ticket_id = ticket["id"]
+    displayed = f"SD-{ticket_id:04d}"
+
+    def matches(headers, term):
+        response = client.get("/tickets", headers=headers, params={"search": term})
+        assert response.status_code == 200
+        return {row["id"] for row in response.json()["tickets"]}
+
+    for term in (displayed, f"sd-{ticket_id}", f"{ticket_id:04d}", str(ticket_id)):
+        assert matches(owner, term) == {ticket_id}
+        assert matches(other, term) == set()
+    assert matches(owner, displayed + "x") == set()
+    related, _ = submit(client, owner, title=f"Follow-up on {displayed}")
+    assert matches(owner, displayed) == {ticket_id, related["id"]}
+
+
 def test_simultaneous_updates_have_one_winner(desk):
     client, path = desk
     h, user = sign_in(client)
@@ -484,6 +505,55 @@ def test_prediction_review_metrics_preserve_original_suggestion(desk):
     metrics = client.get("/analytics", headers=h).json()["totals"]
     assert metrics["reviewed_predictions"] == 1 and metrics["corrected_predictions"] == 0
     assert metrics["correction_rate"] == 0.0
+
+
+def test_below_threshold_ticket_allows_manual_triage_without_counting_review(desk, monkeypatch):
+    client, _ = desk
+    monkeypatch.setattr(service, "safe_prediction", REAL_SAFE_PREDICTION)
+    monkeypatch.delenv("SUPPORTDESK_ARTIFACTS", raising=False)
+    headers, _ = sign_in(client)
+    ticket, _ = submit(client, headers, title="The app stops after loading")
+    prediction = ticket["prediction"]
+    assert prediction["status"] == "review"
+    assert prediction["category"] is None
+    assert 0 <= prediction["confidence"] < 0.40
+    triaged = change(client, headers, ticket, category="Graphics", status="Triaged")
+    assert triaged["category"] == "Graphics" and triaged["team"] == "Rendering"
+    assert triaged["prediction"] == prediction
+    assert triaged["prediction_reviewed_at"] is None
+    assert triaged["prediction_accepted"] is None
+    totals = client.get("/analytics", headers=headers).json()["totals"]
+    assert totals["reviewed_predictions"] == totals["corrected_predictions"] == 0
+    assert totals["correction_rate"] is None
+
+
+def test_legacy_review_scores_do_not_count_as_suggestions(desk):
+    client, path = desk
+    headers, _ = sign_in(client)
+    ticket, _ = submit(client, headers)
+    ticket = change(client, headers, ticket, category="Graphics", status="Triaged")
+    # Recreate the historical format where a manual review carried a candidate.
+    snapshot = dict(ticket["prediction"], status="review", confidence=0.31)
+    conn = connect(path)
+    try:
+        conn.execute(
+            "UPDATE tickets SET prediction_json=? WHERE id=?",
+            (json.dumps(snapshot), ticket["id"]),
+        )
+        conn.commit()
+        current = client.get(f"/tickets/{ticket['id']}", headers=headers).json()["ticket"]
+        assert current["prediction"]["category"] is None
+        assert current["prediction_accepted"] is None
+        assert current["category"] == "Graphics"
+        totals = client.get("/analytics", headers=headers).json()["totals"]
+        assert totals["reviewed_predictions"] == totals["corrected_predictions"] == 0
+        assert totals["correction_rate"] is None
+        stored = conn.execute(
+            "SELECT prediction_json FROM tickets WHERE id=?", (ticket["id"],)
+        ).fetchone()
+        assert json.loads(stored[0]) == snapshot
+    finally:
+        conn.close()
 
 
 def test_malformed_model_output_preserves_ticket(desk, monkeypatch):

@@ -43,6 +43,20 @@ def test_unfamiliar_title_requires_review(monkeypatch):
     assert result["confidence"] is None
 
 
+def test_suggestion_requires_a_score_at_or_above_threshold(monkeypatch):
+    monkeypatch.delenv("SUPPORTDESK_ARTIFACTS", raising=False)
+    title = "The app stops after loading"
+    bundle = joblib.load(predictor.ROOT / "artifacts" / "classifier.joblib")
+    monkeypatch.setattr(predictor, "_load_model", lambda *_: bundle)
+    low = predictor.predict_ticket(title)
+    assert low["status"] == "review" and low["category"] is None
+    assert 0 <= low["confidence"] < bundle["threshold"]
+    bundle["threshold"] = low["confidence"]
+    at_threshold = predictor.predict_ticket(title)
+    assert at_threshold["status"] == "suggested"
+    assert at_threshold["category"] in bundle["classes"]
+
+
 def test_description_does_not_change_title_only_prediction(monkeypatch):
     monkeypatch.delenv("SUPPORTDESK_ARTIFACTS", raising=False)
     first = predictor.predict_ticket(

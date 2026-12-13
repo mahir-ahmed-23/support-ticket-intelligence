@@ -386,8 +386,14 @@ def queue_page(user: dict, meta: dict) -> None:
         st.session_state["queue_offset"] = offset + page_size
         st.rerun()
     if not tickets:
+        if params:
+            message = "No matching tickets"
+            hint = "Try another search or clear the filters."
+        else:
+            message = "Your queue is clear"
+            hint = "New requests will appear here."
         st.markdown(
-            '<div class="empty-state"><strong>Your queue is clear</strong><p>Try a different filter or submit a new support request.</p></div>',
+            f'<div class="empty-state"><strong>{message}</strong><p>{hint}</p></div>',
             unsafe_allow_html=True,
         )
         return
@@ -528,7 +534,7 @@ def prediction_card(ticket: dict) -> None:
     with st.container(border=True):
         st.markdown("**Category recommendation**")
         st.caption("Based on the submitted title")
-        if state in ("suggested", "review") and prediction.get("category"):
+        if state == "suggested" and prediction.get("category"):
             st.markdown(f"**{prediction['category']}**")
             confidence = prediction.get("confidence")
             if isinstance(confidence, (int, float)):
@@ -543,8 +549,6 @@ def prediction_card(ticket: dict) -> None:
                 st.caption(
                     f"Confirmed category: {ticket.get('category')} · {pretty_date(ticket['prediction_reviewed_at'])}"
                 )
-            elif state == "review":
-                st.warning("Human review required")
             else:
                 st.caption("Human confirmation required before assigning the ticket.")
         else:

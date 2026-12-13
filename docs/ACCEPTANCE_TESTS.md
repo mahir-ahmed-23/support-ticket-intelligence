@@ -20,4 +20,10 @@ Each [requirement](REQUIREMENTS.md) maps to a regression test. To run a single c
 | R15 | Queue totals and filters | [`test_large_queue_pages_and_summaries_respect_filters_and_roles`](../tests/test_api.py) |
 | R16 | Lost response recovery | [`test_lost_submission_response_recovers_once`](../tests/test_ui.py) |
 
+## Triage and search
+
+- The [search tests](../tests/test_api.py) cover displayed IDs such as `SD-0018`, literal matches in titles and requester permissions.
+- The [queue tests](../tests/test_ui.py) distinguish an empty queue from a filter with no matches.
+- The [score boundary test](../tests/test_predictor.py) checks that a score below 0.40 withholds the category. A manual choice on such a ticket does not count as correcting a suggestion.
+
 See [validation](VALIDATION.md) for the full suite, model reproduction and browser checks.

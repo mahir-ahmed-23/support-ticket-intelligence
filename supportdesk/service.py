@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+import re
 
 from .auth import safe_user, utcnow
 from .db import STATUSES, PRIORITIES, connect, transaction
@@ -53,6 +54,13 @@ def fetch_ticket(conn, user, ticket_id):
 def as_ticket(conn, user, row, detail=False):
     result = dict(row)
     result["prediction"] = json.loads(result.pop("prediction_json"))
+    # Older records stored the top category even when the score was below
+    # threshold. Keep that snapshot intact without exposing it as a suggestion.
+    if result["prediction"].get("status") != "suggested":
+        result["prediction"]["category"] = None
+        result["prediction_reviewed_at"] = None
+        result["prediction_reviewed_by"] = None
+        result["prediction_accepted"] = None
     result["synthetic"] = bool(result["synthetic"])
     result.pop("request_hash", None)
     result.pop("request_id", None)
@@ -110,12 +118,15 @@ def list_tickets(
         clauses.append("t.category=?")
         args.append(category)
     if search:
+        # Normalize only the ID comparison. A title may itself mention SD-0018.
+        number = re.fullmatch(r"(?:SD-)?([0-9]+)", search.strip(), re.IGNORECASE)
+        ticket_id = number[1].lstrip("0") if number else None
         # LIKE wildcards are escaped so user input is treated as a literal phrase.
         escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         clauses.append(
             "(t.title LIKE ? ESCAPE '\\' OR t.description LIKE ? ESCAPE '\\' OR CAST(t.id AS TEXT)=?)"
         )
-        args.extend([f"%{escaped}%", f"%{escaped}%", search])
+        args.extend([f"%{escaped}%", f"%{escaped}%", ticket_id])
     conn = connect(path)
     try:
         # The count, full-result summary, and page share one read snapshot even
@@ -352,7 +363,12 @@ def patch_ticket(path, user, ticket_id, payload):
             if new["status"] == "Closed":
                 new["closed_at"] = now
         pred = json.loads(old["prediction_json"])
-        if "category" in updates and new["category"] and pred.get("category"):
+        if (
+            "category" in updates
+            and new["category"]
+            and pred.get("status") == "suggested"
+            and pred.get("category")
+        ):
             new["prediction_reviewed_at"] = now
             new["prediction_reviewed_by"] = user["id"]
             new["prediction_accepted"] = int(new["category"] == pred["category"])
@@ -476,8 +492,12 @@ def analytics(path, user):
           AVG(CASE WHEN first_response_at IS NOT NULL THEN (julianday(first_response_at)-julianday(created_at))*24 END) AS avg_first_response_hours,
           AVG(CASE WHEN status IN ('Resolved','Closed') AND resolved_at IS NOT NULL THEN (julianday(resolved_at)-julianday(created_at))*24 END) AS avg_resolution_hours,
           COALESCE(SUM(reopen_count>0),0) AS reopened_tickets,
-          COALESCE(SUM(prediction_reviewed_at IS NOT NULL),0) AS reviewed_predictions,
-          COALESCE(SUM(prediction_reviewed_at IS NOT NULL AND prediction_accepted=0),0) AS corrected_predictions,
+          COUNT(CASE WHEN prediction_reviewed_at IS NOT NULL
+                     AND json_extract(prediction_json,'$.status')='suggested'
+                     THEN 1 END) AS reviewed_predictions,
+          COUNT(CASE WHEN prediction_reviewed_at IS NOT NULL AND prediction_accepted=0
+                     AND json_extract(prediction_json,'$.status')='suggested'
+                     THEN 1 END) AS corrected_predictions,
           COALESCE(SUM(first_response_at IS NOT NULL),0) AS first_response_sample,
           COALESCE(SUM(status IN ('Resolved','Closed') AND resolved_at IS NOT NULL),0) AS resolution_sample
           FROM tickets t WHERE {where}""",

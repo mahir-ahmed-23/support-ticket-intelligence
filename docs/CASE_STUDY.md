@@ -18,6 +18,8 @@ The mean first response is **3.2 hours** across the 15 tickets with a public sta
 
 ## Decide when to suggest a category
 
-On a separate [benchmark of 1,080 Mozilla issues](MODEL_CARD.md), the classifier offered 699 suggestions. Of those, 584 matched the recorded component and 115 missed. The remaining 381 required manual categorization.
+![Of 1,080 Mozilla issues, 584 suggestions matched, 115 differed and 381 issues received no suggestion.](images/triage.svg)
+
+The [review rule](MODEL_CARD.md) allowed a suggestion on 64.72% of issues. Of those suggestions, 83.55% matched the recorded component. In the [ticket example](SCREENSHOTS.md#2-check-the-suggested-category), the supervisor can question a Graphics suggestion and investigate whether the problem concerns Layout.
 
 A supervisor confirms the category before assignment. The ticket retains the initial prediction and each review decision. To test whether suggestions save time, compare time to triage and reassignment rates by category against a manual baseline. The demo provides no measured time savings.
